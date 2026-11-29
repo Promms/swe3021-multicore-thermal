@@ -48,7 +48,7 @@
 | 캐시 | L1 I/D 64 KB 4-way, 사설 L2 256 KB 8-way, LLC 1 MB 16-way × 16 = 16 MB | 3단계 구성(현대 CPU 구조). 논문은 사설 L2 없는 2단계 |
 | 지연 (실측) | L1 3, L2 11, LLC 평균 약 41 cycle(hop마다 +4) | pointer chase |
 | 프로토콜·NoC | Ruby `MESI_Three_Level`, Garnet 4×4 mesh, XY 라우팅 | |
-| 메모리 | off-chip 70 ns 고정 | [WF] |
+| 메모리 | DDR3-1600 2채널 (gem5 `DualChannelDDR3_1600`). 지연이 요청마다 다르고, 잰 읽기 지연은 평균 약 71.5 ns(메모리 제어기 51.5 ns + 고정 20 ns, NoC·디렉토리 왕복 제외, fluidanimate waffle) | Haswell 값. [WF]는 70 ns 고정을 가정했다. 이전 판의 "70 ns 고정"은 잘못이었다 |
 | 전력 | McPAT 22 nm로 만든 이벤트당 에너지 모델, 온도별 누설 표 | 32 nm는 HotSpot에서 열 폭주(2.4절) |
 | 온도 | HotSpot transient, 145블록 floorplan(코어를 ifu·ren·lsu·mmu·exu·l2·rest 7개로 나눔), 대류 저항 0.15 K/W, 주위 47 °C | |
 | 워크로드 | PARSEC simlarge, 16스레드: bodytrack, fluidanimate | 체크포인트는 9개 앱 모두 있음 |

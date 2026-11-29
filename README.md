@@ -141,7 +141,7 @@ python -m unittest discover -s tests -v
 | 코어 | x86 O3, 3 GHz / 1.12 V, 폭 8, ROB 200, 16개 |
 | 캐시 | L1 I/D 64 KB, 사설 L2 256 KB, 공유 LLC 1 MB 16-way × 16 뱅크 (`MESI_Three_Level`) |
 | NoC | Garnet 4×4 mesh, XY 라우팅 |
-| 메모리 | off-chip 70 ns 고정 |
+| 메모리 | DDR3-1600 2채널 (gem5 `DualChannelDDR3_1600`, 지연이 고정이 아님) |
 | 공정 | McPAT 22 nm |
 | GDP | T = 5M cycle, δ = 5%, 최대 꺼짐 뱅크 10(P1) / 12(P2), GDVFS 임계 74.5 °C, 낮은 동작점 2.25 GHz / 0.97 V |
 | WaFFLe | way 결정 간격 2M cycle, POWER_DOWN 0.025, POWER_UP 0.04, WayLimit 8, 낮은 동작점 1.2 GHz / 0.76 V |
