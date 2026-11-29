@@ -3,7 +3,8 @@ __pycache__/
 *.pyc
 tmp/
 data/
-results/
+results/*
+!results/EXPERIMENTS.md
 submission/
 .local/
 third_party/

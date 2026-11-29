@@ -20,6 +20,7 @@
 | `configs/` | 도구 버전 고정, 코어 구성, 전력·열 조건 |
 | `tests/` | 단위·통합 테스트 |
 | `docs/` | gem5에서 찾은 문제와 수정(`GEM5_KNOWN_ISSUES.md`), 코어 파라미터 근거(`HASWELL_BASE.md`) |
+| `results/` | 확정된 Problem 2 실험의 목적·설정·결과·해석 정리([EXPERIMENTS.md](results/EXPERIMENTS.md)) |
 
 ## 참고 논문
 
