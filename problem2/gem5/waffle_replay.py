@@ -1,8 +1,9 @@
 """Step 8 differential check for a p2_fs.py --ways / --fg-dvfs run.
 
-Way rule: sums each bank's LLC accesses and fetches from memory per interval
-from the run's full statistics (stats.txt.gz: m_demand_accesses and the LLC
-controller's NP transitions, read here and not by p2_fs.py), feeds them with
+Way rule: sums each bank's LLC accesses and misses per interval from the run's
+full statistics (stats.txt.gz: m_demand_accesses, and as misses either the LLC
+controller's NP transitions = fetches from memory, or m_demand_misses, as the
+run's waffle.json 'miss_source' says; read here and not by p2_fs.py), feeds them with
 the logged number of ways off to problem2.waffle_policy.decide, and compares
 the commands with the ones the run logged in waffle.json.
 FG-DVFS: the fetches the controller saw per record must equal the fetches the
@@ -20,27 +21,29 @@ from problem2.waffle_policy import decide
 
 out = sys.argv[1]
 log = json.load(open(os.path.join(out, 'waffle.json')))
-pat = (r"Begin Simulation|l3_controllers[0-9]+\.L2cache\.m_demand_accesses "
+source = log.get('miss_source', 'fetch')     # runs before --way-miss logged no source: fetch
+pat = (r"Begin Simulation|l3_controllers[0-9]+\.L2cache\.m_demand_(accesses|misses) "
        r"|L2Cache_Controller\.NP\.L1_(GETS|GET_INSTR|GETX) ")
 text = subprocess.run(f"zcat '{out}/stats.txt.gz' | grep -E '{pat}'", shell=True, capture_output=True,
                       text=True, check=True).stdout
 records = []
 for line in text.splitlines():
     if 'Begin Simulation' in line:
-        records.append({'acc': [0] * 16, 'miss': [0] * 16})
+        records.append({'acc': [0] * 16, 'miss': [0] * 16, 'dmiss': [0] * 16})
     elif 'L2Cache_Controller' in line:
         cols = [int(c.split()[0]) for c in line.split('|')[1:17]]
         records[-1]['miss'] = [a + b for a, b in zip(records[-1]['miss'], cols)]
     else:
         f = line.split()
-        records[-1]['acc'][int(re.search(r'controllers(\d+)\.', f[0]).group(1))] += int(f[1])
+        key = 'acc' if 'm_demand_accesses' in f[0] else 'dmiss'
+        records[-1][key][int(re.search(r'controllers(\d+)\.', f[0]).group(1))] += int(f[1])
 
 steps = log['interval_records']
 same = differ = refused = 0
 for i, entry in enumerate(log['way_log']):
     window = records[i * steps:(i + 1) * steps]
     acc = [sum(r['acc'][b] for r in window) for b in range(16)]
-    miss = [sum(r['miss'][b] for r in window) for b in range(16)]
+    miss = [sum(r['miss' if source == 'fetch' else 'dmiss'][b] for r in window) for b in range(16)]
     want = {str(b): c for b, c in decide(acc, miss, entry['off']).items()}
     got = {b: c for b, (c, ok) in entry['commands'].items()}
     refused += sum(not ok for _, ok in entry['commands'].values())

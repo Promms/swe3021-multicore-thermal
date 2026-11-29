@@ -57,6 +57,11 @@ parser.add_argument('--lru', action='store_true',
                          'without it they use the Ruby default TreePLRU, as every GDP run did')
 parser.add_argument('--ways', action='store_true',
                     help='step 8: WaFFLe way shutdown ([WF] Algorithm 1) every 2M cycles; needs --trace')
+parser.add_argument('--way-miss', choices=['fetch', 'demand'], default='fetch',
+                    help='--ways: the miss count of the miss ratio. fetch (default, plan section 5): fetches '
+                         'from memory the bank started (primary misses only). demand: the LLC demand misses '
+                         '(Ruby m_demand_misses: primary + secondary, i.e. also requests that join a fetch in '
+                         'flight), the literal #misses(B) of [WF] Algorithm 1 line 5')
 parser.add_argument('--fg-dvfs', action='store_true',
                     help='step 8: WaFFLe fine-grained DVFS ([WF] Algorithm 2): a core runs at the low '
                          'point while the LLC fetches a block for it; needs restore mode and --trace')
@@ -414,10 +419,10 @@ else:
             from problem2.waffle_policy import decide
             assert args.levels == 'three', 'WaFFLe runs use the three-level hierarchy'
             way_steps = 2_000_000 // args.trace           # [WF] Interval in records
-            wf = {'acc': [0.0] * CORES, 'fetch': [0.0] * CORES, 'start': [0] * CORES,
+            wf = {'acc': [0.0] * CORES, 'dmiss': [0.0] * CORES, 'fetch': [0.0] * CORES, 'start': [0] * CORES,
                   'fg': [[0.0] * 5 for _ in range(CORES)]}
-            waffle_log = {'interval_records': way_steps, 'ways_off': [], 'fg': [], 'fg_fetches': [],
-                          'way_log': []}
+            waffle_log = {'interval_records': way_steps, 'miss_source': args.way_miss, 'ways_off': [], 'fg': [],
+                          'fg_fetches': [], 'way_log': []}
             if args.warmup:
                 # The controllers count from the start of the simulation, so the
                 # differences start after the warm-up (without one all are 0;
@@ -451,15 +456,17 @@ else:
                     ruby = 'board.cache_hierarchy.ruby_system.'
                     for b in range(CORES):
                         wf['acc'][b] += float(rec.get(f'{ruby}l3_controllers{b}.L2cache.m_demand_accesses', 0))
+                        wf['dmiss'][b] += float(rec.get(f'{ruby}l3_controllers{b}.L2cache.m_demand_misses', 0))
                     if (k + 1) % way_steps == 0:
                         fetch = [bpc.fetches(b) for b in range(CORES)]
-                        misses = [a - b for a, b in zip(fetch, wf['fetch'])]
+                        misses = ([a - b for a, b in zip(fetch, wf['fetch'])] if args.way_miss == 'fetch'
+                                  else list(wf['dmiss']))
                         off = [bpc.waysOff(b) + (bpc.wayClosing(b) >= 0) for b in range(CORES)]
                         done = {str(b): [c, bool(bpc.wayOff(b) if c == 'off' else bpc.wayOn(b))]
                                 for b, c in decide(wf['acc'], misses, off).items()}
                         waffle_log['way_log'].append({'record': k, 'accesses': wf['acc'], 'misses': misses,
                                                       'off': off, 'commands': done})
-                        wf['acc'], wf['fetch'] = [0.0] * CORES, fetch
+                        wf['acc'], wf['dmiss'], wf['fetch'] = [0.0] * CORES, [0.0] * CORES, fetch
                 wf['start'] = [bpc.waysOff(b) for b in range(CORES)]
         ended = False
         while left != 0 and not ended:

@@ -16,6 +16,7 @@ Run:
   python3 -m problem2.p2_thermal run <gem5 outdir> <work dir> [--dumps 0-19]
   python3 -m problem2.p2_thermal selftest <work dir>
   python3 -m problem2.p2_thermal leakage-low <work dir> --xml <mcpat.xml>
+  python3 -m problem2.p2_thermal leakage-fg <work dir> --xml <mcpat.xml>   (energy/leakage_fg, WaFFLe)
   python3 -m problem2.p2_thermal replay <gem5 outdir> <work dir> --start <start.steady> [--dumps 0-199]
 
 Step 6 (GDVFS) uses an explicit stepping instead of the converged loop: the
@@ -491,7 +492,7 @@ def selftest(work, energy_work):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=['leakage', 'leakage-low', 'run', 'selftest', 'replay'])
+    ap.add_argument('mode', choices=['leakage', 'leakage-low', 'leakage-fg', 'run', 'selftest', 'replay'])
     ap.add_argument('args', nargs='*')
     ap.add_argument('--xml')
     ap.add_argument('--dumps', default='0-19')
@@ -502,6 +503,10 @@ if __name__ == '__main__':
         build_leakage(Path(a.args[0]), a.xml)
     elif a.mode == 'leakage-low':
         build_leakage(Path(a.args[0]), a.xml, POINTS[1][1])
+    elif a.mode == 'leakage-fg':
+        # Stepper.step reads <energy>/leakage_fg/leakage.json for FG-DVFS cores
+        # (step 8); same table as 'leakage' with every core at the FG-DVFS voltage.
+        build_leakage(Path(a.args[0]), a.xml, FG_POINT[1])
     elif a.mode == 'replay':
         replay(a.args[0], Path(a.args[1]), dump_range(a.dumps), a.energy, a.start)
     elif a.mode == 'run':
