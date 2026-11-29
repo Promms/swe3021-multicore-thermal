@@ -1,0 +1,55 @@
+{
+  "model_id": "p2-gdp-32nm-1.12v-sensitivity",
+  "technology_nm": 32,
+  "vdd": 1.12,
+  "leakage_reference_kelvin": 350,
+  "ambient_kelvin": 320.15,
+  "pipeline_depth": "19,19",
+  "cache_latency_cycles": {
+    "l1i": 1,
+    "l1d": 4,
+    "l2": 8,
+    "llc_bank": 22
+  },
+  "mcpat": {
+    "opt_local": 0,
+    "pipelines_per_core": "1,1",
+    "number_of_BPT": 1,
+    "number_of_BTB": 1,
+    "interconnect_projection_type": 1,
+    "device_type": 0,
+    "longer_channel_device": 0,
+    "power_gating": 0,
+    "cache_banks": 1,
+    "cache_throughput": 1,
+    "cache_ports": "1,1,0",
+    "unit_duty_cycle": 1,
+    "noc": {
+      "type": 1,
+      "horizontal_nodes": 4,
+      "vertical_nodes": 4,
+      "has_global_link": 0,
+      "input_ports": 5,
+      "output_ports": 5,
+      "chip_coverage": 1,
+      "link_routing_over_percentage": 0.5,
+      "link_throughput": 1,
+      "link_latency": 1
+    },
+    "mc": {
+      "type": 0,
+      "withPHY": 1
+    },
+    "absent_prefetch_buffer_entries": 2
+  },
+  "assumptions": [
+    "Sensitivity check only (2026-11-25): configs/power_thermal_p2.json with the WaFFLe node (32 nm, [WF] Table 1); Vdd 1.12 V and 3 GHz are unchanged (also [WF]). Shows how the node choice (our 22 nm) changes power and temperature.",
+    "Problem 2 (GDP) model. Same McPAT core model and constants as Problem 1 (configs/power_thermal.json), except: Vdd 1.12 V and 3.0 GHz from [WF] Table 1, ambient 47 C from [WF] Table 1, and the uncore is a 4x4 mesh NoC instead of buses. 22 nm is the Problem 1 node; the papers' node was not checked (team decision 2026-11-24).",
+    "Ruby caches give demand accesses/misses and, with the step 2 protocol patch, data-array reads and writes. McPAT read_accesses = data-array reads + demand misses, read_misses = demand misses, write_accesses = data-array writes, write_misses = 0. A hit is one data read (load, ifetch, data sent out) or one data write (store hit); a miss adds one tag probe; fills, write-backs into the cache and migrated blocks are data writes.",
+    "Cache latencies passed to McPAT are the Haswell values of configs/core_haswell.json (L1I 1, L1D 4, L2 8, L3 22 cycles); sizes and associativity come from the P2 gem5 config. They only set McPAT's array timing target.",
+    "Ruby has no write buffers; McPAT buffer sizes use number_of_TBEs for the miss, fill and write-back buffers.",
+    "The LLC is 16 McPAT L3 instances, one per bank (D3).",
+    "The NoC is one McPAT 4x4 mesh with 128-bit flits and 5-port routers. total_accesses = sum of Garnet router crossbar_activity (flit traversals). Its dynamic power is split over the 16 routers by crossbar_activity and its leakage evenly (D4).",
+    "gem5's voltage domain stays at its default; voltage enters only through McPAT."
+  ]
+}

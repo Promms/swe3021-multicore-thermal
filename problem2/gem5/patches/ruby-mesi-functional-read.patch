@@ -1,0 +1,62 @@
+diff --git a/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm b/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
+index 26c3ead3..c70969e7 100644
+--- a/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
++++ b/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
+@@ -728,13 +728,16 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+       assert(is_valid(cache_entry));
+       out_msg.addr := address;
+       out_msg.Class := CoherenceClass:PUTX;
++      // A functional read takes the data of any PUTX in flight, so a
++      // clean PUTX carries the block too. MessageSize still says whether
++      // the data is sent.
++      out_msg.DataBlk := cache_entry.DataBlk;
+       out_msg.Dirty := cache_entry.Dirty;
+       out_msg.Sender:= machineID;
+       out_msg.Dest := createMachineID(MachineType:L1Cache, version);
+ 
+       if (cache_entry.Dirty) {
+         out_msg.MessageSize := MessageSizeType:Writeback_Data;
+-        out_msg.DataBlk := cache_entry.DataBlk;
+       } else {
+         out_msg.MessageSize := MessageSizeType:Writeback_Control;
+       }
+diff --git a/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm b/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm
+index 82022f73..69d11158 100644
+--- a/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm
++++ b/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm
+@@ -625,13 +625,16 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+       assert(is_valid(cache_entry));
+       out_msg.addr := address;
+       out_msg.Type := CoherenceRequestType:PUTX;
++      // A functional read takes the data of any PUTX in flight, so a
++      // clean PUTX carries the block too. MessageSize still says whether
++      // the data is sent.
++      out_msg.DataBlk := cache_entry.DataBlk;
+       out_msg.Dirty := cache_entry.Dirty;
+       out_msg.Requestor:= machineID;
+       out_msg.Destination.add(mapAddressToRange(address, MachineType:L2Cache,
+                           l2_select_low_bit, l2_select_num_bits, clusterID));
+       if (cache_entry.Dirty) {
+         out_msg.MessageSize := MessageSizeType:Writeback_Data;
+-        out_msg.DataBlk := cache_entry.DataBlk;
+       } else {
+         out_msg.MessageSize := MessageSizeType:Writeback_Control;
+       }
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-dir.sm b/src/mem/ruby/protocol/MESI_Two_Level-dir.sm
+index 0b9a6654..a04d8fd9 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-dir.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-dir.sm
+@@ -49,8 +49,11 @@ machine(MachineType:Directory, "MESI Two Level directory protocol")
+     ID_W, AccessPermission:Busy, desc="Intermediate state for DMA_WRITE when in I";
+ 
+     M, AccessPermission:Maybe_Stale, desc="memory copy may be stale, i.e. other modified copies may exist";
+-    IM, AccessPermission:Busy, desc="Intermediate State I>M";
+-    MI, AccessPermission:Busy, desc="Intermediate State M>I";
++    // Memory, including a write it has accepted, holds the latest data
++    // in IM and MI. Maybe_Stale lets a functional read use it once no
++    // newer copy is found in a buffer or the network.
++    IM, AccessPermission:Maybe_Stale, desc="Intermediate State I>M";
++    MI, AccessPermission:Maybe_Stale, desc="Intermediate State M>I";
+     M_DRD, AccessPermission:Busy, desc="Intermediate State when there is a dma read";
+     M_DRDI, AccessPermission:Busy, desc="Intermediate State when there is a dma read";
+     M_DWR, AccessPermission:Busy, desc="Intermediate State when there is a dma write";

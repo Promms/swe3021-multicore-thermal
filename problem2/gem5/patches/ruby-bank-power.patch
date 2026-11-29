@@ -1,0 +1,1003 @@
+From 24cdba08e3a2db0221cc0972b1c788c1ab88f918 Mon Sep 17 00:00:00 2001
+From: Promms <217555501+Promms@users.noreply.github.com>
+Date: Mon, 23 Nov 2026 23:03:41 +0900
+Subject: [PATCH] mem-ruby: Add LLC bank power gating with remap to MESI LLC
+
+BankPowerController turns MESI_Two_Level-L2cache banks off and on
+(GDP write-back variant). A bank being turned off writes back its
+blocks through the replacement path. While off, its controller
+forwards L1 requests, responses and unblocks to a target bank, keeping
+the original requestor. Turning on writes back the target's blocks of
+this bank's addresses. Both MESI_Two_Level and MESI_Three_Level use
+this LLC file. Without commands the protocol behaves as before.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ configs/ruby/MESI_Three_Level.py              |   1 +
+ configs/ruby/MESI_Two_Level.py                |   1 +
+ src/mem/ruby/SConscript                       |   2 +
+ .../ruby/protocol/MESI_Two_Level-L2cache.sm   | 178 +++++++++-
+ src/mem/ruby/protocol/MESI_Two_Level-msg.sm   |  20 ++
+ src/mem/ruby/structures/BankPower.cc          | 321 ++++++++++++++++++
+ .../ruby/structures/BankPowerController.py    |  22 ++
+ src/mem/ruby/structures/BankPowerMsg.hh       |  49 +++
+ src/mem/ruby/structures/BankPowerPort.hh      | 149 ++++++++
+ src/mem/ruby/structures/SConscript            |   3 +
+ .../ruby/caches/mesi_three_level/l3_cache.py  |   1 +
+ .../ruby/caches/mesi_two_level/l2_cache.py    |   1 +
+ 12 files changed, 745 insertions(+), 3 deletions(-)
+ create mode 100755 src/mem/ruby/structures/BankPower.cc
+ create mode 100755 src/mem/ruby/structures/BankPowerController.py
+ create mode 100755 src/mem/ruby/structures/BankPowerMsg.hh
+ create mode 100755 src/mem/ruby/structures/BankPowerPort.hh
+
+diff --git a/configs/ruby/MESI_Three_Level.py b/configs/ruby/MESI_Three_Level.py
+index 28f4dda3..86f2ec60 100644
+--- a/configs/ruby/MESI_Three_Level.py
++++ b/configs/ruby/MESI_Three_Level.py
+@@ -263,6 +263,7 @@ def create_system(
+             l2_cntrl.L1RequestToL2Cache = MessageBuffer()
+             l2_cntrl.L1RequestToL2Cache.in_port = ruby_system.network.out_port
+             l2_cntrl.responseToL2Cache = MessageBuffer()
++            l2_cntrl.powerQueue = MessageBuffer()
+             l2_cntrl.responseToL2Cache.in_port = ruby_system.network.out_port
+ 
+     # Run each of the ruby memory controllers at a ratio of the frequency of
+diff --git a/configs/ruby/MESI_Two_Level.py b/configs/ruby/MESI_Two_Level.py
+index c2de571f..c4a78fa5 100644
+--- a/configs/ruby/MESI_Two_Level.py
++++ b/configs/ruby/MESI_Two_Level.py
+@@ -176,6 +176,7 @@ def create_system(
+         l2_cntrl.L1RequestToL2Cache = MessageBuffer()
+         l2_cntrl.L1RequestToL2Cache.in_port = ruby_system.network.out_port
+         l2_cntrl.responseToL2Cache = MessageBuffer()
++        l2_cntrl.powerQueue = MessageBuffer()
+         l2_cntrl.responseToL2Cache.in_port = ruby_system.network.out_port
+ 
+     # Run each of the ruby memory controllers at a ratio of the frequency of
+diff --git a/src/mem/ruby/SConscript b/src/mem/ruby/SConscript
+index ea97d727..adbb429e 100644
+--- a/src/mem/ruby/SConscript
++++ b/src/mem/ruby/SConscript
+@@ -107,6 +107,8 @@ MakeInclude('common/TriggerQueue.hh')
+ MakeInclude('common/Set.hh')
+ MakeInclude('common/WriteMask.hh')
+ MakeInclude('network/MessageBuffer.hh')
++MakeInclude('structures/BankPowerMsg.hh')
++MakeInclude('structures/BankPowerPort.hh')
+ MakeInclude('structures/CacheMemory.hh')
+ MakeInclude('structures/DirectoryMemory.hh')
+ MakeInclude('structures/PerfectCacheMemory.hh')
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+index b58084b4..2623ac6d 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+@@ -43,6 +43,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+    Cycles l2_request_latency := 2;
+    Cycles l2_response_latency := 2;
+    Cycles to_l1_latency := 1;
++   Cycles remap_latency := 1;
+ 
+   // Message Queues
+   // From local bank of L2 cache TO the network
+@@ -64,6 +65,9 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+ 
+   MessageBuffer * responseToL2Cache, network="From", virtual_network="1",
+     vnet_type="response";  // a local L1 || Memory -> this L2 bank
++
++  // Bank power changes: one message per block to write back
++  MessageBuffer * powerQueue;
+ {
+   // STATES
+   state_declaration(State, desc="L2 Cache states", default="L2Cache_State_NP") {
+@@ -136,6 +140,14 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     Flush_NP_Clean, desc="Flush request not present in requestor L1 and L0, clean data, no write to mem";
+     Flush_Data, desc="Data from L1 for flush, need to write to mem";
+     Flush_Data_Clean, desc="Data from L1 for flush, no write to mem";
++
++    // bank power gating
++    Fwd_Request,  desc="Bank is off: forward an L1 request to the target";
++    Fwd_Response, desc="Bank is off: forward an L1 response to the target";
++    Fwd_Unblock,  desc="Bank is off: forward an L1 unblock to the target";
++    Power_Stall,  desc="Bank is turning on: retry the request later";
++    Power_Wait,   desc="Block to write back is busy: retry later";
++    Power_Done,   desc="Block to write back is gone";
+   }
+ 
+   // TYPES
+@@ -170,6 +182,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+   }
+ 
+   TBETable TBEs, template="<L2Cache_TBE>", constructor="m_number_of_TBEs";
++  BankPowerPort bankPower, constructor="m_version, m_L2cache_ptr, m_powerQueue_ptr, this, m_ruby_system";
+ 
+   Tick clockEdge();
+   Tick cyclesToTicks(Cycles c);
+@@ -320,6 +333,8 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+   out_port(L1RequestL2Network_out, RequestMsg, L1RequestFromL2Cache);
+   out_port(DirRequestL2Network_out, RequestMsg, DirRequestFromL2Cache);
+   out_port(responseL2Network_out, ResponseMsg, responseFromL2Cache);
++  // forwarded unblocks use the vnet 2 buffer
++  out_port(unblockL2Network_out, ResponseMsg, L1RequestFromL2Cache);
+ 
+ 
+   in_port(L1unblockNetwork_in, ResponseMsg, unblockToL2Cache, rank = 2) {
+@@ -332,7 +347,10 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+                 in_msg.Sender, in_msg.Type, in_msg.Destination);
+ 
+         assert(in_msg.Destination.isElement(machineID));
+-        if (in_msg.Type == CoherenceResponseType:EXCLUSIVE_UNBLOCK) {
++        if (bankPower.forwardOther(in_msg.addr,
++                                   is_valid(cache_entry) || is_valid(tbe))) {
++          trigger(Event:Fwd_Unblock, in_msg.addr, cache_entry, tbe);
++        } else if (in_msg.Type == CoherenceResponseType:EXCLUSIVE_UNBLOCK) {
+           trigger(Event:Exclusive_Unblock, in_msg.addr, cache_entry, tbe);
+         } else if (in_msg.Type == CoherenceResponseType:UNBLOCK) {
+           trigger(Event:Unblock, in_msg.addr, cache_entry, tbe);
+@@ -352,7 +370,11 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+         Entry cache_entry := getCacheEntry(in_msg.addr);
+         TBE tbe := TBEs[in_msg.addr];
+ 
+-        if(machineIDToMachineType(in_msg.Sender) == MachineType:L1Cache) {
++        if(machineIDToMachineType(in_msg.Sender) == MachineType:L1Cache &&
++           bankPower.forwardOther(in_msg.addr,
++                                  is_valid(cache_entry) || is_valid(tbe))) {
++          trigger(Event:Fwd_Response, in_msg.addr, cache_entry, tbe);
++        } else if(machineIDToMachineType(in_msg.Sender) == MachineType:L1Cache) {
+           if(in_msg.Type == CoherenceResponseType:DATA) {
+             if (in_msg.Dirty) {
+               trigger(Event:WB_Data, in_msg.addr, cache_entry, tbe);
+@@ -398,7 +420,13 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+         assert(machineIDToMachineType(in_msg.Requestor) == MachineType:L1Cache);
+         assert(in_msg.Destination.isElement(machineID));
+ 
+-        if (in_msg.Type == CoherenceRequestType:FLUSH) {
++        int power_action := bankPower.requestAction(in_msg.addr,
++                              is_valid(cache_entry) || is_valid(tbe));
++        if (power_action == 1) {
++          trigger(Event:Fwd_Request, in_msg.addr, cache_entry, tbe);
++        } else if (power_action == 2) {
++          trigger(Event:Power_Stall, in_msg.addr, cache_entry, tbe);
++        } else if (in_msg.Type == CoherenceRequestType:FLUSH) {
+           if (in_msg.Dirty || (is_valid(cache_entry) && cache_entry.Dirty)) {
+             trigger(Event:Flush, in_msg.addr, cache_entry, tbe);
+           } else {
+@@ -444,6 +472,34 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+   }
+ 
+ 
++  // Bank power write-backs. Declared last: SLICC serves in_ports in
++  // declaration order, and busy blocks here are retried many times.
++  in_port(powerIn, BankPowerMsg, powerQueue, rank = 3) {
++    if (powerIn.isReady(clockEdge())) {
++      peek(powerIn, BankPowerMsg) {
++        Entry cache_entry := getCacheEntry(in_msg.addr);
++        TBE tbe := TBEs[in_msg.addr];
++        if (is_valid(tbe)) {
++          trigger(Event:Power_Wait, in_msg.addr, cache_entry, tbe);
++        } else if (is_valid(cache_entry)) {
++          if (cache_entry.CacheState == State:SS ||
++              cache_entry.CacheState == State:M ||
++              cache_entry.CacheState == State:MT) {
++            if (cache_entry.Dirty) {
++              trigger(Event:L2_Replacement, in_msg.addr, cache_entry, tbe);
++            } else {
++              trigger(Event:L2_Replacement_clean, in_msg.addr, cache_entry, tbe);
++            }
++          } else {
++            trigger(Event:Power_Wait, in_msg.addr, cache_entry, tbe);
++          }
++        } else {
++          trigger(Event:Power_Done, in_msg.addr, cache_entry, tbe);
++        }
++      }
++    }
++  }
++
+   // ACTIONS
+ 
+   action(a_issueFetchToMemory, "a", desc="fetch data from memory") {
+@@ -644,11 +700,87 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     }
+   }
+ 
++  // bank power gating actions
++  action(fr_forwardRequest, "fr", desc="Forward an L1 request to the target bank") {
++    peek(L1RequestL2Network_in, RequestMsg) {
++      enqueue(DirRequestL2Network_out, RequestMsg, remap_latency) {
++        out_msg.addr := in_msg.addr;
++        out_msg.Type := in_msg.Type;
++        out_msg.AccessMode := in_msg.AccessMode;
++        out_msg.Requestor := in_msg.Requestor;
++        out_msg.Destination.add(createMachineID(MachineType:L2Cache,
++                                intToID(bankPower.targetBank())));
++        out_msg.MessageSize := in_msg.MessageSize;
++        out_msg.DataBlk := in_msg.DataBlk;
++        out_msg.Len := in_msg.Len;
++        out_msg.Dirty := in_msg.Dirty;
++        out_msg.Prefetch := in_msg.Prefetch;
++        out_msg.Forwarded := true;
++      }
++    }
++    bankPower.forwarded(address);
++  }
++
++  action(fs_forwardResponse, "fs", desc="Forward an L1 response to the target bank") {
++    peek(responseL2Network_in, ResponseMsg) {
++      enqueue(responseL2Network_out, ResponseMsg, remap_latency) {
++        out_msg.addr := in_msg.addr;
++        out_msg.Type := in_msg.Type;
++        out_msg.Sender := in_msg.Sender;
++        out_msg.Destination.add(createMachineID(MachineType:L2Cache,
++                                intToID(bankPower.targetBank())));
++        out_msg.DataBlk := in_msg.DataBlk;
++        out_msg.Dirty := in_msg.Dirty;
++        out_msg.AckCount := in_msg.AckCount;
++        out_msg.MessageSize := in_msg.MessageSize;
++        out_msg.Forwarded := true;
++      }
++    }
++    bankPower.forwarded(address);
++  }
++
++  action(fu_forwardUnblock, "fu", desc="Forward an L1 unblock to the target bank") {
++    peek(L1unblockNetwork_in, ResponseMsg) {
++      enqueue(unblockL2Network_out, ResponseMsg, remap_latency) {
++        out_msg.addr := in_msg.addr;
++        out_msg.Type := in_msg.Type;
++        out_msg.Sender := in_msg.Sender;
++        out_msg.Destination.add(createMachineID(MachineType:L2Cache,
++                                intToID(bankPower.targetBank())));
++        out_msg.DataBlk := in_msg.DataBlk;
++        out_msg.Dirty := in_msg.Dirty;
++        out_msg.AckCount := in_msg.AckCount;
++        out_msg.MessageSize := in_msg.MessageSize;
++        out_msg.Forwarded := true;
++      }
++    }
++    bankPower.forwarded(address);
++  }
++
++  action(pr_recycleL1RequestQueue, "pr", desc="Retry an L1 request while the bank turns on") {
++    L1RequestL2Network_in.recycle(clockEdge(), cyclesToTicks(recycle_latency));
++  }
++
++  action(pw_recyclePowerQueue, "pw", desc="Retry a write-back of a busy block") {
++    powerIn.recycle(clockEdge(), cyclesToTicks(recycle_latency));
++  }
++
++  action(pd_writebackDone, "pd", desc="Tell the bank power controller a write-back is done") {
++    peek(powerIn, BankPowerMsg) {
++      bankPower.writebackDone(in_msg.bank);
++    }
++  }
++
++  action(pp_popPowerQueue, "pp", desc="Pop the bank power queue") {
++    powerIn.dequeue(clockEdge());
++  }
++
+   // OTHER ACTIONS
+   action(i_allocateTBE, "i", desc="Allocate TBE for request") {
+     check_allocate(TBEs);
+     assert(is_valid(cache_entry));
+     TBEs.allocate(address);
++    bankPower.tbeAlloc(address);
+     set_tbe(TBEs[address]);
+     tbe.L1_GetS_IDs.clear();
+     tbe.DataBlk := cache_entry.DataBlk;
+@@ -658,20 +790,30 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+ 
+   action(s_deallocateTBE, "s", desc="Deallocate external TBE") {
+     TBEs.deallocate(address);
++    bankPower.tbeFree(address);
+     unset_tbe();
+   }
+ 
+   action(jj_popL1RequestQueue, "\j", desc="Pop incoming L1 request queue") {
++    peek(L1RequestL2Network_in, RequestMsg) {
++      bankPower.consumed(in_msg.addr, in_msg.Forwarded);
++    }
+     Tick delay := L1RequestL2Network_in.dequeue(clockEdge());
+     profileMsgDelay(0, ticksToCycles(delay));
+   }
+ 
+   action(k_popUnblockQueue, "k", desc="Pop incoming unblock queue") {
++    peek(L1unblockNetwork_in, ResponseMsg) {
++      bankPower.consumed(in_msg.addr, in_msg.Forwarded);
++    }
+     Tick delay := L1unblockNetwork_in.dequeue(clockEdge());
+     profileMsgDelay(0, ticksToCycles(delay));
+   }
+ 
+   action(o_popIncomingResponseQueue, "o", desc="Pop Incoming Response queue") {
++    peek(responseL2Network_in, ResponseMsg) {
++      bankPower.consumed(in_msg.addr, in_msg.Forwarded);
++    }
+     Tick delay := responseL2Network_in.dequeue(clockEdge());
+     profileMsgDelay(1, ticksToCycles(delay));
+   }
+@@ -1325,4 +1467,34 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     o_popIncomingResponseQueue;
+     kd_wakeUpDependents;
+   }
++
++  // bank power gating
++  transition(NP, Fwd_Request) {
++    fr_forwardRequest;
++    jj_popL1RequestQueue;
++  }
++
++  transition(NP, Fwd_Response) {
++    fs_forwardResponse;
++    o_popIncomingResponseQueue;
++  }
++
++  transition(NP, Fwd_Unblock) {
++    fu_forwardUnblock;
++    k_popUnblockQueue;
++  }
++
++  transition(NP, Power_Stall) {
++    pr_recycleL1RequestQueue;
++  }
++
++  transition(NP, Power_Done) {
++    pd_writebackDone;
++    pp_popPowerQueue;
++  }
++
++  transition({SS, M, MT, M_I, MT_I, MCT_I, I_I, S_I, ISS, IS, IM, SS_MB, MT_MB,
++              MT_IIB, MT_IB, MT_SB, I_F, I_FF, MT_F}, Power_Wait) {
++    pw_recyclePowerQueue;
++  }
+ }
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+index 7c215505..6f734fb9 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+@@ -74,6 +74,7 @@ structure(RequestMsg, desc="...", interface="Message") {
+   int Len;
+   bool Dirty, default="false",  desc="Dirty bit";
+   PrefetchBit Prefetch,         desc="Is this a prefetch request";
++  bool Forwarded, default="false", desc="Forwarded by an LLC bank that is off";
+ 
+   bool functionalRead(Packet *pkt) {
+     // Only PUTX messages contains the data block
+@@ -100,6 +101,7 @@ structure(ResponseMsg, desc="...", interface="Message") {
+   DataBlock DataBlk,            desc="Data for the cache line";
+   bool Dirty, default="false",  desc="Dirty bit";
+   int AckCount, default="0",  desc="number of acks in this message";
++  bool Forwarded, default="false", desc="Forwarded by an LLC bank that is off";
+   MessageSizeType MessageSize,  desc="size category of the message";
+ 
+   bool functionalRead(Packet *pkt) {
+@@ -120,3 +122,21 @@ structure(ResponseMsg, desc="...", interface="Message") {
+     return testAndWrite(addr, DataBlk, pkt);
+   }
+ }
++
++// LLC bank power gating (mem/ruby/structures/BankPowerPort.hh)
++structure(BankPowerMsg, desc="Write back one block for a bank power change",
++          interface="Message", external="yes") {
++  Addr addr,  desc="Block to write back";
++  int bank,   desc="Bank whose power change queued it";
++}
++
++structure(BankPowerPort, external="yes") {
++  int requestAction(Addr, bool);
++  bool forwardOther(Addr, bool);
++  int targetBank();
++  void forwarded(Addr);
++  void consumed(Addr, bool);
++  void tbeAlloc(Addr);
++  void tbeFree(Addr);
++  void writebackDone(int);
++}
+diff --git a/src/mem/ruby/structures/BankPower.cc b/src/mem/ruby/structures/BankPower.cc
+new file mode 100755
+index 00000000..68bb6ced
+--- /dev/null
++++ b/src/mem/ruby/structures/BankPower.cc
+@@ -0,0 +1,321 @@
++#include <set>
++
++#include "base/logging.hh"
++#include "base/trace.hh"
++#include "debug/BankPower.hh"
++#include "mem/ruby/network/MessageBuffer.hh"
++#include "mem/ruby/slicc_interface/AbstractController.hh"
++#include "mem/ruby/structures/BankPowerMsg.hh"
++#include "mem/ruby/structures/BankPowerPort.hh"
++#include "mem/ruby/structures/CacheMemory.hh"
++#include "mem/ruby/system/RubySystem.hh"
++#include "sim/cur_tick.hh"
++
++namespace gem5
++{
++
++namespace ruby
++{
++
++BankPowerController *BankPowerController::s_instance = nullptr;
++
++BankPowerController::BankPowerController(const Params &p)
++    : SimObject(p), m_num_banks(p.num_banks), m_block_bits(p.block_bits),
++      m_banks(p.num_banks),
++      m_tbes(p.num_banks, std::vector<int>(p.num_banks, 0)),
++      stats(this)
++{
++    fatal_if(m_num_banks <= 0 || (m_num_banks & (m_num_banks - 1)),
++             "BankPowerController: num_banks must be a power of two");
++    fatal_if(s_instance, "Only one BankPowerController is supported");
++    s_instance = this;
++}
++
++void
++BankPowerController::registerPort(int bank, BankPowerPort *port)
++{
++    fatal_if(bank < 0 || bank >= m_num_banks,
++             "LLC bank %d outside BankPowerController num_banks %d",
++             bank, m_num_banks);
++    fatal_if(m_banks[bank].port, "LLC bank %d registered twice", bank);
++    m_banks[bank].port = port;
++}
++
++void
++BankPowerController::setState(int bank, State s)
++{
++    Bank &b = m_banks[bank];
++    if (b.state == ON && s != ON)
++        b.offSince = curTick();
++    if (b.state != ON && s == ON)
++        stats.offTicks[bank] += curTick() - b.offSince;
++    DPRINTF(BankPower, "bank %d: %d -> %d (target %d)\n", bank, b.state, s,
++            b.target);
++    b.state = s;
++}
++
++bool
++BankPowerController::turnOff(int bank, int target)
++{
++    if (bank < 0 || bank >= m_num_banks || target < 0 ||
++        target >= m_num_banks || bank == target)
++        return false;
++    Bank &b = m_banks[bank];
++    if (b.state != ON || m_banks[target].state != ON || !b.port ||
++        !m_banks[target].port)
++        return false;
++    // A target is never turned off (GDP 4.1.1).
++    for (int i = 0; i < m_num_banks; i++)
++        if (m_banks[i].state != ON && m_banks[i].target == bank)
++            return false;
++    b.target = target;
++    setState(bank, OFFING);
++    stats.turnOffs[bank]++;
++    b.pending += queueWritebacks(bank, -1, bank);
++    check(bank);
++    return true;
++}
++
++bool
++BankPowerController::turnOn(int bank)
++{
++    if (bank < 0 || bank >= m_num_banks || m_banks[bank].state != OFF)
++        return false;
++    Bank &b = m_banks[bank];
++    setState(bank, ONING);
++    stats.turnOns[bank]++;
++    b.pending += queueWritebacks(b.target, bank, bank);
++    check(bank);
++    return true;
++}
++
++int
++BankPowerController::queueWritebacks(int holder, int home, int bank)
++{
++    BankPowerPort *port = m_banks[holder].port;
++    CacheMemory *cache = port->cache();
++    std::set<Addr> addrs;
++    for (int i = 0; i < cache->getNumBlocks(); i++) {
++        Addr a = cache->getAddressAtIdx(i);
++        // getAddressAtIdx returns 0 for an invalid way.
++        if (a == 0 && !cache->isTagPresent(0))
++            continue;
++        if (home < 0 || homeBank(a) == home)
++            addrs.insert(a);
++    }
++    for (Addr a : addrs)
++        port->queueWriteback(a, bank);
++    stats.writebacks[bank] += addrs.size();
++    DPRINTF(BankPower, "bank %d: queued %d write-backs on bank %d\n", bank,
++            addrs.size(), holder);
++    return addrs.size();
++}
++
++void
++BankPowerController::check(int bank)
++{
++    Bank &b = m_banks[bank];
++    if (b.pending)
++        return;
++    if (b.state == OFFING) {
++        for (int h = 0; h < m_num_banks; h++)
++            if (m_tbes[bank][h])
++                return;
++        // Blocks that were busy when the write-backs were queued.
++        b.pending += queueWritebacks(bank, -1, bank);
++        if (!b.pending)
++            setState(bank, OFF);
++    } else if (b.state == ONING) {
++        if (b.sent != b.consumed || m_tbes[b.target][bank])
++            return;
++        b.pending += queueWritebacks(b.target, bank, bank);
++        if (!b.pending) {
++            setState(bank, ON);
++            b.target = -1;
++        }
++    }
++}
++
++void
++BankPowerController::forwarded(int bank)
++{
++    m_banks[bank].sent++;
++    stats.remaps[bank]++;
++}
++
++void
++BankPowerController::consumedForwarded(Addr addr)
++{
++    int home = homeBank(addr);
++    m_banks[home].consumed++;
++    check(home);
++}
++
++void
++BankPowerController::tbeAlloc(int bank, Addr addr)
++{
++    m_tbes[bank][homeBank(addr)]++;
++}
++
++void
++BankPowerController::tbeFree(int bank, Addr addr)
++{
++    int home = homeBank(addr);
++    panic_if(m_tbes[bank][home] <= 0, "bank %d TBE count underflow", bank);
++    m_tbes[bank][home]--;
++    if (m_banks[bank].state == OFFING)
++        check(bank);
++    if (m_banks[home].state == ONING && m_banks[home].target == bank)
++        check(home);
++}
++
++void
++BankPowerController::writebackDone(int bank)
++{
++    panic_if(m_banks[bank].pending <= 0, "bank %d write-back underflow",
++             bank);
++    m_banks[bank].pending--;
++    check(bank);
++}
++
++BankPowerController::BankPowerStats::BankPowerStats(
++    BankPowerController *c)
++    : statistics::Group(c), ctrl(c),
++      ADD_STAT(remaps, statistics::units::Count::get(),
++               "Messages this bank forwarded to its target"),
++      ADD_STAT(writebacks, statistics::units::Count::get(),
++               "Blocks queued for write-back for this bank's power changes"),
++      ADD_STAT(offTicks, statistics::units::Tick::get(),
++               "Ticks this bank was not ON"),
++      ADD_STAT(turnOffs, statistics::units::Count::get(),
++               "Times this bank was turned off"),
++      ADD_STAT(turnOns, statistics::units::Count::get(),
++               "Times this bank was turned on")
++{
++    for (auto *v : {&remaps, &writebacks, &offTicks, &turnOffs, &turnOns})
++        v->init(c->m_num_banks);
++}
++
++void
++BankPowerController::BankPowerStats::preDumpStats()
++{
++    statistics::Group::preDumpStats();
++    // Count the current off period up to now and restart it, so each dump
++    // holds the off time of its own interval.
++    for (int i = 0; i < ctrl->m_num_banks; i++) {
++        Bank &b = ctrl->m_banks[i];
++        if (b.state != ON) {
++            offTicks[i] += curTick() - b.offSince;
++            b.offSince = curTick();
++        }
++    }
++}
++
++BankPowerPort::BankPowerPort(int version, CacheMemory *cache,
++                             MessageBuffer *queue, AbstractController *ctrl,
++                             RubySystem *rs)
++    : m_version(version), m_cache(cache), m_queue(queue), m_ctrl(ctrl),
++      m_rs(rs)
++{
++    if (BankPowerController::instance()) {
++        BankPowerController::instance()->registerPort(version, this);
++        m_registered = true;
++    }
++}
++
++BankPowerController *
++BankPowerPort::ctl()
++{
++    return m_registered ? BankPowerController::instance() : nullptr;
++}
++
++int
++BankPowerPort::requestAction(Addr addr, bool local)
++{
++    BankPowerController *c = ctl();
++    if (!c)
++        return 0;
++    switch (c->state(m_version)) {
++      case BankPowerController::ON:
++        return 0;
++      case BankPowerController::OFFING:
++        return local ? 0 : 1;
++      case BankPowerController::OFF:
++        panic_if(local, "bank %d is off but holds %#x", m_version, addr);
++        return 1;
++      default: // ONING
++        panic_if(local, "bank %d is turning on but holds %#x", m_version,
++                 addr);
++        return 2;
++    }
++}
++
++bool
++BankPowerPort::forwardOther(Addr addr, bool local)
++{
++    BankPowerController *c = ctl();
++    if (!c)
++        return false;
++    switch (c->state(m_version)) {
++      case BankPowerController::ON:
++        return false;
++      case BankPowerController::OFFING:
++        return !local;
++      default: // OFF, ONING
++        panic_if(local, "bank %d is not on but holds %#x", m_version, addr);
++        return true;
++    }
++}
++
++int
++BankPowerPort::targetBank()
++{
++    int t = ctl()->targetOf(m_version);
++    panic_if(t < 0, "bank %d forwards without a target", m_version);
++    return t;
++}
++
++void
++BankPowerPort::forwarded(Addr addr)
++{
++    ctl()->forwarded(m_version);
++}
++
++void
++BankPowerPort::consumed(Addr addr, bool was_forwarded)
++{
++    if (was_forwarded && ctl())
++        ctl()->consumedForwarded(addr);
++}
++
++void
++BankPowerPort::tbeAlloc(Addr addr)
++{
++    if (ctl())
++        ctl()->tbeAlloc(m_version, addr);
++}
++
++void
++BankPowerPort::tbeFree(Addr addr)
++{
++    if (ctl())
++        ctl()->tbeFree(m_version, addr);
++}
++
++void
++BankPowerPort::writebackDone(int bank)
++{
++    ctl()->writebackDone(bank);
++}
++
++void
++BankPowerPort::queueWriteback(Addr addr, int bank)
++{
++    MsgPtr msg = std::make_shared<BankPowerMsg>(
++        m_ctrl->clockEdge(), m_rs->getBlockSizeBytes(), m_rs, addr, bank);
++    m_queue->enqueue(msg, m_ctrl->clockEdge(), m_ctrl->cyclesToTicks(Cycles(1)),
++                     m_rs->getRandomization(), m_rs->getWarmupEnabled());
++}
++
++} // namespace ruby
++} // namespace gem5
+diff --git a/src/mem/ruby/structures/BankPowerController.py b/src/mem/ruby/structures/BankPowerController.py
+new file mode 100755
+index 00000000..8110e1b8
+--- /dev/null
++++ b/src/mem/ruby/structures/BankPowerController.py
+@@ -0,0 +1,22 @@
++from m5.params import *
++from m5.SimObject import (
++    PyBindMethod,
++    SimObject,
++)
++
++
++class BankPowerController(SimObject):
++    """LLC bank power gating with remap (see BankPowerPort.hh)."""
++
++    type = "BankPowerController"
++    cxx_class = "gem5::ruby::BankPowerController"
++    cxx_header = "mem/ruby/structures/BankPowerPort.hh"
++    cxx_exports = [
++        PyBindMethod("turnOff"),
++        PyBindMethod("turnOn"),
++        PyBindMethod("bankState"),
++        PyBindMethod("targetOf"),
++    ]
++
++    num_banks = Param.Int("Number of LLC banks (a power of two)")
++    block_bits = Param.Int(6, "log2 of the block size; bank = next bits")
+diff --git a/src/mem/ruby/structures/BankPowerMsg.hh b/src/mem/ruby/structures/BankPowerMsg.hh
+new file mode 100755
+index 00000000..571c25fd
+--- /dev/null
++++ b/src/mem/ruby/structures/BankPowerMsg.hh
+@@ -0,0 +1,49 @@
++/*
++ * Message on an LLC bank's power queue: "write back this block for bank
++ * power change m_bank". BankPowerController puts one message per valid
++ * block on the queue of the bank that holds the block.
++ */
++
++#ifndef __MEM_RUBY_STRUCTURES_BANKPOWERMSG_HH__
++#define __MEM_RUBY_STRUCTURES_BANKPOWERMSG_HH__
++
++#include <iostream>
++#include <memory>
++
++#include "mem/ruby/common/Address.hh"
++#include "mem/ruby/slicc_interface/Message.hh"
++
++namespace gem5
++{
++
++namespace ruby
++{
++
++class BankPowerMsg : public Message
++{
++  public:
++    BankPowerMsg(Tick cur_time, int block_size, const RubySystem *rs,
++                 Addr addr, int bank)
++        : Message(cur_time, block_size, rs), m_addr(addr), m_bank(bank)
++    {}
++
++    MsgPtr clone() const override
++    {
++        return std::shared_ptr<Message>(new BankPowerMsg(*this));
++    }
++
++    void
++    print(std::ostream &out) const override
++    {
++        out << "[BankPowerMsg addr=" << std::hex << m_addr << std::dec
++            << " bank=" << m_bank << "]";
++    }
++
++    Addr m_addr;
++    int m_bank;
++};
++
++} // namespace ruby
++} // namespace gem5
++
++#endif // __MEM_RUBY_STRUCTURES_BANKPOWERMSG_HH__
+diff --git a/src/mem/ruby/structures/BankPowerPort.hh b/src/mem/ruby/structures/BankPowerPort.hh
+new file mode 100755
+index 00000000..cd1a99f3
+--- /dev/null
++++ b/src/mem/ruby/structures/BankPowerPort.hh
+@@ -0,0 +1,149 @@
++/*
++ * LLC bank power gating with remap (GDP write-back variant).
++ *
++ * BankPowerController holds the power state and target of every LLC bank.
++ * Python calls turnOff(bank, target) and turnOn(bank) between simulate()
++ * calls. Each LLC (Ruby L2Cache) controller owns a BankPowerPort that the
++ * SLICC code asks what to do with a message and tells about forwarded
++ * messages, TBEs and finished write-backs.
++ *
++ * States: ON -> OFFING -> OFF -> ONING -> ON.
++ * OFFING: the bank writes back all its blocks. Messages for blocks it still
++ *         holds (entry or TBE) stay here, the rest go to the target.
++ * OFF:    every message from an L1 goes to the target.
++ * ONING:  the target writes back the blocks whose home is this bank.
++ *         Requests wait at this bank, responses and unblocks still go to
++ *         the target.
++ * A bank becomes OFF when it has no block, no TBE and no queued write-back.
++ * It becomes ON when the target has no block or TBE of this bank's
++ * addresses, no queued write-back for it, and every forwarded message has
++ * been consumed by the target.
++ */
++
++#ifndef __MEM_RUBY_STRUCTURES_BANKPOWERPORT_HH__
++#define __MEM_RUBY_STRUCTURES_BANKPOWERPORT_HH__
++
++#include <vector>
++
++#include "base/statistics.hh"
++#include "mem/ruby/common/Address.hh"
++#include "params/BankPowerController.hh"
++#include "sim/sim_object.hh"
++
++namespace gem5
++{
++
++namespace ruby
++{
++
++class AbstractController;
++class CacheMemory;
++class MessageBuffer;
++class RubySystem;
++class BankPowerPort;
++
++class BankPowerController : public SimObject
++{
++  public:
++    enum State { ON = 0, OFFING = 1, OFF = 2, ONING = 3 };
++
++    PARAMS(BankPowerController);
++    BankPowerController(const Params &p);
++
++    static BankPowerController *instance() { return s_instance; }
++
++    // Python interface. Return false if the request is not allowed now.
++    bool turnOff(int bank, int target);
++    bool turnOn(int bank);
++    int bankState(int bank) const { return m_banks.at(bank).state; }
++    int targetOf(int bank) const { return m_banks.at(bank).target; }
++
++    // Called by BankPowerPort.
++    void registerPort(int bank, BankPowerPort *port);
++    State state(int bank) const { return m_banks[bank].state; }
++    int homeBank(Addr addr) const
++    {
++        return (addr >> m_block_bits) & (m_num_banks - 1);
++    }
++    void forwarded(int bank);
++    void consumedForwarded(Addr addr);
++    void tbeAlloc(int bank, Addr addr);
++    void tbeFree(int bank, Addr addr);
++    void writebackDone(int bank);
++
++  private:
++    struct Bank
++    {
++        State state = ON;
++        int target = -1;
++        BankPowerPort *port = nullptr;
++        int pending = 0;      // queued write-backs for this change
++        uint64_t sent = 0;    // messages this bank forwarded
++        uint64_t consumed = 0; // forwarded messages its target consumed
++        Tick offSince = 0;
++    };
++
++    void setState(int bank, State s);
++    // Queue a write-back on `holder` for every valid block whose home is
++    // `home` (or every block if home < 0). Returns the number queued.
++    int queueWritebacks(int holder, int home, int bank);
++    void check(int bank);
++
++    static BankPowerController *s_instance;
++
++    const int m_num_banks;
++    const int m_block_bits;
++    std::vector<Bank> m_banks;
++    // m_tbes[holder][home]: TBEs held by bank `holder` for addresses of
++    // bank `home`.
++    std::vector<std::vector<int>> m_tbes;
++
++    struct BankPowerStats : public statistics::Group
++    {
++        BankPowerStats(BankPowerController *ctrl);
++        void preDumpStats() override;
++
++        BankPowerController *ctrl;
++        statistics::Vector remaps;
++        statistics::Vector writebacks;
++        statistics::Vector offTicks;
++        statistics::Vector turnOffs;
++        statistics::Vector turnOns;
++    } stats;
++};
++
++class BankPowerPort
++{
++  public:
++    BankPowerPort(int version, CacheMemory *cache, MessageBuffer *queue,
++                  AbstractController *ctrl, RubySystem *rs);
++
++    // 0 = handle here, 1 = forward to the target, 2 = wait (recycle).
++    int requestAction(Addr addr, bool local);
++    // Responses and unblocks from L1s: true = forward to the target.
++    bool forwardOther(Addr addr, bool local);
++    int targetBank();
++    void forwarded(Addr addr);
++    void consumed(Addr addr, bool was_forwarded);
++    void tbeAlloc(Addr addr);
++    void tbeFree(Addr addr);
++    void writebackDone(int bank);
++
++    CacheMemory *cache() const { return m_cache; }
++    void queueWriteback(Addr addr, int bank);
++
++  private:
++    BankPowerController *ctl();
++
++    const int m_version;
++    CacheMemory *m_cache;
++    MessageBuffer *m_queue;
++    AbstractController *m_ctrl;
++    RubySystem *m_rs;
++    bool m_registered = false;
++};
++
++} // namespace ruby
++} // namespace gem5
++
++#endif // __MEM_RUBY_STRUCTURES_BANKPOWERPORT_HH__
+diff --git a/src/mem/ruby/structures/SConscript b/src/mem/ruby/structures/SConscript
+index 47314be8..f9287c33 100644
+--- a/src/mem/ruby/structures/SConscript
++++ b/src/mem/ruby/structures/SConscript
+@@ -47,6 +47,7 @@ SimObject('RubyCache.py', sim_objects=['RubyCache'])
+ SimObject('DirectoryMemory.py', sim_objects=['RubyDirectoryMemory'])
+ SimObject('RubyPrefetcher.py', sim_objects=['RubyPrefetcher'])
+ SimObject('WireBuffer.py', sim_objects=['RubyWireBuffer'])
++SimObject('BankPowerController.py', sim_objects=['BankPowerController'])
+ 
+ Source('DirectoryMemory.cc')
+ Source('CacheMemory.cc')
+@@ -58,5 +59,7 @@ Source('TimerTable.cc')
+ Source('BankedArray.cc')
+ Source('ALUFreeListArray.cc')
+ Source('TBEStorage.cc')
++Source('BankPower.cc')
++DebugFlag('BankPower')
+ if env['CONF']['RUBY_PROTOCOL_CHI']:
+     Source('MN_TBETable.cc')
+diff --git a/src/python/gem5/components/cachehierarchies/ruby/caches/mesi_three_level/l3_cache.py b/src/python/gem5/components/cachehierarchies/ruby/caches/mesi_three_level/l3_cache.py
+index 66ba9a2d..806196f0 100644
+--- a/src/python/gem5/components/cachehierarchies/ruby/caches/mesi_three_level/l3_cache.py
++++ b/src/python/gem5/components/cachehierarchies/ruby/caches/mesi_three_level/l3_cache.py
+@@ -89,4 +89,5 @@ class L3Cache(MESI_Three_Level_L2Cache_Controller):
+         self.L1RequestToL2Cache = MessageBuffer()
+         self.L1RequestToL2Cache.in_port = network.out_port
+         self.responseToL2Cache = MessageBuffer()
++        self.powerQueue = MessageBuffer()
+         self.responseToL2Cache.in_port = network.out_port
+diff --git a/src/python/gem5/components/cachehierarchies/ruby/caches/mesi_two_level/l2_cache.py b/src/python/gem5/components/cachehierarchies/ruby/caches/mesi_two_level/l2_cache.py
+index 0c6b9a57..cd68210c 100644
+--- a/src/python/gem5/components/cachehierarchies/ruby/caches/mesi_two_level/l2_cache.py
++++ b/src/python/gem5/components/cachehierarchies/ruby/caches/mesi_two_level/l2_cache.py
+@@ -77,4 +77,5 @@ class L2Cache(MESI_Two_Level_L2Cache_Controller):
+         self.L1RequestToL2Cache = MessageBuffer()
+         self.L1RequestToL2Cache.in_port = network.out_port
+         self.responseToL2Cache = MessageBuffer()
++        self.powerQueue = MessageBuffer()
+         self.responseToL2Cache.in_port = network.out_port
+-- 
+2.43.0
+

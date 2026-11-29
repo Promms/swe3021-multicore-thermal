@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+tmp/
+data/
+results/
+submission/
+.local/
+third_party/
+*.img
+*.img.gz
+
+
+# reports, generated PDFs and third-party papers
+output/
+paper-guides/sources/
+docs/sources/

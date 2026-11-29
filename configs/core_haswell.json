@@ -1,0 +1,286 @@
+{
+  "name": "Haswell-like (Core i7-4770)",
+  "source": [
+    "P. Hammarlund (Intel), 4th Generation Intel Core Processor, codenamed Haswell, Hot Chips 25, 2013",
+    "Intel 64 and IA-32 Architectures Optimization Reference Manual, document 356477 (Haswell chapter)",
+    "D. Kanter, Intel's Haswell CPU Microarchitecture, RealWorldTech, 2012",
+    "A. Fog, The microarchitecture of Intel, AMD and VIA CPUs (Haswell chapter)",
+    "A. Akram, L. Sawalha, Validation of the gem5 Simulator for x86 Architectures, SC19 PMBS; base_config at commit f86d8bc0 of github.com/aakahlow/gem5Valid_Haswell",
+    "Intel product specification, Core i7-4770: 3.4 GHz, 4 cores, 8 MB L3, dual-channel DDR3-1600"
+  ],
+  "notes": [
+    "Two values follow Akram & Sawalha's calib_config (commit 7c78409c) instead of the spec, because gem5's O3 model loses throughput with the spec values: issueToExecuteDelay is 1 (2 blocks back-to-back execution of dependent instructions), and the L1I hit latency is 1 cycle with the missing 3 cycles moved to fetchToDecodeDelay (2 -> 5), because gem5's fetch does not issue a new I-cache request while one is outstanding. Other calib_config values (ROB 220, IQ 69, smaller MSHRs, etc.) are fitted to their modified gem5 and are not used."
+  ],
+  "isa": {
+    "gem5": "X86",
+    "machine_bits": 64,
+    "virtual_address_width": 48,
+    "physical_address_width": 48
+  },
+  "clock": "3.4GHz",
+  "voltage": "0.8V",
+  "o3": {
+    "numROBEntries": 192,
+    "LQEntries": 72,
+    "SQEntries": 42,
+    "numPhysIntRegs": 168,
+    "numPhysFloatRegs": 168,
+    "fetchBufferSize": 16,
+    "fetchQueueSize": 56,
+    "cacheLoadPorts": 2,
+    "cacheStorePorts": 1,
+    "fetchToDecodeDelay": 5,
+    "decodeToRenameDelay": 3,
+    "renameToIEWDelay": 4,
+    "issueToExecuteDelay": 1,
+    "iewToCommitDelay": 4,
+    "backComSize": 18,
+    "forwardComSize": 18
+  },
+  "iq_entries": 60,
+  "itlb_entries": 128,
+  "dtlb_entries": 64,
+  "conditional_branch_predictor": {
+    "type": "TournamentBP",
+    "params": {
+      "globalPredictorSize": 4096,
+      "choicePredictorSize": 4096
+    }
+  },
+  "fu_pool": [
+    {
+      "count": 4,
+      "ops": [
+        ["IntAlu", 1, true]
+      ],
+      "role": "integer ALU (p0,p1,p5,p6)"
+    },
+    {
+      "count": 1,
+      "ops": [
+        ["IntMult", 3, true]
+      ],
+      "role": "integer multiply (p1)"
+    },
+    {
+      "count": 1,
+      "ops": [
+        ["IntDiv", 1, false]
+      ],
+      "role": "integer divide (p0; x86 microcode loop)"
+    },
+    {
+      "count": 1,
+      "ops": [
+        ["FloatAdd", 3, true],
+        ["FloatCmp", 3, true],
+        ["FloatCvt", 3, true],
+        ["Bf16Cvt", 3, true],
+        ["SimdFloatAdd", 3, true],
+        ["SimdFloatAlu", 3, true],
+        ["SimdFloatCmp", 3, true],
+        ["SimdFloatCvt", 4, true],
+        ["SimdFloatReduceAdd", 3, true],
+        ["SimdFloatReduceCmp", 3, true]
+      ],
+      "role": "FP/SIMD add (p1)"
+    },
+    {
+      "count": 2,
+      "ops": [
+        ["FloatMult", 5, true],
+        ["FloatMultAcc", 5, true],
+        ["FloatMisc", 3, true],
+        ["SimdFloatMult", 5, true],
+        ["SimdFloatMultAcc", 5, true],
+        ["SimdFloatMisc", 3, true]
+      ],
+      "role": "FP/SIMD FMA and multiply (p0,p1)"
+    },
+    {
+      "count": 1,
+      "ops": [
+        ["FloatDiv", 15, false],
+        ["FloatSqrt", 15, false],
+        ["SimdFloatDiv", 15, false],
+        ["SimdFloatSqrt", 10, false]
+      ],
+      "role": "FP divide/sqrt (p0, unpipelined)"
+    },
+    {
+      "count": 3,
+      "ops": [
+        ["SimdAdd", 1, true],
+        ["SimdAddAcc", 1, true],
+        ["SimdAes", 1, true],
+        ["SimdAesMix", 1, true],
+        ["SimdAlu", 1, true],
+        ["SimdBf16Add", 1, true],
+        ["SimdBf16Cmp", 1, true],
+        ["SimdBf16Cvt", 1, true],
+        ["SimdBf16DotProd", 1, true],
+        ["SimdBf16MatMultAcc", 1, true],
+        ["SimdBf16Mult", 1, true],
+        ["SimdBf16MultAcc", 1, true],
+        ["SimdCmp", 1, true],
+        ["SimdConfig", 1, true],
+        ["SimdCrc", 1, true],
+        ["SimdCvt", 3, true],
+        ["SimdDiv", 1, true],
+        ["SimdDotProd", 1, true],
+        ["SimdExt", 1, true],
+        ["SimdFloatExt", 1, true],
+        ["SimdFloatMatMultAcc", 1, true],
+        ["SimdMatMultAcc", 1, true],
+        ["SimdMisc", 3, true],
+        ["SimdMult", 5, true],
+        ["SimdMultAcc", 5, true],
+        ["SimdReduceAdd", 1, true],
+        ["SimdReduceAlu", 1, true],
+        ["SimdReduceCmp", 1, true],
+        ["SimdSha1Hash", 1, true],
+        ["SimdSha1Hash2", 1, true],
+        ["SimdSha256Hash", 1, true],
+        ["SimdSha256Hash2", 1, true],
+        ["SimdSha3", 1, true],
+        ["SimdShaSigma2", 1, true],
+        ["SimdShaSigma3", 1, true],
+        ["SimdShift", 2, true],
+        ["SimdShiftAcc", 2, true],
+        ["SimdSm4e", 1, true],
+        ["SimdSqrt", 4, true]
+      ],
+      "role": "integer SIMD and remaining SIMD classes (p0,p1,p5)"
+    },
+    {
+      "count": 2,
+      "ops": [
+        ["MemRead", 1, true],
+        ["FloatMemRead", 1, true],
+        ["SimdUnitStrideLoad", 1, true],
+        ["SimdUnitStrideMaskLoad", 1, true],
+        ["SimdUnitStrideSegmentedLoad", 1, true],
+        ["SimdStridedLoad", 1, true],
+        ["SimdIndexedLoad", 1, true],
+        ["SimdUnitStrideFaultOnlyFirstLoad", 1, true],
+        ["SimdUnitStrideSegmentedFaultOnlyFirstLoad", 1, true],
+        ["SimdWholeRegisterLoad", 1, true],
+        ["SimdStrideSegmentedLoad", 1, true]
+      ],
+      "role": "load (p2,p3)"
+    },
+    {
+      "count": 1,
+      "ops": [
+        ["MemWrite", 1, true],
+        ["FloatMemWrite", 1, true],
+        ["SimdUnitStrideStore", 1, true],
+        ["SimdUnitStrideMaskStore", 1, true],
+        ["SimdUnitStrideSegmentedStore", 1, true],
+        ["SimdStridedStore", 1, true],
+        ["SimdIndexedStore", 1, true],
+        ["SimdWholeRegisterStore", 1, true],
+        ["SimdStrideSegmentedStore", 1, true]
+      ],
+      "role": "store (p4 data, p7 address)"
+    },
+    {
+      "count": 1,
+      "ops": [
+        ["Matrix", 1, true],
+        ["MatrixMov", 1, true],
+        ["MatrixOP", 1, true]
+      ],
+      "role": "matrix (unused on x86, gem5 default)"
+    },
+    {
+      "count": 1,
+      "ops": [
+        ["System", 1, true]
+      ],
+      "role": "system (gem5 default)"
+    },
+    {
+      "count": 1,
+      "ops": [
+        ["SimdPredAlu", 1, true]
+      ],
+      "role": "SVE predicate (unused on x86, gem5 default)"
+    }
+  ],
+  "caches": {
+    "l1i": {
+      "gem5_name": "l1icaches",
+      "gem5_class": "L1ICache",
+      "prefetcher": "none",
+      "params": {
+        "size": "32KiB",
+        "assoc": 8,
+        "tag_latency": 1,
+        "data_latency": 1,
+        "response_latency": 1,
+        "mshrs": 16,
+        "writeback_clean": false
+      }
+    },
+    "l1d": {
+      "gem5_name": "l1dcaches",
+      "gem5_class": "L1DCache",
+      "prefetcher": "none",
+      "params": {
+        "size": "32KiB",
+        "assoc": 8,
+        "tag_latency": 4,
+        "data_latency": 4,
+        "response_latency": 1,
+        "mshrs": 16
+      }
+    },
+    "levels": [
+      {
+        "gem5_name": "l2caches",
+        "scope": "private",
+        "bus": "l2buses",
+        "gem5_class": "L2Cache",
+        "prefetcher": "none",
+        "params": {
+          "size": "256KiB",
+          "assoc": 8,
+          "tag_latency": 8,
+          "data_latency": 8,
+          "response_latency": 1,
+          "mshrs": 32,
+          "tgts_per_mshr": 12
+        },
+        "set": {
+          "write_buffers": 16
+        }
+      },
+      {
+        "gem5_name": "l3cache",
+        "scope": "shared",
+        "bus": "l3bus",
+        "bus_width": 32,
+        "gem5_class": "L2Cache",
+        "prefetcher": "none",
+        "params": {
+          "size": "8MiB",
+          "assoc": 16,
+          "tag_latency": 22,
+          "data_latency": 22,
+          "response_latency": 1,
+          "mshrs": 32,
+          "tgts_per_mshr": 20
+        },
+        "set": {
+          "write_buffers": 256
+        }
+      }
+    ]
+  },
+  "membus": "membus",
+  "memory": {
+    "gem5_class": "DualChannelDDR3_1600",
+    "size": "3GiB"
+  }
+}

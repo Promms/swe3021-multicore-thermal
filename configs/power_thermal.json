@@ -1,0 +1,66 @@
+{
+  "model_id": "haswell-like-22nm-v3",
+  "technology_nm": 22,
+  "vdd": 0.8,
+  "leakage_reference_kelvin": 350,
+  "leakage_feedback": {
+    "mcpat_min_kelvin": 300,
+    "mcpat_max_kelvin": 400,
+    "mcpat_step_kelvin": 10,
+    "max_iterations": 10,
+    "_note": "leakage_reference_kelvin is the first guess. McPAT is rerun at the hottest HotSpot block temperature, rounded to McPAT's accepted grid (cacti/io.cc:1547: 300-400 K in 10 K steps), until that temperature stops changing."
+  },
+  "ambient_kelvin": 318.15,
+  "pipeline_depth": "19,19",
+  "mcpat": {
+    "opt_local": 0,
+    "pipelines_per_core": "1,1",
+    "number_of_BPT": 1,
+    "number_of_BTB": 1,
+    "interconnect_projection_type": 1,
+    "device_type": 0,
+    "longer_channel_device": 0,
+    "power_gating": 0,
+    "cache_banks": 1,
+    "cache_throughput": 1,
+    "cache_ports": "1,1,0",
+    "unit_duty_cycle": 1,
+    "noc": {
+      "type": 0,
+      "horizontal_nodes": 1,
+      "vertical_nodes": 1,
+      "has_global_link": 0,
+      "input_ports": 1,
+      "output_ports": 1,
+      "chip_coverage": 1,
+      "link_routing_over_percentage": 0,
+      "link_throughput": 1,
+      "link_latency": 1
+    },
+    "mc": {
+      "type": 0,
+      "withPHY": 1
+    },
+    "absent_prefetch_buffer_entries": 2,
+    "_note": "McPAT modeling constants with no gem5 counterpart; every value is recorded per field in mapping-audit.json. absent_prefetch_buffer_entries: McPAT always builds a prefetch buffer and rejects fewer than 2 entries; used only when gem5 has no prefetcher."
+  },
+  "scope": "Modeled CPU die: explicit simulated cores including private L1s and private L2s, shared L3, two bus surrogates, two memory controllers including PHY; excludes off-chip DRAM, integrated GPU and platform devices.",
+  "assumptions": [
+    "Haswell-like core (configs/core_haswell.json). McPAT 22 nm HP devices are ITRS double-gate projections, not Intel's tri-gate process; 0.8 V is McPAT's 22 nm nominal and agrees with gem5's voltage domain. No longer-channel substitution or power gating.",
+    "Leakage temperature is iterated: McPAT starts at 350 K and is rerun at the hottest HotSpot block temperature until it stops changing. McPAT uses one chip-wide temperature and only accepts 300-400 K in 10 K steps, so hotter blocks set the temperature for the whole chip and results below 300 K are evaluated at 300 K.",
+    "A McPAT FPU is a complete add/multiply/divide unit; FPU_per_core counts gem5 units that can multiply (Haswell's two FMA units). The separate FP adder and the integer SIMD units have no McPAT counterpart.",
+    "memory_ports counts gem5 load units plus store units (2 + 1). McPAT models them as read/write ports on the D-cache, which overstates a 2-read/1-write structure.",
+    "Decoder activity uses decoded micro-ops; its integer/FP split uses issued-class proportions because decode-class counters are absent. Committed micro-ops use the disjoint committed histogram, not overlapping instruction flags.",
+    "McPAT has no exact counterparts for gem5's condition-code/miscellaneous register banks, indirect predictor and several control structures; their separate costs are not resolved by this generic model.",
+    "The unified 60-entry gem5 IQ is approximated by two 30-entry McPAT windows. Pipeline depth 19 is Haswell's published depth; the gem5 stage delays come from Akram & Sawalha's Haswell configuration (see core_haswell.json notes).",
+    "McPAT has no independent writeback/dispatch width input. Its register-file write ports are derived from issue width (core.cc:1049,1076), so fixed gem5 wbWidth=8 is not separately represented in those costs. Actual decodeWidth=8 is mapped explicitly.",
+    "Rename-table writes are estimated by returned integer/FP mappings scaled by (committedMaps + undoneMaps)/committedMaps; per-class speculative allocations are not recorded.",
+    "Cache command accesses are classified into reads and writes, including ownership upgrades and dirty writebacks. Zero-suppressed missing command miss counters are zero. Prefetchers are disabled in gem5. Snoop-filter logic has no separate energy model.",
+    "Two McPAT buses approximate the L2-to-L3 crossbar (Haswell ring) and the memory bus. A bus transfer is one header beat per packet plus total payload bytes divided by bus width. Per-core L1-to-L2 crossbars are not modeled separately.",
+    "McPAT's generic DDR controller/PHY model approximates the two DDR3-1600 channels using their data rate, width, queues and measured requests. It is not a calibrated implementation.",
+    "Remaining structural XML parameters are explicit inherited Xeon-template model assumptions, recorded individually in mapping-audit.json; no example activity statistics are reused.",
+    "A square die is tiled by a one-column (1 core) or two-column (4/8 cores) core region (core includes its private L2) plus full-width L3 and uncore strips, preserving modeled area. This is a generated floorplan, not a physical layout measurement.",
+    "HotSpot example1 package/material constants are used unchanged, including its 45 C (318.15 K) ambient and initial temperature, which represents air inside the case; convection resistance 0.1 K/W, sink side 60 mm, spreader side 30 mm.",
+    "Integration verification establishes provenance, accounting and thermal response, not calibrated absolute accuracy or repeated-sample confidence. All configurations use fresh Atomic boot and no separate O3 warmup."
+  ]
+}

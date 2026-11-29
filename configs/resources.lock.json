@@ -1,0 +1,22 @@
+[
+  {
+    "id": "x86-linux-kernel-4.19.83",
+    "resource_version": "1.0.0",
+    "url": "https://dist.gem5.org/dist/develop/kernels/x86/static/vmlinux-4.19.83",
+    "md5sum": "28228eac2eea81ee3ce36305b7641c18",
+    "is_zipped": false,
+    "filename": "vmlinux-4.19.83",
+    "gem5_versions": ["23.0", "23.1", "24.0", "24.1"]
+  },
+  {
+    "id": "x86-parsec",
+    "resource_version": "1.0.0",
+    "url": "https://dist.gem5.org/dist/develop/images/x86/ubuntu-18-04/parsec.img.gz",
+    "md5sum": "19131e62c5b10f137948ec5975391477",
+    "is_zipped": true,
+    "filename": "parsec.img",
+    "download_bytes": 8084838113,
+    "root_partition": "1",
+    "gem5_versions": ["23.0", "23.1", "24.0", "24.1"]
+  }
+]

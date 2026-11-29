@@ -1,0 +1,146 @@
+diff --git a/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm b/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
+index baf7867..c390cd0 100644
+--- a/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
++++ b/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
+@@ -775,6 +775,18 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     sequencer.readCallback(address, cache_entry.DataBlk, true);
+   }
+ 
++  action(hx_stale_load_hit, "hxsd", desc="Notify sequencer the load completed with stale data") {
++    assert(is_valid(cache_entry));
++    DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
++    sequencer.staleReadCallback(address, cache_entry.DataBlk, true);
++  }
++
++  action(hx_stale_ifetch_hit, "hxsi", desc="Notify sequencer the ifetch completed with stale data") {
++    assert(is_valid(cache_entry));
++    DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
++    sequencer.staleReadCallback(address, cache_entry.DataBlk, true);
++  }
++
+   action(hh_store_hit, "\h", desc="Notify sequencer that store completed (cache hit)") {
+     assert(is_valid(cache_entry));
+     DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
+@@ -1193,7 +1205,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+   transition(IS, Data_Stale, I) {
+     u_writeDataToCache;
+     forward_eviction_to_cpu;
+-    hx_load_hit;
++    hx_stale_load_hit;
+     s_deallocateTBE;
+     ff_deallocateCacheBlock;
+     o_popIncomingResponseQueue;
+@@ -1218,7 +1230,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+ 
+   transition(Inst_IS, Data_Stale, I) {
+     u_writeInstToCache;
+-    hx_ifetch_hit;
++    hx_stale_ifetch_hit;
+     s_deallocateTBE;
+     ff_deallocateCacheBlock;
+     o_popIncomingResponseQueue;
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-L1cache.sm b/src/mem/ruby/protocol/MESI_Two_Level-L1cache.sm
+index 511c21f..1bb7aa5 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-L1cache.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-L1cache.sm
+@@ -896,6 +896,13 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+     sequencer.readCallback(address, cache_entry.DataBlk, true);
+   }
+ 
++  action(hx_stale_load_hit, "hxs", desc="Notify sequencer the load completed with stale data.")
++  {
++    assert(is_valid(cache_entry));
++    DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
++    sequencer.staleReadCallback(address, cache_entry.DataBlk, true);
++  }
++
+   action(hh_store_hit, "\h", desc="Notify sequencer that store completed.")
+   {
+     assert(is_valid(cache_entry));
+@@ -1389,7 +1396,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+ 
+   transition(IS_I, Data_all_Acks, I) {
+     u_writeDataToL1Cache;
+-    hx_load_hit;
++    hx_stale_load_hit;
+     s_deallocateTBE;
+     o_popIncomingResponseQueue;
+     kd_wakeUpDependents;
+@@ -1421,7 +1428,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+   transition(IS_I, DataS_fromL1, I) {
+     u_writeDataToL1Cache;
+     j_sendUnblock;
+-    hx_load_hit;
++    hx_stale_load_hit;
+     s_deallocateTBE;
+     o_popIncomingResponseQueue;
+     kd_wakeUpDependents;
+diff --git a/src/mem/ruby/protocol/RubySlicc_Types.sm b/src/mem/ruby/protocol/RubySlicc_Types.sm
+index 848d164..cc2dd3a 100644
+--- a/src/mem/ruby/protocol/RubySlicc_Types.sm
++++ b/src/mem/ruby/protocol/RubySlicc_Types.sm
+@@ -131,6 +131,7 @@ structure (Sequencer, external = "yes") {
+   void readCallback(Addr, DataBlock, bool, MachineType);
+   void readCallback(Addr, DataBlock, bool, MachineType,
+                     Cycles, Cycles, Cycles);
++  void staleReadCallback(Addr, DataBlock, bool);
+ 
+   void writeCallback(Addr, DataBlock);
+   void writeCallback(Addr, DataBlock, bool);
+diff --git a/src/mem/ruby/system/Sequencer.cc b/src/mem/ruby/system/Sequencer.cc
+index ec9b417..db0601b 100644
+--- a/src/mem/ruby/system/Sequencer.cc
++++ b/src/mem/ruby/system/Sequencer.cc
+@@ -639,6 +639,34 @@ Sequencer::readCallback(Addr address, DataBlock& data,
+     }
+ }
+ 
++void
++Sequencer::staleReadCallback(Addr address, DataBlock& data,
++                             const bool externalHit)
++{
++    assert(address == makeLineAddress(address));
++    assert(m_RequestTable.find(address) != m_RequestTable.end());
++    auto &seq_req_list = m_RequestTable[address];
++
++    SequencerRequest &seq_req = seq_req_list.front();
++    assert((seq_req.m_type == RubyRequestType_LD) ||
++           (seq_req.m_type == RubyRequestType_Load_Linked) ||
++           (seq_req.m_type == RubyRequestType_IFETCH));
++    recordMissLatency(&seq_req, true, MachineType_NUM, externalHit,
++                      Cycles(0), Cycles(0), Cycles(0));
++    markRemoved();
++    hitCallback(&seq_req, data, true, MachineType_NUM, externalHit,
++                Cycles(0), Cycles(0), Cycles(0), false);
++    seq_req_list.pop_front();
++
++    if (seq_req_list.empty()) {
++        m_RequestTable.erase(address);
++    } else {
++        // Later requests may have been made after the invalidation
++        SequencerRequest &next = seq_req_list.front();
++        issueRequest(next.pkt, next.m_second_type);
++    }
++}
++
+ void
+ Sequencer::atomicCallback(Addr address, DataBlock& data,
+                          const bool externalHit, const MachineType mach,
+diff --git a/src/mem/ruby/system/Sequencer.hh b/src/mem/ruby/system/Sequencer.hh
+index f530eb4..3b80ca4 100644
+--- a/src/mem/ruby/system/Sequencer.hh
++++ b/src/mem/ruby/system/Sequencer.hh
+@@ -125,6 +125,13 @@ class Sequencer : public RubyPort
+                       const Cycles forwardRequestTime = Cycles(0),
+                       const Cycles firstResponseTime = Cycles(0));
+ 
++    // Data that was invalidated while the miss was outstanding is only
++    // valid for the request that caused the miss. Complete that request
++    // and reissue the ones coalesced behind it.
++    void staleReadCallback(Addr address,
++                           DataBlock& data,
++                           const bool externalHit = false);
++
+     void atomicCallback(Addr address,
+                         DataBlock& data,
+                         const bool externalHit = false,

@@ -1,0 +1,58 @@
+{
+  "model_id": "generic-o3-45nm-v3-threewidth",
+  "technology_nm": 45,
+  "vdd": 1.0,
+  "leakage_reference_kelvin": 350,
+  "ambient_kelvin": 298.15,
+  "pipeline_depth": "12,12",
+  "mcpat": {
+    "opt_local": 0,
+    "pipelines_per_core": "1,1",
+    "number_of_BPT": 1,
+    "number_of_BTB": 1,
+    "interconnect_projection_type": 1,
+    "device_type": 0,
+    "longer_channel_device": 0,
+    "power_gating": 0,
+    "cache_banks": 1,
+    "cache_throughput": 1,
+    "cache_ports": "1,1,0",
+    "unit_duty_cycle": 1,
+    "noc": {
+      "type": 0,
+      "horizontal_nodes": 1,
+      "vertical_nodes": 1,
+      "has_global_link": 0,
+      "input_ports": 1,
+      "output_ports": 1,
+      "chip_coverage": 1,
+      "link_routing_over_percentage": 0,
+      "link_throughput": 1,
+      "link_latency": 1
+    },
+    "mc": {
+      "type": 0,
+      "withPHY": 1
+    },
+    "absent_prefetch_buffer_entries": 2,
+    "_note": "McPAT modeling constants with no gem5 counterpart; every value is recorded per field in mapping-audit.json. absent_prefetch_buffer_entries: McPAT always builds a prefetch buffer and rejects fewer than 2 entries; used only when gem5 has no prefetcher."
+  },
+  "scope": "Modeled CPU die: explicit simulated cores including private L1s, shared L2, two bus surrogates, two memory controllers including PHY; excludes off-chip DRAM and platform devices.",
+  "assumptions": [
+    "45 nm HP devices, conservative interconnect, no longer-channel substitution or power gating; 1 V agrees with gem5's voltage domain. Process node is a modeling choice, not the host CPU.",
+    "Leakage is evaluated once at 350 K. No temperature-leakage feedback; HotSpot uses fixed total power and 298.15 K ambient.",
+    "McPAT's scalar/FP functional-unit models approximate gem5's scalar and SIMD units. SIMD operations use the FP side; no lane-accurate vector energy model is claimed.",
+    "Decoder activity uses decoded micro-ops; its integer/FP split uses issued-class proportions because decode-class counters are absent. Committed micro-ops use the disjoint committed histogram, not overlapping instruction flags.",
+    "McPAT has no exact counterparts for gem5's condition-code/miscellaneous register banks, indirect predictor and several control structures; their separate costs are not resolved by this generic model.",
+    "The unified 64-entry gem5 IQ is approximated by two 32-entry McPAT windows. Physical depth is assumed 12 stages for each pipeline; simulator delays do not determine a silicon pipeline.",
+    "McPAT has no independent writeback/dispatch width input. Its register-file write ports are derived from issue width (core.cc:1049,1076), so fixed gem5 wbWidth=8 is not separately represented in those costs. Actual decodeWidth=8 is mapped explicitly. This limits power/area fidelity; gem5 pipeline behavior is not modified to fit McPAT.",
+    "Rename-table writes are estimated by returned integer/FP mappings scaled by (committedMaps + undoneMaps)/committedMaps; per-class speculative allocations are not recorded.",
+    "Cache command accesses are classified into reads and writes, including ownership upgrades and dirty writebacks. Zero-suppressed missing command miss counters are zero. Prefetch-generator and snoop-filter logic have no separate energy model.",
+    "Two McPAT buses approximate the coherent crossbars. A bus transfer is one header beat per packet plus total payload bytes divided by bus width. This is not a detailed crossbar or coherence-controller energy model.",
+    "McPAT's generic DDR controller/PHY model approximates the two DDR4 channels using their data rate, width, queues and measured requests. It is not a calibrated DDR4 implementation.",
+    "Remaining structural XML parameters are explicit inherited Xeon-template model assumptions, recorded individually in mapping-audit.json; no example activity statistics are reused.",
+    "A square die is tiled by a one-column (1 core) or two-column (4/8 cores) core region plus full-width L2 and uncore strips, preserving modeled area. This is a generated floorplan, not a physical layout measurement.",
+    "HotSpot example1 package/material constants are retained except ambient and initial temperature (25 C); convection resistance 0.1 K/W, sink side 60 mm, spreader side 30 mm.",
+    "Integration verification establishes provenance, accounting and thermal response, not calibrated absolute accuracy or repeated-sample confidence. All configurations use fresh Atomic boot and no separate O3 warmup."
+  ]
+}

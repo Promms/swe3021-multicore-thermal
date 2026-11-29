@@ -1,0 +1,18 @@
+{
+  "gem5": {
+    "url": "https://github.com/gem5/gem5.git",
+    "ref": "v25.1.0.1",
+    "commit": "c8222cc67a399bfc01e8658dd14b30d5bfd634f9"
+  },
+  "mcpat": {
+    "url": "https://github.com/HewlettPackard/mcpat.git",
+    "ref": "master",
+    "commit": "74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c",
+    "patch": "patches/mcpat-return-value.patch"
+  },
+  "hotspot": {
+    "url": "https://github.com/uvahotspot/HotSpot.git",
+    "ref": "master",
+    "commit": "f18831e48cef5d62580585cca0d7fab6c71bc3cc"
+  }
+}

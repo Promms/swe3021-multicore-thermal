@@ -1,0 +1,70 @@
+diff --git a/src/sim/P2ClockDomain.py b/src/sim/P2ClockDomain.py
+new file mode 100644
+index 00000000..9c0b6323
+--- /dev/null
++++ b/src/sim/P2ClockDomain.py
+@@ -0,0 +1,11 @@
++from m5.objects.ClockDomain import SrcClockDomain
++from m5.SimObject import PyBindMethod
++
++
++class P2ClockDomain(SrcClockDomain):
++    """SrcClockDomain with its perf level settable from Python (P2 GDVFS)."""
++
++    type = "P2ClockDomain"
++    cxx_header = "sim/p2_clock_domain.hh"
++    cxx_class = "gem5::P2ClockDomain"
++    cxx_exports = [PyBindMethod("setPerfLevel"), PyBindMethod("getPerfLevel")]
+diff --git a/src/sim/SConscript b/src/sim/SConscript
+index 0ae77347..69080442 100644
+--- a/src/sim/SConscript
++++ b/src/sim/SConscript
+@@ -53,6 +53,7 @@ SimObject(
+     'ClockDomain', 'SrcClockDomain', 'DerivedClockDomain']
+ )
+ SimObject('VoltageDomain.py', sim_objects=['VoltageDomain'])
++SimObject('P2ClockDomain.py', sim_objects=['P2ClockDomain'])
+ SimObject('System.py', sim_objects=['System'], enums=['MemoryMode'])
+ SimObject('DVFSHandler.py', sim_objects=['DVFSHandler'])
+ SimObject('SubSystem.py', sim_objects=['SubSystem'])
+diff --git a/src/sim/p2_clock_domain.hh b/src/sim/p2_clock_domain.hh
+new file mode 100644
+index 00000000..444de958
+--- /dev/null
++++ b/src/sim/p2_clock_domain.hh
+@@ -0,0 +1,35 @@
++/*
++ * Problem 2 GDVFS: a source clock domain whose performance level is set from
++ * the Python run loop (one domain per core, two V/F points).
++ */
++
++#ifndef __SIM_P2_CLOCK_DOMAIN_HH__
++#define __SIM_P2_CLOCK_DOMAIN_HH__
++
++#include <cstdint>
++
++#include "params/P2ClockDomain.hh"
++#include "sim/clock_domain.hh"
++
++namespace gem5
++{
++
++class P2ClockDomain : public SrcClockDomain
++{
++  public:
++    P2ClockDomain(const P2ClockDomainParams &p) : SrcClockDomain(p) {}
++
++    /** Switch to a V/F point; clocked objects update their period now. */
++    void
++    setPerfLevel(uint32_t level)
++    {
++        fatal_if(!validPerfLevel(level), "%s: no perf level %d", name(), level);
++        perfLevel(level);
++    }
++
++    uint32_t getPerfLevel() const { return perfLevel(); }
++};
++
++} // namespace gem5
++
++#endif // __SIM_P2_CLOCK_DOMAIN_HH__

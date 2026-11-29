@@ -1,0 +1,137 @@
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+index fc0229fd..f33eea4d 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+@@ -150,7 +150,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     Fwd_Request,  desc="Bank is off: forward an L1 request to the target";
+     Fwd_Response, desc="Bank is off: forward an L1 response to the target";
+     Fwd_Unblock,  desc="Bank is off: forward an L1 unblock to the target";
+-    Power_Stall,  desc="Bank is turning on: retry the request later";
++    Power_Stall,  desc="Bank is turning on, or turning off with requests held: retry the request later";
+     Fwd_Home,     desc="Request for a block now in its home bank: send it there";
+     Power_Wait,   desc="Block to write back is busy: retry later";
+     Power_Done,   desc="Block to write back is gone";
+@@ -469,6 +469,11 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+               trigger(Event:Mig_Refuse, in_msg.addr, cache_entry, tbe);
+             }
+           }
++        } else if (bankPower.holdRequests() &&
++                   in_msg.Type != CoherenceRequestType:FLUSH_DATA) {
++          // GDP 4.1.1: requests wait while the bank turns off. FLUSH_DATA
++          // completes a flush this bank already started, so it goes on.
++          trigger(Event:Power_Stall, in_msg.addr, cache_entry, tbe);
+         } else if (power_action == 1) {
+           trigger(Event:Fwd_Request, in_msg.addr, cache_entry, tbe);
+         } else if (power_action == 2) {
+@@ -1650,6 +1655,13 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     pr_recycleL1RequestQueue;
+   }
+ 
++  // hold_requests: a request for a block this bank still holds waits too
++  transition({SS, M, MT, M_I, MT_I, MCT_I, I_I, S_I, ISS, IS, IM, SS_MB, MT_MB,
++              MT_IIB, MT_IB, MT_SB, I_F, I_FF, MT_F, SS_MIG, M_MIG, MT_MIG},
++             Power_Stall) {
++    pr_recycleL1RequestQueue;
++  }
++
+   transition(NP, Power_Done) {
+     pd_writebackDone;
+     pp_popPowerQueue;
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+index 88091fad..4a7ead4a 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+@@ -143,6 +143,7 @@ structure(BankPowerMsg, desc="Write back one block for a bank power change",
+ 
+ structure(BankPowerPort, external="yes") {
+   int requestAction(Addr, bool);
++  bool holdRequests();
+   bool forwardOther(Addr, bool);
+   int targetBank();
+   int homeBank(Addr);
+diff --git a/src/mem/ruby/structures/BankPower.cc b/src/mem/ruby/structures/BankPower.cc
+index 2dfed97a..95242a09 100755
+--- a/src/mem/ruby/structures/BankPower.cc
++++ b/src/mem/ruby/structures/BankPower.cc
+@@ -21,7 +21,8 @@ BankPowerController *BankPowerController::s_instance = nullptr;
+ 
+ BankPowerController::BankPowerController(const Params &p)
+     : SimObject(p), m_num_banks(p.num_banks), m_block_bits(p.block_bits),
+-      m_migrate(p.migrate), m_banks(p.num_banks),
++      m_migrate(p.migrate), m_hold_requests(p.hold_requests),
++      m_banks(p.num_banks),
+       m_tbes(p.num_banks, std::vector<int>(p.num_banks, 0)),
+       stats(this)
+ {
+@@ -269,6 +270,14 @@ BankPowerPort::requestAction(Addr addr, bool local)
+     }
+ }
+ 
++bool
++BankPowerPort::holdRequests()
++{
++    BankPowerController *c = ctl();
++    return c && c->holdRequests() &&
++           c->state(m_version) == BankPowerController::OFFING;
++}
++
+ bool
+ BankPowerPort::forwardOther(Addr addr, bool local)
+ {
+diff --git a/src/mem/ruby/structures/BankPowerController.py b/src/mem/ruby/structures/BankPowerController.py
+index a74ead15..0d4bab61 100755
+--- a/src/mem/ruby/structures/BankPowerController.py
++++ b/src/mem/ruby/structures/BankPowerController.py
+@@ -17,9 +17,12 @@ class BankPowerController(SimObject):
+         PyBindMethod("bankState"),
+         PyBindMethod("targetOf"),
+         PyBindMethod("setMigrate"),
++        PyBindMethod("setHoldRequests"),
+     ]
+ 
+     num_banks = Param.Int("Number of LLC banks (a power of two)")
+     block_bits = Param.Int(6, "log2 of the block size; bank = next bits")
+     migrate = Param.Bool(False, "Move blocks to the target (GDP S3) instead "
+                          "of writing them back")
++    hold_requests = Param.Bool(False, "While a bank turns off, hold every L1 "
++                               "request to it until it is off (GDP 4.1.1)")
+diff --git a/src/mem/ruby/structures/BankPowerPort.hh b/src/mem/ruby/structures/BankPowerPort.hh
+index 5855bd86..2c078b6e 100755
+--- a/src/mem/ruby/structures/BankPowerPort.hh
++++ b/src/mem/ruby/structures/BankPowerPort.hh
+@@ -14,6 +14,9 @@
+  * States: ON -> OFFING -> OFF -> ONING -> ON.
+  * OFFING: the bank writes back all its blocks. Messages for blocks it still
+  *         holds (entry or TBE) stay here, the rest go to the target.
++ *         With hold_requests (GDP 4.1.1) every L1 request waits at this
++ *         bank instead and goes to the target once the bank is OFF.
++ *         FLUSH_DATA is not held: it completes a flush this bank started.
+  * OFF:    every message from an L1 goes to the target.
+  * ONING:  the target writes back the blocks whose home is this bank.
+  *         Requests wait at this bank, responses and unblocks still go to
+@@ -64,6 +67,8 @@ class BankPowerController : public SimObject
+     int targetOf(int bank) const { return m_banks.at(bank).target; }
+     void setMigrate(bool m) { m_migrate = m; }
+     bool migrate() const { return m_migrate; }
++    void setHoldRequests(bool h) { m_hold_requests = h; }
++    bool holdRequests() const { return m_hold_requests; }
+ 
+     // Called by BankPowerPort.
+     void registerPort(int bank, BankPowerPort *port);
+@@ -103,6 +108,7 @@ class BankPowerController : public SimObject
+     const int m_num_banks;
+     const int m_block_bits;
+     bool m_migrate;
++    bool m_hold_requests;
+     std::vector<Bank> m_banks;
+     // m_tbes[holder][home]: TBEs held by bank `holder` for addresses of
+     // bank `home`.
+@@ -133,6 +139,8 @@ class BankPowerPort
+     // 0 = handle here, 1 = forward to the target, 2 = wait (recycle),
+     // 3 = send to the home bank.
+     int requestAction(Addr addr, bool local);
++    // True while this bank turns off and requests are to be held.
++    bool holdRequests();
+     // Responses and unblocks from L1s: true = forward to the target.
+     bool forwardOther(Addr addr, bool local);
+     int targetBank();

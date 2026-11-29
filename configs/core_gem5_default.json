@@ -1,0 +1,60 @@
+{
+  "name": "gem5 O3 defaults (sweep 20261025-threewidth)",
+  "source": "gem5 v25.1 BaseO3CPU and stdlib PrivateL1SharedL2CacheHierarchy defaults",
+  "isa": {
+    "gem5": "X86",
+    "machine_bits": 64,
+    "virtual_address_width": 48,
+    "physical_address_width": 48
+  },
+  "clock": "3GHz",
+  "voltage": "1.0V",
+  "o3": {},
+  "iq_entries": null,
+  "itlb_entries": null,
+  "dtlb_entries": null,
+  "conditional_branch_predictor": {
+    "type": "TournamentBP",
+    "params": {}
+  },
+  "fu_pool": null,
+  "caches": {
+    "l1i": {
+      "gem5_name": "l1icaches",
+      "gem5_class": "L1ICache",
+      "prefetcher": "default",
+      "params": {
+        "size": "32KiB",
+        "assoc": 8,
+        "writeback_clean": false
+      }
+    },
+    "l1d": {
+      "gem5_name": "l1dcaches",
+      "gem5_class": "L1DCache",
+      "prefetcher": "default",
+      "params": {
+        "size": "32KiB",
+        "assoc": 8
+      }
+    },
+    "levels": [
+      {
+        "gem5_name": "l2cache",
+        "scope": "shared",
+        "bus": "l2bus",
+        "gem5_class": "L2Cache",
+        "prefetcher": "default",
+        "params": {
+          "size": "2MiB",
+          "assoc": 16
+        }
+      }
+    ]
+  },
+  "membus": "membus",
+  "memory": {
+    "gem5_class": "DualChannelDDR4_2400",
+    "size": "3GiB"
+  }
+}

@@ -1,0 +1,76 @@
+diff --git a/src/cpu/testers/rubytest/Check.cc b/src/cpu/testers/rubytest/Check.cc
+index 49aa36e5..1113a535 100644
+--- a/src/cpu/testers/rubytest/Check.cc
++++ b/src/cpu/testers/rubytest/Check.cc
+@@ -167,8 +167,8 @@ Check::initiateFlush(Cycles current_time)
+     pkt->senderState = new SenderState(m_address, req->getSize(),
+                                        CACHE_LINE_BITS);
+ 
++    // A flush gets no response, so there is no progress to wait for
+     if (port->sendTimingReq(pkt)) {
+-        m_tester_ptr->updateProgress(index, m_address, current_time);
+         DPRINTF(RubyTest, "initiating Flush - successful\n");
+     }
+ }
+diff --git a/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm b/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
+index c390cd0c..26c3ead3 100644
+--- a/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
++++ b/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
+@@ -806,8 +806,18 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     cache_entry.Dirty := true;
+   }
+ 
++  // A flush completes only itself. Requests coalesced behind it are
++  // reissued, since the block is gone by the time they would complete.
+   action(f_flush_complete, "fcm", desc="Notify sequencer that flush completed") {
+-    sequencer.writeCallback(address, cache_entry.DataBlk);
++    assert(is_valid(cache_entry));
++    sequencer.writeUniqueCallback(address, cache_entry.DataBlk);
++  }
++
++  action(f_flush_complete_not_present, "fcn", desc="Notify sequencer that flush of an absent block completed") {
++    // There is no cache entry. The TBE block is only a placeholder, since
++    // Sequencer does not use the data of a flush.
++    assert(is_valid(tbe));
++    sequencer.writeUniqueCallback(address, tbe.DataBlk);
+   }
+ 
+   action(i_allocateTBE, "i", desc="Allocate TBE (number of invalidates=0)") {
+@@ -1435,7 +1445,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+ 
+   transition(I_F, Flush_Ack, I) {
+     forward_eviction_to_cpu;
+-    f_flush_complete;
++    f_flush_complete_not_present;
+     s_deallocateTBE;
+     o_popIncomingResponseQueue;
+     kd_wakeUpDependents;
+diff --git a/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm b/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm
+index ab06ba22..82022f73 100644
+--- a/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm
++++ b/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm
+@@ -909,10 +909,16 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+ 
+   // Transitions for Load/Store/Replacement/WriteBack from transient states
+   transition({IS, IM, IS_I, M_I, SM, SINK_WB_ACK, S_IL0, M_IL0, E_IL0, MM_IL0, I_F, V_F, D_F},
+-             {Load, Store, L1_Replacement, Flush, External_Flush_Data, Flush_NP}) {
++             {Load, Store, L1_Replacement, Flush, Flush_NP}) {
+     z0_stallAndWaitL0Queue;
+   }
+ 
++  // External_Flush_Data comes from the L2, so stall the L2 request queue
++  transition({IS, IM, IS_I, M_I, SM, SINK_WB_ACK, S_IL0, M_IL0, E_IL0, MM_IL0, I_F, V_F, D_F},
++             External_Flush_Data) {
++    z2_stallAndWaitL2Queue;
++  }
++
+   transition(I, Load, IS) {
+     oo_allocateCacheBlock;
+     i_allocateTBE;
+@@ -1310,5 +1316,6 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+     f_fwdFlushDataToL2;
+     ff_deallocateCacheBlock;
+     k_popL0RequestQueue;
++    kd_wakeUpDependents;
+   }
+ }

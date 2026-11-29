@@ -1,0 +1,367 @@
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+index 8b4419ca..b70bad80 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+@@ -562,6 +562,12 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+ 
+   // ACTIONS
+ 
++  action(fm_noteFetch, "bfm", desc="A fetch from memory starts: count it, tell the requester's DVFS") {
++    peek(L1RequestL2Network_in, RequestMsg) {
++      bankPower.isolatedMiss(IDToInt(machineIDToNodeID(in_msg.Requestor)));
++    }
++  }
++
+   action(a_issueFetchToMemory, "a", desc="fetch data from memory") {
+     peek(L1RequestL2Network_in, RequestMsg) {
+       enqueue(DirRequestL2Network_out, RequestMsg, l2_request_latency) {
+@@ -1269,6 +1275,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     i_allocateTBE;
+     ss_recordGetSL1ID;
+     a_issueFetchToMemory;
++    fm_noteFetch;
+     uu_profileMiss;
+     jj_popL1RequestQueue;
+   }
+@@ -1280,6 +1287,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     i_allocateTBE;
+     ss_recordGetSL1ID;
+     a_issueFetchToMemory;
++    fm_noteFetch;
+     uu_profileMiss;
+     jj_popL1RequestQueue;
+   }
+@@ -1291,6 +1299,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     i_allocateTBE;
+     xx_recordGetXL1ID;
+     a_issueFetchToMemory;
++    fm_noteFetch;
+     uu_profileMiss;
+     jj_popL1RequestQueue;
+   }
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+index b9cced25..6ee9bb81 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+@@ -157,4 +157,5 @@ structure(BankPowerPort, external="yes") {
+   void migrated(Addr);
+   void migrateRefused(Addr);
+   int wayAction(Addr, int);
++  void isolatedMiss(int);
+ }
+diff --git a/src/mem/ruby/structures/BankPower.cc b/src/mem/ruby/structures/BankPower.cc
+index 78eea308..69809c8c 100755
+--- a/src/mem/ruby/structures/BankPower.cc
++++ b/src/mem/ruby/structures/BankPower.cc
+@@ -10,6 +10,7 @@
+ #include "mem/ruby/structures/CacheMemory.hh"
+ #include "mem/ruby/system/RubySystem.hh"
+ #include "sim/cur_tick.hh"
++#include "sim/fg_dvfs.hh"
+ 
+ namespace gem5
+ {
+@@ -577,6 +578,15 @@ BankPowerPort::wayAction(Addr addr, int bank)
+     return e && m_cache->wayEnabled(e->getWay()) ? 2 : 1;
+ }
+ 
++void
++BankPowerPort::isolatedMiss(int requestor)
++{
++    if (ctl())
++        ctl()->countFetch(m_version);
++    if (FgDvfsController::instance())
++        FgDvfsController::instance()->miss(requestor, m_version);
++}
++
+ Tick
+ BankPowerPort::nextCycle() const
+ {
+diff --git a/src/mem/ruby/structures/BankPowerController.py b/src/mem/ruby/structures/BankPowerController.py
+index 4eae6642..30a74838 100755
+--- a/src/mem/ruby/structures/BankPowerController.py
++++ b/src/mem/ruby/structures/BankPowerController.py
+@@ -23,6 +23,7 @@ class BankPowerController(SimObject):
+         PyBindMethod("waysOff"),
+         PyBindMethod("wayClosing"),
+         PyBindMethod("gatedBlocks"),
++        PyBindMethod("fetches"),
+     ]
+ 
+     num_banks = Param.Int("Number of LLC banks (a power of two)")
+diff --git a/src/mem/ruby/structures/BankPowerPort.hh b/src/mem/ruby/structures/BankPowerPort.hh
+index 5edb072f..0315ce19 100755
+--- a/src/mem/ruby/structures/BankPowerPort.hh
++++ b/src/mem/ruby/structures/BankPowerPort.hh
+@@ -93,6 +93,9 @@ class BankPowerController : public SimObject
+     bool wayOn(int bank);
+     int waysOff(int bank) const { return m_banks.at(bank).waysOff; }
+     int wayClosing(int bank) const { return m_banks.at(bank).closing; }
++    // Fetches from memory this bank started, since the start.
++    double fetches(int bank) const { return m_banks.at(bank).fetches; }
++    void countFetch(int bank) { m_banks[bank].fetches++; }
+     // Valid blocks in the gated ways of a bank (must be 0).
+     int gatedBlocks(int bank) const;
+     int numBanks() const { return m_num_banks; }
+@@ -126,6 +129,7 @@ class BankPowerController : public SimObject
+         int closing = -1;     // way being emptied
+         int walkSet = 0;      // next set of the closing way to look at
+         int wayPending = 0;   // queued evictions of the closing way
++        uint64_t fetches = 0;
+         Tick waySince = 0;
+     };
+ 
+@@ -212,6 +216,9 @@ class BankPowerPort
+     int wayAction(Addr addr, int bank);
+     bool dirty(AbstractCacheEntry *e) const { return m_dirty && m_dirty(e); }
+     Tick nextCycle() const;
++    // This bank starts a fetch from memory for the L1 `requestor`: counted
++    // for the way policy and passed to the fine-grained DVFS controller.
++    void isolatedMiss(int requestor);
+ 
+     CacheMemory *cache() const { return m_cache; }
+     void queueWriteback(Addr addr, int bank);
+diff --git a/src/sim/FgDvfsController.py b/src/sim/FgDvfsController.py
+new file mode 100644
+index 00000000..da86c3c9
+--- /dev/null
++++ b/src/sim/FgDvfsController.py
+@@ -0,0 +1,31 @@
++from m5.params import *
++from m5.SimObject import (
++    PyBindMethod,
++    SimObject,
++)
++
++
++class FgDvfsController(SimObject):
++    """WaFFLe fine-grained DVFS during LLC fetches (see sim/fg_dvfs.hh)."""
++
++    type = "FgDvfsController"
++    cxx_class = "gem5::FgDvfsController"
++    cxx_header = "sim/fg_dvfs.hh"
++    cxx_exports = [
++        PyBindMethod("lowFreqTicks"),
++        PyBindMethod("rampTicks"),
++        PyBindMethod("lowFreqInsts"),
++        PyBindMethod("downs"),
++        PyBindMethod("misses"),
++    ]
++
++    domains = VectorParam.P2ClockDomain(
++        "Clock domain of each core: level 0 nominal, level 1 low"
++    )
++    cpus = VectorParam.BaseCPU("The cores, in the same order")
++    period = Param.Latency(
++        "57ns", "From the start of a fetch to the start of the way up"
++    )
++    ramp = Param.Latency("13ns", "One voltage ramp")
++    hop = Param.Latency("333ps", "Notice delay per mesh hop (one cycle)")
++    cols = Param.Int(4, "Mesh columns; core and bank i sit in tile i")
+diff --git a/src/sim/SConscript b/src/sim/SConscript
+index 69080442..f36355e9 100644
+--- a/src/sim/SConscript
++++ b/src/sim/SConscript
+@@ -54,6 +54,8 @@ SimObject(
+ )
+ SimObject('VoltageDomain.py', sim_objects=['VoltageDomain'])
+ SimObject('P2ClockDomain.py', sim_objects=['P2ClockDomain'])
++SimObject('FgDvfsController.py', sim_objects=['FgDvfsController'])
++Source('fg_dvfs.cc')
+ SimObject('System.py', sim_objects=['System'], enums=['MemoryMode'])
+ SimObject('DVFSHandler.py', sim_objects=['DVFSHandler'])
+ SimObject('SubSystem.py', sim_objects=['SubSystem'])
+diff --git a/src/sim/fg_dvfs.cc b/src/sim/fg_dvfs.cc
+new file mode 100644
+index 00000000..6221bf73
+--- /dev/null
++++ b/src/sim/fg_dvfs.cc
+@@ -0,0 +1,91 @@
++#include "sim/fg_dvfs.hh"
++
++#include <algorithm>
++#include <cstdlib>
++#include <string>
++
++#include "base/logging.hh"
++#include "cpu/base.hh"
++#include "sim/cur_tick.hh"
++#include "sim/p2_clock_domain.hh"
++
++namespace gem5
++{
++
++FgDvfsController *FgDvfsController::s_instance = nullptr;
++
++FgDvfsController::FgDvfsController(const Params &p)
++    : SimObject(p), m_domains(p.domains), m_cpus(p.cpus), m_period(p.period),
++      m_ramp(p.ramp), m_hop(p.hop), m_cols(p.cols), m_cores(p.domains.size())
++{
++    fatal_if(m_domains.size() != m_cpus.size(),
++             "FgDvfsController: one clock domain per core");
++    fatal_if(m_period <= m_ramp, "FgDvfsController: period must exceed ramp");
++    fatal_if(s_instance, "Only one FgDvfsController is supported");
++    s_instance = this;
++    for (int i = 0; i < m_cores.size(); i++) {
++        m_cores[i].event.reset(new EventFunctionWrapper(
++            [this, i]{ step(i); }, p.name + ".core" + std::to_string(i)));
++    }
++}
++
++int
++FgDvfsController::hops(int core, int bank) const
++{
++    return std::abs(core % m_cols - bank % m_cols) +
++           std::abs(core / m_cols - bank / m_cols);
++}
++
++void
++FgDvfsController::miss(int core, int bank)
++{
++    if (core < 0 || core >= m_cores.size())
++        return;
++    Core &c = m_cores[core];
++    c.misses++;
++    Tick now = curTick();
++    Tick up = now + m_period;
++    switch (c.state) {
++      case HIGH:
++        c.state = NOTICE;
++        c.upStart = up;
++        schedule(*c.event, now + hops(core, bank) * m_hop);
++        break;
++      case NOTICE:
++        c.upStart = std::max(c.upStart, up);
++        break;
++      case LOW:
++        // The voltage had started back up: it returns the way it came.
++        if (now > c.upStart)
++            c.extraRamp += 2 * std::min(now - c.upStart, m_ramp);
++        c.upStart = std::max(c.upStart, up);
++        reschedule(*c.event, c.upStart + m_ramp, true);
++        break;
++    }
++}
++
++void
++FgDvfsController::step(int core)
++{
++    Core &c = m_cores[core];
++    if (c.state == NOTICE) {
++        m_domains[core]->setPerfLevel(1);
++        c.state = LOW;
++        c.lowStart = curTick();
++        c.extraRamp = 0;
++        c.instsAtLow = m_cpus[core]->totalInsts();
++        c.downs++;
++        schedule(*c.event, c.upStart + m_ramp);
++    } else {
++        panic_if(c.state != LOW, "FgDvfsController: core %d steps while high",
++                 core);
++        m_domains[core]->setPerfLevel(0);
++        Tick total = curTick() - c.lowStart;
++        c.lowFreqTicks += total;
++        c.rampTicks += std::min(total, 2 * m_ramp + c.extraRamp);
++        c.lowFreqInsts += m_cpus[core]->totalInsts() - c.instsAtLow;
++        c.state = HIGH;
++    }
++}
++
++} // namespace gem5
+diff --git a/src/sim/fg_dvfs.hh b/src/sim/fg_dvfs.hh
+new file mode 100644
+index 00000000..64f40bfd
+--- /dev/null
++++ b/src/sim/fg_dvfs.hh
+@@ -0,0 +1,91 @@
++/*
++ * WaFFLe fine-grained DVFS ([WF] Algorithm 2).
++ *
++ * An LLC bank calls miss(core, bank) when it starts a fetch from memory for
++ * a block no core has asked for yet (a "global isolated miss": the block is
++ * not present in the LLC and the request leaves its NP state). The
++ * requesting core then runs at the low point for the time of the fetch:
++ *
++ *   notice  the bank tells the core, `hop` per mesh hop between them
++ *   down    frequency to level 1; the voltage ramps down for `ramp`
++ *   low     until `period` after the fetch started
++ *   up      the voltage ramps up for `ramp`, then frequency back to level 0
++ *
++ * A fetch for a core that is already down starts the period again
++ * (Algorithm 2 line 20). Only the frequency changes in the simulation; the
++ * voltage is kept as time totals for the power model: the time at the low
++ * frequency, the part of it in a ramp, and the instructions committed in it.
++ * The totals of a low period are added when it ends.
++ */
++
++#ifndef __SIM_FG_DVFS_HH__
++#define __SIM_FG_DVFS_HH__
++
++#include <cstdint>
++#include <memory>
++#include <vector>
++
++#include "base/types.hh"
++#include "params/FgDvfsController.hh"
++#include "sim/eventq.hh"
++#include "sim/sim_object.hh"
++
++namespace gem5
++{
++
++class BaseCPU;
++class P2ClockDomain;
++
++class FgDvfsController : public SimObject
++{
++  public:
++    PARAMS(FgDvfsController);
++    FgDvfsController(const Params &p);
++
++    static FgDvfsController *instance() { return s_instance; }
++
++    /** LLC bank `bank` starts a fetch from memory for core `core`. */
++    void miss(int core, int bank);
++
++    // Python: totals of each core since the start of the simulation.
++    double lowFreqTicks(int core) const { return m_cores.at(core).lowFreqTicks; }
++    double rampTicks(int core) const { return m_cores.at(core).rampTicks; }
++    double lowFreqInsts(int core) const { return m_cores.at(core).lowFreqInsts; }
++    double downs(int core) const { return m_cores.at(core).downs; }
++    double misses(int core) const { return m_cores.at(core).misses; }
++
++  private:
++    enum State { HIGH, NOTICE, LOW };
++
++    struct Core
++    {
++        State state = HIGH;
++        Tick lowStart = 0;     // frequency went down
++        Tick upStart = 0;      // the voltage starts back up
++        Tick extraRamp = 0;    // ramps restarted by a fetch during the way up
++        Counter instsAtLow = 0;
++        uint64_t lowFreqTicks = 0;
++        uint64_t rampTicks = 0;
++        uint64_t lowFreqInsts = 0;
++        uint64_t downs = 0;
++        uint64_t misses = 0;
++        std::unique_ptr<EventFunctionWrapper> event;
++    };
++
++    void step(int core);
++    int hops(int core, int bank) const;
++
++    static FgDvfsController *s_instance;
++
++    const std::vector<P2ClockDomain *> m_domains;
++    const std::vector<BaseCPU *> m_cpus;
++    const Tick m_period;
++    const Tick m_ramp;
++    const Tick m_hop;
++    const int m_cols;
++    std::vector<Core> m_cores;
++};
++
++} // namespace gem5
++
++#endif // __SIM_FG_DVFS_HH__

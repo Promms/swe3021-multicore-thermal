@@ -1,0 +1,666 @@
+From 5cdc04a9e61c9e071df1488e06354d6802e33d30 Mon Sep 17 00:00:00 2001
+From: Promms <217555501+Promms@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 00:20:31 +0900
+Subject: [PATCH] mem-ruby: Move LLC blocks between banks on bank power changes
+
+With BankPowerController migrate set, a bank being turned off sends
+each stable block (SS, M, MT) with its data, sharers, exclusive owner
+and reuse counter to its target in a MIGRATE message, and waits for
+MIG_ACK before dropping it. The target installs the block, or applies
+the GDP reuse rule when the set is full: it evicts its own block if
+that block's 4-bit reuse counter is lower, otherwise it refuses with
+MIG_NACK and the sender writes the block back. Turning on moves the
+blocks back the same way.
+
+While waiting for MIG_ACK, the sender forwards L1 data and unblocks to
+the bank that took the block. A request that waited at a bank while its
+block moved back home is sent to the home bank.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../ruby/protocol/MESI_Two_Level-L2cache.sm   | 246 +++++++++++++++++-
+ src/mem/ruby/protocol/MESI_Two_Level-msg.sm   |  20 +-
+ src/mem/ruby/structures/BankPower.cc          |  74 +++++-
+ .../ruby/structures/BankPowerController.py    |   3 +
+ src/mem/ruby/structures/BankPowerPort.hh      |  23 +-
+ 5 files changed, 350 insertions(+), 16 deletions(-)
+
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+index 2623ac6d..5c61e1b2 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+@@ -100,6 +100,11 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     I_F, AccessPermission:Busy, desc="Flushing from NP,SS,M state, waiting for memory ack/sharers ack";
+     I_FF, AccessPermission:Busy, desc="Flushing from SS state, waiting for sharers acks and memory ack";
+     MT_F, AccessPermission:Busy, desc="Flushing from MT state, waiting for data from owner";
++
++    // Block migration to another LLC bank (bank power gating)
++    SS_MIG, AccessPermission:Read_Only, desc="SS block sent to another bank, waiting for MIG_ACK/NACK";
++    M_MIG, AccessPermission:Read_Only, desc="M block sent to another bank, waiting for MIG_ACK/NACK";
++    MT_MIG, AccessPermission:Maybe_Stale, desc="MT block sent to another bank, waiting for MIG_ACK/NACK";
+   }
+ 
+   // EVENTS
+@@ -146,8 +151,16 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     Fwd_Response, desc="Bank is off: forward an L1 response to the target";
+     Fwd_Unblock,  desc="Bank is off: forward an L1 unblock to the target";
+     Power_Stall,  desc="Bank is turning on: retry the request later";
++    Fwd_Home,     desc="Request for a block now in its home bank: send it there";
+     Power_Wait,   desc="Block to write back is busy: retry later";
+     Power_Done,   desc="Block to write back is gone";
++    Power_Migrate, desc="Send this block to the other bank";
++    Mig_SS,       desc="Take a migrated SS block";
++    Mig_M,        desc="Take a migrated M block";
++    Mig_MT,       desc="Take a migrated MT block";
++    Mig_Refuse,   desc="Refuse a migrated block (S4: lower or equal reuse)";
++    Mig_Ack,      desc="Our migrated block was installed";
++    Mig_Nack,     desc="Our migrated block was refused";
+   }
+ 
+   // TYPES
+@@ -159,6 +172,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     MachineID Exclusive,          desc="Exclusive holder of block";
+     DataBlock DataBlk,       desc="data for the block";
+     bool Dirty, default="false", desc="data is dirty";
++    int Reuse, default="0", desc="4-bit reuse counter (GDP S4)";
+   }
+ 
+   // TBE fields
+@@ -398,6 +412,10 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+               trigger(Event:Mem_Ack, in_msg.addr, cache_entry, tbe);
+           } else if(in_msg.Type == CoherenceResponseType:INV) {
+               trigger(Event:MEM_Inv, in_msg.addr, cache_entry, tbe);
++          } else if(in_msg.Type == CoherenceResponseType:MIG_ACK) {
++              trigger(Event:Mig_Ack, in_msg.addr, cache_entry, tbe);
++          } else if(in_msg.Type == CoherenceResponseType:MIG_NACK) {
++              trigger(Event:Mig_Nack, in_msg.addr, cache_entry, tbe);
+           } else {
+             error("unknown message type");
+           }
+@@ -417,15 +435,46 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+                 in_msg.addr, getState(tbe, cache_entry, in_msg.addr),
+                 in_msg.Requestor, in_msg.Type, in_msg.Destination);
+ 
+-        assert(machineIDToMachineType(in_msg.Requestor) == MachineType:L1Cache);
++        assert(machineIDToMachineType(in_msg.Requestor) == MachineType:L1Cache ||
++               machineIDToMachineType(in_msg.Requestor) == MachineType:L2Cache);
+         assert(in_msg.Destination.isElement(machineID));
+ 
+         int power_action := bankPower.requestAction(in_msg.addr,
+                               is_valid(cache_entry) || is_valid(tbe));
+-        if (power_action == 1) {
++        if (in_msg.Type == CoherenceRequestType:MIGRATE_SS ||
++            in_msg.Type == CoherenceRequestType:MIGRATE_M ||
++            in_msg.Type == CoherenceRequestType:MIGRATE_MT) {
++          if (is_valid(cache_entry) || is_valid(tbe)) {
++            error("migrated block already in this bank");
++          }
++          if (L2cache.cacheAvail(in_msg.addr)) {
++            if (in_msg.Type == CoherenceRequestType:MIGRATE_SS) {
++              trigger(Event:Mig_SS, in_msg.addr, cache_entry, tbe);
++            } else if (in_msg.Type == CoherenceRequestType:MIGRATE_M) {
++              trigger(Event:Mig_M, in_msg.addr, cache_entry, tbe);
++            } else {
++              trigger(Event:Mig_MT, in_msg.addr, cache_entry, tbe);
++            }
++          } else {
++            // S4: evict the resident block only if its reuse is lower
++            Addr mig_victim := L2cache.cacheProbe(in_msg.addr);
++            Entry mig_entry := getCacheEntry(mig_victim);
++            if (mig_entry.Reuse < in_msg.Reuse) {
++              if (isDirty(mig_entry)) {
++                trigger(Event:L2_Replacement, mig_victim, mig_entry, TBEs[mig_victim]);
++              } else {
++                trigger(Event:L2_Replacement_clean, mig_victim, mig_entry, TBEs[mig_victim]);
++              }
++            } else {
++              trigger(Event:Mig_Refuse, in_msg.addr, cache_entry, tbe);
++            }
++          }
++        } else if (power_action == 1) {
+           trigger(Event:Fwd_Request, in_msg.addr, cache_entry, tbe);
+         } else if (power_action == 2) {
+           trigger(Event:Power_Stall, in_msg.addr, cache_entry, tbe);
++        } else if (power_action == 3) {
++          trigger(Event:Fwd_Home, in_msg.addr, cache_entry, tbe);
+         } else if (in_msg.Type == CoherenceRequestType:FLUSH) {
+           if (in_msg.Dirty || (is_valid(cache_entry) && cache_entry.Dirty)) {
+             trigger(Event:Flush, in_msg.addr, cache_entry, tbe);
+@@ -485,7 +534,9 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+           if (cache_entry.CacheState == State:SS ||
+               cache_entry.CacheState == State:M ||
+               cache_entry.CacheState == State:MT) {
+-            if (cache_entry.Dirty) {
++            if (bankPower.migrateBlock(in_msg.addr)) {
++              trigger(Event:Power_Migrate, in_msg.addr, cache_entry, tbe);
++            } else if (cache_entry.Dirty) {
+               trigger(Event:L2_Replacement, in_msg.addr, cache_entry, tbe);
+             } else {
+               trigger(Event:L2_Replacement_clean, in_msg.addr, cache_entry, tbe);
+@@ -721,6 +772,24 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     bankPower.forwarded(address);
+   }
+ 
++  action(fh_forwardHome, "fh", desc="Send a request to the block's home bank") {
++    peek(L1RequestL2Network_in, RequestMsg) {
++      enqueue(DirRequestL2Network_out, RequestMsg, remap_latency) {
++        out_msg.addr := in_msg.addr;
++        out_msg.Type := in_msg.Type;
++        out_msg.AccessMode := in_msg.AccessMode;
++        out_msg.Requestor := in_msg.Requestor;
++        out_msg.Destination.add(createMachineID(MachineType:L2Cache,
++                                intToID(bankPower.homeBank(address))));
++        out_msg.MessageSize := in_msg.MessageSize;
++        out_msg.DataBlk := in_msg.DataBlk;
++        out_msg.Len := in_msg.Len;
++        out_msg.Dirty := in_msg.Dirty;
++        out_msg.Prefetch := in_msg.Prefetch;
++      }
++    }
++  }
++
+   action(fs_forwardResponse, "fs", desc="Forward an L1 response to the target bank") {
+     peek(responseL2Network_in, ResponseMsg) {
+       enqueue(responseL2Network_out, ResponseMsg, remap_latency) {
+@@ -775,6 +844,78 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     powerIn.dequeue(clockEdge());
+   }
+ 
++  action(mg_sendMigrate, "bmg", desc="Send this block with its state to the other bank") {
++    peek(powerIn, BankPowerMsg) {
++      enqueue(DirRequestL2Network_out, RequestMsg, l2_response_latency) {
++        assert(is_valid(cache_entry));
++        out_msg.addr := address;
++        if (cache_entry.CacheState == State:SS) {
++          out_msg.Type := CoherenceRequestType:MIGRATE_SS;
++        } else if (cache_entry.CacheState == State:M) {
++          out_msg.Type := CoherenceRequestType:MIGRATE_M;
++        } else {
++          out_msg.Type := CoherenceRequestType:MIGRATE_MT;
++        }
++        out_msg.Requestor := machineID;
++        out_msg.Destination.add(createMachineID(MachineType:L2Cache,
++                                intToID(bankPower.migrateDest(in_msg.bank))));
++        out_msg.DataBlk := cache_entry.DataBlk;
++        out_msg.Dirty := cache_entry.Dirty;
++        out_msg.Sharers := cache_entry.Sharers;
++        out_msg.Exclusive := cache_entry.Exclusive;
++        out_msg.Reuse := cache_entry.Reuse;
++        out_msg.MessageSize := MessageSizeType:Response_Data;
++      }
++    }
++  }
++
++  action(mi_installMigrated, "bmi", desc="Fill the new block from the migrate message") {
++    peek(L1RequestL2Network_in, RequestMsg) {
++      assert(is_valid(cache_entry));
++      cache_entry.DataBlk := in_msg.DataBlk;
++      cache_entry.Dirty := in_msg.Dirty;
++      cache_entry.Sharers := in_msg.Sharers;
++      cache_entry.Exclusive := in_msg.Exclusive;
++      cache_entry.Reuse := in_msg.Reuse;
++    }
++  }
++
++  action(ma_sendMigAck, "bma", desc="Tell the sending bank the block is installed") {
++    peek(L1RequestL2Network_in, RequestMsg) {
++      enqueue(responseL2Network_out, ResponseMsg, l2_response_latency) {
++        out_msg.addr := address;
++        out_msg.Type := CoherenceResponseType:MIG_ACK;
++        out_msg.Sender := machineID;
++        out_msg.Destination.add(in_msg.Requestor);
++        out_msg.MessageSize := MessageSizeType:Response_Control;
++      }
++    }
++  }
++
++  action(mn_sendMigNack, "bmn", desc="Tell the sending bank the block is refused") {
++    peek(L1RequestL2Network_in, RequestMsg) {
++      enqueue(responseL2Network_out, ResponseMsg, l2_response_latency) {
++        out_msg.addr := address;
++        out_msg.Type := CoherenceResponseType:MIG_NACK;
++        out_msg.Sender := machineID;
++        out_msg.Destination.add(in_msg.Requestor);
++        out_msg.MessageSize := MessageSizeType:Response_Control;
++      }
++    }
++  }
++
++  action(md_migrated, "bmd", desc="Count a migrated block") {
++    peek(responseL2Network_in, ResponseMsg) {
++      bankPower.migrated(address);
++    }
++  }
++
++  action(mr_migrateRefused, "bmr", desc="Write this block back instead") {
++    peek(responseL2Network_in, ResponseMsg) {
++      bankPower.migrateRefused(address);
++    }
++  }
++
+   // OTHER ACTIONS
+   action(i_allocateTBE, "i", desc="Allocate TBE for request") {
+     check_allocate(TBEs);
+@@ -995,6 +1136,9 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+ 
+   action(uu_profileHit, "\uh", desc="Profile the demand hit") {
+     L2cache.profileDemandHit();
++    if (is_valid(cache_entry) && cache_entry.Reuse < 15) {
++      cache_entry.Reuse := cache_entry.Reuse + 1;
++    }
+   }
+ 
+   action(nn_addSharer, "\n", desc="Add L1 sharer to list") {
+@@ -1484,6 +1628,11 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     k_popUnblockQueue;
+   }
+ 
++  transition(NP, Fwd_Home) {
++    fh_forwardHome;
++    jj_popL1RequestQueue;
++  }
++
+   transition(NP, Power_Stall) {
+     pr_recycleL1RequestQueue;
+   }
+@@ -1497,4 +1646,95 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+               MT_IIB, MT_IB, MT_SB, I_F, I_FF, MT_F}, Power_Wait) {
+     pw_recyclePowerQueue;
+   }
++
++  // block migration (bank power gating, GDP S3-S5)
++  transition(SS, Power_Migrate, SS_MIG) {
++    mg_sendMigrate;
++  }
++
++  transition(M, Power_Migrate, M_MIG) {
++    mg_sendMigrate;
++  }
++
++  transition(MT, Power_Migrate, MT_MIG) {
++    mg_sendMigrate;
++  }
++
++  transition({SS_MIG, M_MIG, MT_MIG}, Mig_Ack, NP) {
++    md_migrated;
++    rr_deallocateL2CacheBlock;
++    o_popIncomingResponseQueue;
++    kd_wakeUpDependents;
++  }
++
++  transition(SS_MIG, Mig_Nack, SS) {
++    mr_migrateRefused;
++    o_popIncomingResponseQueue;
++    kd_wakeUpDependents;
++  }
++
++  transition(M_MIG, Mig_Nack, M) {
++    mr_migrateRefused;
++    o_popIncomingResponseQueue;
++    kd_wakeUpDependents;
++  }
++
++  transition(MT_MIG, Mig_Nack, MT) {
++    mr_migrateRefused;
++    o_popIncomingResponseQueue;
++    kd_wakeUpDependents;
++  }
++
++  transition({SS_MIG, M_MIG, MT_MIG}, {L1_GETS, L1_GET_INSTR, L1_GETX, L1_UPGRADE,
++              L1_PUTX, L1_PUTX_old, L2_Replacement, L2_Replacement_clean, Flush,
++              Flush_NP, Flush_Clean, Flush_NP_Clean, Flush_Data, Flush_Data_Clean}) {
++    zz_stallAndWaitL1RequestQueue;
++  }
++
++  // The block was stable when it was sent, so L1 data and unblocks that
++  // reach us now belong to transactions of the bank that already took it
++  // (it may use the block before our MIG_ACK arrives).
++  transition({SS_MIG, M_MIG, MT_MIG}, {WB_Data, WB_Data_clean}) {
++    fs_forwardResponse;
++    o_popIncomingResponseQueue;
++  }
++
++  transition({SS_MIG, M_MIG, MT_MIG}, {Unblock, Exclusive_Unblock}) {
++    fu_forwardUnblock;
++    k_popUnblockQueue;
++  }
++
++  transition({SS_MIG, M_MIG, MT_MIG}, MEM_Inv) {
++    zn_recycleResponseNetwork;
++  }
++
++  transition({SS_MIG, M_MIG, MT_MIG}, Power_Wait) {
++    pw_recyclePowerQueue;
++  }
++
++  transition(NP, Mig_SS, SS) {
++    qq_allocateL2CacheBlock;
++    mi_installMigrated;
++    ma_sendMigAck;
++    jj_popL1RequestQueue;
++  }
++
++  transition(NP, Mig_M, M) {
++    qq_allocateL2CacheBlock;
++    mi_installMigrated;
++    ma_sendMigAck;
++    jj_popL1RequestQueue;
++  }
++
++  transition(NP, Mig_MT, MT) {
++    qq_allocateL2CacheBlock;
++    mi_installMigrated;
++    ma_sendMigAck;
++    jj_popL1RequestQueue;
++  }
++
++  transition(NP, Mig_Refuse) {
++    mn_sendMigNack;
++    jj_popL1RequestQueue;
++  }
+ }
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+index 6f734fb9..88091fad 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+@@ -45,6 +45,9 @@ enumeration(CoherenceRequestType, desc="...") {
+   FLUSH, desc="Flush request";
+   FLUSH_NP, desc="Flush request (not present in L1 and L0)";
+   FLUSH_DATA, desc="Get data for flush request";
++  MIGRATE_SS, desc="LLC bank to LLC bank: take this block in SS";
++  MIGRATE_M,  desc="LLC bank to LLC bank: take this block in M";
++  MIGRATE_MT, desc="LLC bank to LLC bank: take this block in MT";
+ }
+ 
+ // CoherenceResponseType
+@@ -60,6 +63,8 @@ enumeration(CoherenceResponseType, desc="...") {
+   INV, desc="Invalidate from directory";
+ 
+   FLUSH_ACK, desc="Flush ack";
++  MIG_ACK,  desc="Migrated block installed";
++  MIG_NACK, desc="Migrated block refused (lower reuse)";
+ }
+ 
+ // RequestMsg
+@@ -75,10 +80,16 @@ structure(RequestMsg, desc="...", interface="Message") {
+   bool Dirty, default="false",  desc="Dirty bit";
+   PrefetchBit Prefetch,         desc="Is this a prefetch request";
+   bool Forwarded, default="false", desc="Forwarded by an LLC bank that is off";
++  NetDest Sharers,              desc="Migrated block: L1 sharers";
++  MachineID Exclusive,          desc="Migrated block: exclusive L1";
++  int Reuse, default="0",       desc="Migrated block: reuse counter";
+ 
+   bool functionalRead(Packet *pkt) {
+-    // Only PUTX messages contains the data block
+-    if (Type == CoherenceRequestType:PUTX) {
++    // PUTX and migrated blocks carry the data block
++    if (Type == CoherenceRequestType:PUTX ||
++        Type == CoherenceRequestType:MIGRATE_SS ||
++        Type == CoherenceRequestType:MIGRATE_M ||
++        Type == CoherenceRequestType:MIGRATE_MT) {
+         return testAndRead(addr, DataBlk, pkt);
+     }
+ 
+@@ -134,9 +145,14 @@ structure(BankPowerPort, external="yes") {
+   int requestAction(Addr, bool);
+   bool forwardOther(Addr, bool);
+   int targetBank();
++  int homeBank(Addr);
+   void forwarded(Addr);
+   void consumed(Addr, bool);
+   void tbeAlloc(Addr);
+   void tbeFree(Addr);
+   void writebackDone(int);
++  bool migrateBlock(Addr);
++  int migrateDest(int);
++  void migrated(Addr);
++  void migrateRefused(Addr);
+ }
+diff --git a/src/mem/ruby/structures/BankPower.cc b/src/mem/ruby/structures/BankPower.cc
+index 68bb6ced..2dfed97a 100755
+--- a/src/mem/ruby/structures/BankPower.cc
++++ b/src/mem/ruby/structures/BankPower.cc
+@@ -21,7 +21,7 @@ BankPowerController *BankPowerController::s_instance = nullptr;
+ 
+ BankPowerController::BankPowerController(const Params &p)
+     : SimObject(p), m_num_banks(p.num_banks), m_block_bits(p.block_bits),
+-      m_banks(p.num_banks),
++      m_migrate(p.migrate), m_banks(p.num_banks),
+       m_tbes(p.num_banks, std::vector<int>(p.num_banks, 0)),
+       stats(this)
+ {
+@@ -69,6 +69,7 @@ BankPowerController::turnOff(int bank, int target)
+         if (m_banks[i].state != ON && m_banks[i].target == bank)
+             return false;
+     b.target = target;
++    b.port->clearRefused();
+     setState(bank, OFFING);
+     stats.turnOffs[bank]++;
+     b.pending += queueWritebacks(bank, -1, bank);
+@@ -82,6 +83,7 @@ BankPowerController::turnOn(int bank)
+     if (bank < 0 || bank >= m_num_banks || m_banks[bank].state != OFF)
+         return false;
+     Bank &b = m_banks[bank];
++    m_banks[b.target].port->clearRefused();
+     setState(bank, ONING);
+     stats.turnOns[bank]++;
+     b.pending += queueWritebacks(b.target, bank, bank);
+@@ -190,9 +192,14 @@ BankPowerController::BankPowerStats::BankPowerStats(
+       ADD_STAT(turnOffs, statistics::units::Count::get(),
+                "Times this bank was turned off"),
+       ADD_STAT(turnOns, statistics::units::Count::get(),
+-               "Times this bank was turned on")
++               "Times this bank was turned on"),
++      ADD_STAT(migrations, statistics::units::Count::get(),
++               "Blocks of this bank's addresses moved between banks"),
++      ADD_STAT(refused, statistics::units::Count::get(),
++               "Moves of this bank's blocks refused (written back)")
+ {
+-    for (auto *v : {&remaps, &writebacks, &offTicks, &turnOffs, &turnOns})
++    for (auto *v : {&remaps, &writebacks, &offTicks, &turnOffs, &turnOns,
++                    &migrations, &refused})
+         v->init(c->m_num_banks);
+ }
+ 
+@@ -236,17 +243,29 @@ BankPowerPort::requestAction(Addr addr, bool local)
+     if (!c)
+         return 0;
+     switch (c->state(m_version)) {
+-      case BankPowerController::ON:
++      case BankPowerController::ON: {
++        // A request for another bank's address that this bank does not
++        // hold, and that this bank does not serve as that bank's target,
++        // goes to the home bank. This happens to requests that waited here
++        // while their block was moved back to the home bank.
++        int home = c->homeBank(addr);
++        if (!local && home != m_version) {
++            int hs = c->state(home);
++            bool serving = (hs == BankPowerController::OFF ||
++                            hs == BankPowerController::OFFING) &&
++                           c->targetOf(home) == m_version;
++            if (!serving)
++                return 3;
++        }
+         return 0;
++      }
+       case BankPowerController::OFFING:
+         return local ? 0 : 1;
+       case BankPowerController::OFF:
+         panic_if(local, "bank %d is off but holds %#x", m_version, addr);
+         return 1;
+-      default: // ONING
+-        panic_if(local, "bank %d is turning on but holds %#x", m_version,
+-                 addr);
+-        return 2;
++      default: // ONING: blocks moved back are handled here
++        return local ? 0 : 2;
+     }
+ }
+ 
+@@ -261,12 +280,20 @@ BankPowerPort::forwardOther(Addr addr, bool local)
+         return false;
+       case BankPowerController::OFFING:
+         return !local;
+-      default: // OFF, ONING
+-        panic_if(local, "bank %d is not on but holds %#x", m_version, addr);
++      case BankPowerController::OFF:
++        panic_if(local, "bank %d is off but holds %#x", m_version, addr);
+         return true;
++      default: // ONING
++        return !local;
+     }
+ }
+ 
++int
++BankPowerPort::homeBank(Addr addr)
++{
++    return ctl()->homeBank(addr);
++}
++
+ int
+ BankPowerPort::targetBank()
+ {
+@@ -308,6 +335,33 @@ BankPowerPort::writebackDone(int bank)
+     ctl()->writebackDone(bank);
+ }
+ 
++bool
++BankPowerPort::migrateBlock(Addr addr)
++{
++    return ctl() && ctl()->migrate() && !m_refused.count(addr);
++}
++
++int
++BankPowerPort::migrateDest(int bank)
++{
++    // Turning off: this bank sends to its target. Turning on: the target
++    // sends the blocks back to `bank`.
++    return bank == m_version ? targetBank() : bank;
++}
++
++void
++BankPowerPort::migrated(Addr addr)
++{
++    ctl()->migrated(addr);
++}
++
++void
++BankPowerPort::migrateRefused(Addr addr)
++{
++    m_refused.insert(addr);
++    ctl()->refused(addr);
++}
++
+ void
+ BankPowerPort::queueWriteback(Addr addr, int bank)
+ {
+diff --git a/src/mem/ruby/structures/BankPowerController.py b/src/mem/ruby/structures/BankPowerController.py
+index 8110e1b8..a74ead15 100755
+--- a/src/mem/ruby/structures/BankPowerController.py
++++ b/src/mem/ruby/structures/BankPowerController.py
+@@ -16,7 +16,10 @@ class BankPowerController(SimObject):
+         PyBindMethod("turnOn"),
+         PyBindMethod("bankState"),
+         PyBindMethod("targetOf"),
++        PyBindMethod("setMigrate"),
+     ]
+ 
+     num_banks = Param.Int("Number of LLC banks (a power of two)")
+     block_bits = Param.Int(6, "log2 of the block size; bank = next bits")
++    migrate = Param.Bool(False, "Move blocks to the target (GDP S3) instead "
++                         "of writing them back")
+diff --git a/src/mem/ruby/structures/BankPowerPort.hh b/src/mem/ruby/structures/BankPowerPort.hh
+index cd1a99f3..5855bd86 100755
+--- a/src/mem/ruby/structures/BankPowerPort.hh
++++ b/src/mem/ruby/structures/BankPowerPort.hh
+@@ -7,6 +7,10 @@
+  * SLICC code asks what to do with a message and tells about forwarded
+  * messages, TBEs and finished write-backs.
+  *
++ * With migrate set, blocks move to the target (and back on turn-on)
++ * with their coherence state instead of being written back. A block the
++ * receiving bank refuses (GDP S4 reuse rule) is written back instead.
++ *
+  * States: ON -> OFFING -> OFF -> ONING -> ON.
+  * OFFING: the bank writes back all its blocks. Messages for blocks it still
+  *         holds (entry or TBE) stay here, the rest go to the target.
+@@ -23,6 +27,7 @@
+ #ifndef __MEM_RUBY_STRUCTURES_BANKPOWERPORT_HH__
+ #define __MEM_RUBY_STRUCTURES_BANKPOWERPORT_HH__
+ 
++#include <unordered_set>
+ #include <vector>
+ 
+ #include "base/statistics.hh"
+@@ -57,6 +62,8 @@ class BankPowerController : public SimObject
+     bool turnOn(int bank);
+     int bankState(int bank) const { return m_banks.at(bank).state; }
+     int targetOf(int bank) const { return m_banks.at(bank).target; }
++    void setMigrate(bool m) { m_migrate = m; }
++    bool migrate() const { return m_migrate; }
+ 
+     // Called by BankPowerPort.
+     void registerPort(int bank, BankPowerPort *port);
+@@ -70,6 +77,8 @@ class BankPowerController : public SimObject
+     void tbeAlloc(int bank, Addr addr);
+     void tbeFree(int bank, Addr addr);
+     void writebackDone(int bank);
++    void migrated(Addr addr) { stats.migrations[homeBank(addr)]++; }
++    void refused(Addr addr) { stats.refused[homeBank(addr)]++; }
+ 
+   private:
+     struct Bank
+@@ -93,6 +102,7 @@ class BankPowerController : public SimObject
+ 
+     const int m_num_banks;
+     const int m_block_bits;
++    bool m_migrate;
+     std::vector<Bank> m_banks;
+     // m_tbes[holder][home]: TBEs held by bank `holder` for addresses of
+     // bank `home`.
+@@ -109,6 +119,8 @@ class BankPowerController : public SimObject
+         statistics::Vector offTicks;
+         statistics::Vector turnOffs;
+         statistics::Vector turnOns;
++        statistics::Vector migrations;
++        statistics::Vector refused;
+     } stats;
+ };
+ 
+@@ -118,16 +130,23 @@ class BankPowerPort
+     BankPowerPort(int version, CacheMemory *cache, MessageBuffer *queue,
+                   AbstractController *ctrl, RubySystem *rs);
+ 
+-    // 0 = handle here, 1 = forward to the target, 2 = wait (recycle).
++    // 0 = handle here, 1 = forward to the target, 2 = wait (recycle),
++    // 3 = send to the home bank.
+     int requestAction(Addr addr, bool local);
+     // Responses and unblocks from L1s: true = forward to the target.
+     bool forwardOther(Addr addr, bool local);
+     int targetBank();
++    int homeBank(Addr addr);
+     void forwarded(Addr addr);
+     void consumed(Addr addr, bool was_forwarded);
+     void tbeAlloc(Addr addr);
+     void tbeFree(Addr addr);
+     void writebackDone(int bank);
++    bool migrateBlock(Addr addr);
++    int migrateDest(int bank);
++    void migrated(Addr addr);
++    void migrateRefused(Addr addr);
++    void clearRefused() { m_refused.clear(); }
+ 
+     CacheMemory *cache() const { return m_cache; }
+     void queueWriteback(Addr addr, int bank);
+@@ -141,6 +160,8 @@ class BankPowerPort
+     AbstractController *m_ctrl;
+     RubySystem *m_rs;
+     bool m_registered = false;
++    // blocks the other bank refused: write them back instead
++    std::unordered_set<Addr> m_refused;
+ };
+ 
+ } // namespace ruby
+-- 
+2.43.0
+

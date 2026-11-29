@@ -1,0 +1,61 @@
+{
+  "suite": "PARSEC 3.0",
+  "input": "simsmall",
+  "measurement_region": "ROI only",
+  "workloads": [
+    "blackscholes",
+    "canneal",
+    "freqmine",
+    "streamcluster"
+  ],
+  "cpu_model": "out-of-order",
+  "core_config": "configs/core_haswell.json",
+  "page_cache_preload": true,
+  "sweeps": {
+    "cores": {
+      "values": [
+        1,
+        4,
+        8
+      ],
+      "fixed_width": 4
+    },
+    "width": {
+      "values": [
+        2,
+        4,
+        8
+      ],
+      "fixed_cores": 4
+    }
+  },
+  "width_parameters": [
+    "fetchWidth",
+    "issueWidth",
+    "commitWidth"
+  ],
+  "width_policy_note": "User-confirmed assignment policy: vary only fetch/issue/commit; decode/rename/dispatch/writeback stay at 8 so the sweep is not capped by Haswell's 4-wide rename.",
+  "threads_policy": "match core count; verify each benchmark's worker-thread behavior",
+  "normalization": "ROI execution time of the smallest configuration in the same sweep / ROI execution time of this configuration",
+  "power": "whole-chip average runtime dynamic + static (W), not peak dynamic",
+  "temperature": "steady-state temperature (C); retain per-block temperatures and report maximum",
+  "frozen_conditions": {
+    "core": "Haswell-like O3 core; values and sources in the core_config file",
+    "clock": "3.4GHz (294 simulator ticks per cycle, 3401.36 MHz)",
+    "private_l1": "32KiB I and D each, 8-way, no prefetcher; L1D 4-cycle tag/data, L1I 1-cycle with 3 cycles moved to fetchToDecodeDelay (see core_config notes)",
+    "private_l2": "256KiB 8-way per core, no prefetcher",
+    "shared_l3": "8MiB 16-way for every core count, no prefetcher",
+    "memory": "3GiB dual-channel DDR3-1600",
+    "power_model": "power_thermal.json",
+    "boot": "fresh Atomic Linux boot; no checkpoint or separate O3 warmup",
+    "samples_per_configuration": 1,
+    "pilot_reuse": false,
+    "gem5_source": "Original c8222cc67, no writeback-horizon patch"
+  },
+  "fixed_widths": {
+    "decodeWidth": 8,
+    "renameWidth": 8,
+    "dispatchWidth": 8,
+    "wbWidth": 8
+  }
+}

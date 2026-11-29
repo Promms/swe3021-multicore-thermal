@@ -1,0 +1,117 @@
+diff --git a/src/mem/ruby/structures/BankPower.cc b/src/mem/ruby/structures/BankPower.cc
+index 69809c8c..51a2758a 100755
+--- a/src/mem/ruby/structures/BankPower.cc
++++ b/src/mem/ruby/structures/BankPower.cc
+@@ -189,6 +189,7 @@ BankPowerController::wayOff(int bank)
+     cache->setWayEnabled(way, false);
+     b.closing = way;
+     b.walkSet = 0;
++    b.closeStart = curTick();
+     stats.wayOffs[bank]++;
+     DPRINTF(BankPower, "bank %d: closing way %d\n", bank, way);
+     if (!m_wayEvent.scheduled())
+@@ -357,6 +358,8 @@ BankPowerController::wayCheck(int bank)
+         wayAccount(bank);
+         b.waysOff++;
+         b.closing = -1;
++        stats.wayGated[bank]++;
++        stats.wayCloseTicks[bank] += curTick() - b.closeStart;
+     }
+ }
+ 
+@@ -416,13 +419,19 @@ BankPowerController::BankPowerStats::BankPowerStats(
+                "Case 4: clean here but exclusive in an L1, no clean block "
+                "in the set, evicted"),
+       ADD_STAT(wayBusy, statistics::units::Count::get(),
+-               "In a transient state when its set was reached, evicted")
++               "In a transient state when its set was reached, evicted"),
++      ADD_STAT(wayGated, statistics::units::Count::get(),
++               "Way shutdowns of this bank that finished"),
++      ADD_STAT(wayCloseTicks, statistics::units::Tick::get(),
++               "Ticks from the start to the end of each finished shutdown, "
++               "summed")
+ {
+     for (auto *v : {&remaps, &writebacks, &offTicks, &turnOffs, &turnOns,
+                     &migrations, &refused, &wayOffs, &wayOns,
+                     &gatedWayTicks, &wayBlocks, &wayCleanEvicted, &wayMoved,
+                     &wayMovedToEmpty, &wayMruEvicted, &wayDirtyEvicted,
+-                    &wayExclusiveEvicted, &wayBusy})
++                    &wayExclusiveEvicted, &wayBusy, &wayGated,
++                    &wayCloseTicks})
+         v->init(c->m_num_banks);
+ }
+ 
+diff --git a/src/mem/ruby/structures/BankPowerPort.hh b/src/mem/ruby/structures/BankPowerPort.hh
+index 0315ce19..1f949c40 100755
+--- a/src/mem/ruby/structures/BankPowerPort.hh
++++ b/src/mem/ruby/structures/BankPowerPort.hh
+@@ -131,6 +131,7 @@ class BankPowerController : public SimObject
+         int wayPending = 0;   // queued evictions of the closing way
+         uint64_t fetches = 0;
+         Tick waySince = 0;
++        Tick closeStart = 0;  // the closing way's shutdown started
+     };
+ 
+     void setState(int bank, State s);
+@@ -180,6 +181,8 @@ class BankPowerController : public SimObject
+         statistics::Vector wayDirtyEvicted;
+         statistics::Vector wayExclusiveEvicted;
+         statistics::Vector wayBusy;
++        statistics::Vector wayGated;
++        statistics::Vector wayCloseTicks;
+     } stats;
+ };
+ 
+diff --git a/src/sim/FgDvfsController.py b/src/sim/FgDvfsController.py
+index da86c3c9..69e2a048 100644
+--- a/src/sim/FgDvfsController.py
++++ b/src/sim/FgDvfsController.py
+@@ -17,6 +17,7 @@ class FgDvfsController(SimObject):
+         PyBindMethod("lowFreqInsts"),
+         PyBindMethod("downs"),
+         PyBindMethod("misses"),
++        PyBindMethod("lowFreqCycles"),
+     ]
+ 
+     domains = VectorParam.P2ClockDomain(
+diff --git a/src/sim/fg_dvfs.cc b/src/sim/fg_dvfs.cc
+index 6221bf73..463181ab 100644
+--- a/src/sim/fg_dvfs.cc
++++ b/src/sim/fg_dvfs.cc
+@@ -74,11 +74,13 @@ FgDvfsController::step(int core)
+         c.lowStart = curTick();
+         c.extraRamp = 0;
+         c.instsAtLow = m_cpus[core]->totalInsts();
++        c.cyclesAtLow = m_cpus[core]->curCycle();
+         c.downs++;
+         schedule(*c.event, c.upStart + m_ramp);
+     } else {
+         panic_if(c.state != LOW, "FgDvfsController: core %d steps while high",
+                  core);
++        c.lowFreqCycles += m_cpus[core]->curCycle() - c.cyclesAtLow;
+         m_domains[core]->setPerfLevel(0);
+         Tick total = curTick() - c.lowStart;
+         c.lowFreqTicks += total;
+diff --git a/src/sim/fg_dvfs.hh b/src/sim/fg_dvfs.hh
+index 64f40bfd..88265a07 100644
+--- a/src/sim/fg_dvfs.hh
++++ b/src/sim/fg_dvfs.hh
+@@ -53,6 +53,8 @@ class FgDvfsController : public SimObject
+     double lowFreqInsts(int core) const { return m_cores.at(core).lowFreqInsts; }
+     double downs(int core) const { return m_cores.at(core).downs; }
+     double misses(int core) const { return m_cores.at(core).misses; }
++    // The core's own clock cycles in its low periods (check of the clock change)
++    double lowFreqCycles(int core) const { return m_cores.at(core).lowFreqCycles; }
+ 
+   private:
+     enum State { HIGH, NOTICE, LOW };
+@@ -64,7 +66,9 @@ class FgDvfsController : public SimObject
+         Tick upStart = 0;      // the voltage starts back up
+         Tick extraRamp = 0;    // ramps restarted by a fetch during the way up
+         Counter instsAtLow = 0;
++        Cycles cyclesAtLow = Cycles(0);
+         uint64_t lowFreqTicks = 0;
++        uint64_t lowFreqCycles = 0;
+         uint64_t rampTicks = 0;
+         uint64_t lowFreqInsts = 0;
+         uint64_t downs = 0;

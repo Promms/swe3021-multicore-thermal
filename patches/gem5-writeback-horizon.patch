@@ -1,0 +1,26 @@
+diff --git a/src/cpu/o3/cpu.cc b/src/cpu/o3/cpu.cc
+--- a/src/cpu/o3/cpu.cc
++++ b/src/cpu/o3/cpu.cc
+@@ -43,6 +43,8 @@
+ 
+ #include "cpu/o3/cpu.hh"
+ 
++#include <algorithm>
++
+ #include "cpu/activity.hh"
+ #include "cpu/checker/cpu.hh"
+ #include "cpu/checker/thread_context.hh"
+@@ -105,7 +107,12 @@ CPU::CPU(const BaseO3CPUParams &params)
+       fetchQueue(params.backComSize, params.forwardComSize),
+       decodeQueue(params.backComSize, params.forwardComSize),
+       renameQueue(params.backComSize, params.forwardComSize),
+-      iewQueue(params.backComSize, params.forwardComSize),
++      // Memory responses can complete a burst of loads together. A narrow
++      // writeback width needs more future slots than the stage delays do.
++      // Reserve scheduling space for the in-flight window without changing
++      // stage delays or the activity recorder's idle-detection horizon.
++      iewQueue(params.backComSize,
++               std::max(params.forwardComSize, params.numROBEntries)),
+       activityRec(name(), NumStages,
+                   params.backComSize + params.forwardComSize, params.activity),
+ 

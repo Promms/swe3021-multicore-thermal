@@ -1,0 +1,622 @@
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+index f33eea4d..8b4419ca 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+@@ -154,6 +154,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     Fwd_Home,     desc="Request for a block now in its home bank: send it there";
+     Power_Wait,   desc="Block to write back is busy: retry later";
+     Power_Done,   desc="Block to write back is gone";
++    Power_Skip,   desc="Block queued for a way shutdown is no longer in that way";
+     Power_Migrate, desc="Send this block to the other bank";
+     Mig_SS,       desc="Take a migrated SS block";
+     Mig_M,        desc="Take a migrated M block";
+@@ -196,7 +197,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+   }
+ 
+   TBETable TBEs, template="<L2Cache_TBE>", constructor="m_number_of_TBEs";
+-  BankPowerPort bankPower, constructor="m_version, m_L2cache_ptr, m_powerQueue_ptr, this, m_ruby_system";
++  BankPowerPort bankPower, constructor="m_version, m_L2cache_ptr, m_powerQueue_ptr, this, m_ruby_system, [](AbstractCacheEntry *e) { return static_cast<L2Cache_Entry *>(e)->m_Dirty; }";
+ 
+   Tick clockEdge();
+   Tick cyclesToTicks(Cycles c);
+@@ -539,7 +540,10 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+           if (cache_entry.CacheState == State:SS ||
+               cache_entry.CacheState == State:M ||
+               cache_entry.CacheState == State:MT) {
+-            if (bankPower.migrateBlock(in_msg.addr)) {
++            int way_action := bankPower.wayAction(in_msg.addr, in_msg.bank);
++            if (way_action == 2) {
++              trigger(Event:Power_Skip, in_msg.addr, cache_entry, tbe);
++            } else if (way_action == 0 && bankPower.migrateBlock(in_msg.addr)) {
+               trigger(Event:Power_Migrate, in_msg.addr, cache_entry, tbe);
+             } else if (cache_entry.Dirty) {
+               trigger(Event:L2_Replacement, in_msg.addr, cache_entry, tbe);
+@@ -1667,6 +1671,11 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     pp_popPowerQueue;
+   }
+ 
++  transition({SS, M, MT}, Power_Skip) {
++    pd_writebackDone;
++    pp_popPowerQueue;
++  }
++
+   transition({SS, M, MT, M_I, MT_I, MCT_I, I_I, S_I, ISS, IS, IM, SS_MB, MT_MB,
+               MT_IIB, MT_IB, MT_SB, I_F, I_FF, MT_F}, Power_Wait) {
+     pw_recyclePowerQueue;
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+index 4a7ead4a..b9cced25 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-msg.sm
+@@ -156,4 +156,5 @@ structure(BankPowerPort, external="yes") {
+   int migrateDest(int);
+   void migrated(Addr);
+   void migrateRefused(Addr);
++  int wayAction(Addr, int);
+ }
+diff --git a/src/mem/ruby/structures/BankPower.cc b/src/mem/ruby/structures/BankPower.cc
+index 95242a09..78eea308 100755
+--- a/src/mem/ruby/structures/BankPower.cc
++++ b/src/mem/ruby/structures/BankPower.cc
+@@ -24,6 +24,7 @@ BankPowerController::BankPowerController(const Params &p)
+       m_migrate(p.migrate), m_hold_requests(p.hold_requests),
+       m_banks(p.num_banks),
+       m_tbes(p.num_banks, std::vector<int>(p.num_banks, 0)),
++      m_wayEvent([this]{ wayWalk(); }, p.name + ".wayWalk"),
+       stats(this)
+ {
+     fatal_if(m_num_banks <= 0 || (m_num_banks & (m_num_banks - 1)),
+@@ -172,9 +173,203 @@ BankPowerController::tbeFree(int bank, Addr addr)
+         check(home);
+ }
+ 
++bool
++BankPowerController::wayOff(int bank)
++{
++    if (bank < 0 || bank >= m_num_banks)
++        return false;
++    Bank &b = m_banks[bank];
++    if (b.state != ON || !b.port || b.closing >= 0)
++        return false;
++    CacheMemory *cache = b.port->cache();
++    int way = cache->getCacheAssoc() - 1 - b.waysOff;
++    if (way < 1)
++        return false;
++    cache->setWayEnabled(way, false);
++    b.closing = way;
++    b.walkSet = 0;
++    stats.wayOffs[bank]++;
++    DPRINTF(BankPower, "bank %d: closing way %d\n", bank, way);
++    if (!m_wayEvent.scheduled())
++        schedule(m_wayEvent, b.port->nextCycle());
++    return true;
++}
++
++bool
++BankPowerController::wayOn(int bank)
++{
++    if (bank < 0 || bank >= m_num_banks)
++        return false;
++    Bank &b = m_banks[bank];
++    if (b.closing >= 0 || b.waysOff == 0)
++        return false;
++    wayAccount(bank);
++    b.waysOff--;
++    CacheMemory *cache = b.port->cache();
++    cache->setWayEnabled(cache->getCacheAssoc() - 1 - b.waysOff, true);
++    stats.wayOns[bank]++;
++    return true;
++}
++
++int
++BankPowerController::gatedBlocks(int bank) const
++{
++    const Bank &b = m_banks.at(bank);
++    CacheMemory *cache = b.port->cache();
++    int n = 0;
++    for (int w = cache->getCacheAssoc() - b.waysOff;
++         w < cache->getCacheAssoc(); w++)
++        for (int s = 0; s < cache->getNumSets(); s++)
++            n += cache->entryAt(s, w) != nullptr;
++    return n;
++}
++
++void
++BankPowerController::wayAccount(int bank)
++{
++    Bank &b = m_banks[bank];
++    stats.gatedWayTicks[bank] += b.waysOff * (curTick() - b.waySince);
++    b.waySince = curTick();
++}
++
++void
++BankPowerController::wayWalk()
++{
++    BankPowerPort *more = nullptr;
++    for (int i = 0; i < m_num_banks; i++) {
++        Bank &b = m_banks[i];
++        if (b.closing < 0)
++            continue;
++        int sets = b.port->cache()->getNumSets();
++        if (b.walkSet >= sets)
++            continue;
++        waySet(i, b.walkSet++);
++        if (b.walkSet < sets)
++            more = b.port;
++        else
++            wayCheck(i);
++    }
++    if (more)
++        schedule(m_wayEvent, more->nextCycle());
++}
++
++void
++BankPowerController::waySet(int bank, int64_t set)
++{
++    Bank &b = m_banks[bank];
++    CacheMemory *cache = b.port->cache();
++    AbstractCacheEntry *victim = cache->entryAt(set, b.closing);
++    if (!victim)
++        return;
++    stats.wayBlocks[bank]++;
++    auto shared = [](AbstractCacheEntry *e) {
++        return e->m_Permission == AccessPermission_Read_Only ||
++               e->m_Permission == AccessPermission_Read_Write;
++    };
++    if (!shared(victim) &&
++        victim->m_Permission != AccessPermission_Maybe_Stale) {
++        // In a transient state: the power queue waits for it.
++        stats.wayBusy[bank]++;
++        wayEvict(bank, victim->m_Address);
++        return;
++    }
++    int assoc = cache->getCacheAssoc();
++    Tick mru = 0;
++    for (int w = 0; w < assoc; w++) {
++        AbstractCacheEntry *e = cache->entryAt(set, w);
++        if (e && e->getLastAccess() > mru)
++            mru = e->getLastAccess();
++    }
++    // CN: clean in this cache, no exclusive L1 copy, not most recently used
++    auto clean = [&](AbstractCacheEntry *e) {
++        return shared(e) && !b.port->dirty(e);
++    };
++    auto cn = [&](AbstractCacheEntry *e) {
++        return clean(e) && e->getLastAccess() != mru;
++    };
++    if (cn(victim)) {
++        stats.wayCleanEvicted[bank]++;
++        wayEvict(bank, victim->m_Address);
++        return;
++    }
++    int empty = -1, partner = -1;
++    for (int w = 0; w < assoc; w++) {
++        if (!cache->wayEnabled(w))
++            continue;
++        AbstractCacheEntry *e = cache->entryAt(set, w);
++        if (!e) {
++            if (empty < 0)
++                empty = w;
++        } else if (cn(e) && (partner < 0 || e->getLastAccess() <
++                   cache->entryAt(set, partner)->getLastAccess())) {
++            partner = w;
++        }
++    }
++    if (empty >= 0 || partner >= 0) {
++        // One read of the block and one write into its new way.
++        cache->recordRequestType(CacheRequestType_DataArrayRead,
++                                 victim->m_Address);
++        cache->recordRequestType(CacheRequestType_DataArrayWrite,
++                                 victim->m_Address);
++        cache->moveWay(set, b.closing, empty >= 0 ? empty : partner);
++        if (empty >= 0) {
++            stats.wayMovedToEmpty[bank]++;
++        } else {
++            stats.wayMoved[bank]++;
++            wayEvict(bank, cache->entryAt(set, b.closing)->m_Address);
++        }
++        return;
++    }
++    if (clean(victim))
++        stats.wayMruEvicted[bank]++;
++    else if (b.port->dirty(victim))
++        stats.wayDirtyEvicted[bank]++;
++    else
++        stats.wayExclusiveEvicted[bank]++;
++    wayEvict(bank, victim->m_Address);
++}
++
++void
++BankPowerController::wayEvict(int bank, Addr addr)
++{
++    m_banks[bank].wayPending++;
++    m_banks[bank].port->queueWriteback(addr, m_num_banks + bank);
++}
++
++void
++BankPowerController::wayCheck(int bank)
++{
++    Bank &b = m_banks[bank];
++    if (b.closing < 0 || b.wayPending)
++        return;
++    CacheMemory *cache = b.port->cache();
++    if (b.walkSet < cache->getNumSets())
++        return;
++    // Blocks that were busy or came back before their eviction ran.
++    for (int s = 0; s < cache->getNumSets(); s++) {
++        AbstractCacheEntry *e = cache->entryAt(s, b.closing);
++        if (e)
++            wayEvict(bank, e->m_Address);
++    }
++    if (!b.wayPending) {
++        DPRINTF(BankPower, "bank %d: way %d gated\n", bank, b.closing);
++        wayAccount(bank);
++        b.waysOff++;
++        b.closing = -1;
++    }
++}
++
+ void
+ BankPowerController::writebackDone(int bank)
+ {
++    if (bank >= m_num_banks) {
++        Bank &b = m_banks[bank - m_num_banks];
++        panic_if(b.wayPending <= 0, "bank %d way eviction underflow",
++                 bank - m_num_banks);
++        b.wayPending--;
++        wayCheck(bank - m_num_banks);
++        return;
++    }
+     panic_if(m_banks[bank].pending <= 0, "bank %d write-back underflow",
+              bank);
+     m_banks[bank].pending--;
+@@ -197,10 +392,36 @@ BankPowerController::BankPowerStats::BankPowerStats(
+       ADD_STAT(migrations, statistics::units::Count::get(),
+                "Blocks of this bank's addresses moved between banks"),
+       ADD_STAT(refused, statistics::units::Count::get(),
+-               "Moves of this bank's blocks refused (written back)")
++               "Moves of this bank's blocks refused (written back)"),
++      ADD_STAT(wayOffs, statistics::units::Count::get(),
++               "Way shutdowns started in this bank"),
++      ADD_STAT(wayOns, statistics::units::Count::get(),
++               "Ways of this bank turned on again"),
++      ADD_STAT(gatedWayTicks, statistics::units::Tick::get(),
++               "Gated ways of this bank times ticks"),
++      ADD_STAT(wayBlocks, statistics::units::Count::get(),
++               "Valid blocks found in ways being shut down"),
++      ADD_STAT(wayCleanEvicted, statistics::units::Count::get(),
++               "Case 1: clean, not most recently used, evicted"),
++      ADD_STAT(wayMoved, statistics::units::Count::get(),
++               "Case 2: moved onto a clean block of the set"),
++      ADD_STAT(wayMovedToEmpty, statistics::units::Count::get(),
++               "Case 2: moved into an empty way of the set"),
++      ADD_STAT(wayMruEvicted, statistics::units::Count::get(),
++               "Case 3: clean and most recently used, evicted"),
++      ADD_STAT(wayDirtyEvicted, statistics::units::Count::get(),
++               "Case 4: dirty with no clean block in the set, evicted"),
++      ADD_STAT(wayExclusiveEvicted, statistics::units::Count::get(),
++               "Case 4: clean here but exclusive in an L1, no clean block "
++               "in the set, evicted"),
++      ADD_STAT(wayBusy, statistics::units::Count::get(),
++               "In a transient state when its set was reached, evicted")
+ {
+     for (auto *v : {&remaps, &writebacks, &offTicks, &turnOffs, &turnOns,
+-                    &migrations, &refused})
++                    &migrations, &refused, &wayOffs, &wayOns,
++                    &gatedWayTicks, &wayBlocks, &wayCleanEvicted, &wayMoved,
++                    &wayMovedToEmpty, &wayMruEvicted, &wayDirtyEvicted,
++                    &wayExclusiveEvicted, &wayBusy})
+         v->init(c->m_num_banks);
+ }
+ 
+@@ -216,14 +437,16 @@ BankPowerController::BankPowerStats::preDumpStats()
+             offTicks[i] += curTick() - b.offSince;
+             b.offSince = curTick();
+         }
++        ctrl->wayAccount(i);
+     }
+ }
+ 
+ BankPowerPort::BankPowerPort(int version, CacheMemory *cache,
+                              MessageBuffer *queue, AbstractController *ctrl,
+-                             RubySystem *rs)
++                             RubySystem *rs,
++                             std::function<bool(AbstractCacheEntry *)> dirty)
+     : m_version(version), m_cache(cache), m_queue(queue), m_ctrl(ctrl),
+-      m_rs(rs)
++      m_rs(rs), m_dirty(dirty)
+ {
+     if (BankPowerController::instance()) {
+         BankPowerController::instance()->registerPort(version, this);
+@@ -344,6 +567,22 @@ BankPowerPort::writebackDone(int bank)
+     ctl()->writebackDone(bank);
+ }
+ 
++int
++BankPowerPort::wayAction(Addr addr, int bank)
++{
++    BankPowerController *c = ctl();
++    if (!c || bank < c->numBanks())
++        return 0;
++    AbstractCacheEntry *e = m_cache->lookup(addr);
++    return e && m_cache->wayEnabled(e->getWay()) ? 2 : 1;
++}
++
++Tick
++BankPowerPort::nextCycle() const
++{
++    return m_ctrl->clockEdge(Cycles(1));
++}
++
+ bool
+ BankPowerPort::migrateBlock(Addr addr)
+ {
+diff --git a/src/mem/ruby/structures/BankPowerController.py b/src/mem/ruby/structures/BankPowerController.py
+index 0d4bab61..4eae6642 100755
+--- a/src/mem/ruby/structures/BankPowerController.py
++++ b/src/mem/ruby/structures/BankPowerController.py
+@@ -18,6 +18,11 @@ class BankPowerController(SimObject):
+         PyBindMethod("targetOf"),
+         PyBindMethod("setMigrate"),
+         PyBindMethod("setHoldRequests"),
++        PyBindMethod("wayOff"),
++        PyBindMethod("wayOn"),
++        PyBindMethod("waysOff"),
++        PyBindMethod("wayClosing"),
++        PyBindMethod("gatedBlocks"),
+     ]
+ 
+     num_banks = Param.Int("Number of LLC banks (a power of two)")
+diff --git a/src/mem/ruby/structures/BankPowerPort.hh b/src/mem/ruby/structures/BankPowerPort.hh
+index 2c078b6e..5edb072f 100755
+--- a/src/mem/ruby/structures/BankPowerPort.hh
++++ b/src/mem/ruby/structures/BankPowerPort.hh
+@@ -25,17 +25,35 @@
+  * It becomes ON when the target has no block or TBE of this bank's
+  * addresses, no queued write-back for it, and every forwarded message has
+  * been consumed by the target.
++ *
++ * Way gating (WaFFLe, Algorithm 1 mechanism): wayOff(bank) closes the highest
++ * open way of a bank that is ON. The way takes no new block at once and the
++ * bank keeps serving requests. One set per cycle, the block in that way is
++ *   1 clean and not the set's most recently used block (CN): evicted;
++ *   2 dirty, most recently used or held exclusively by an L1: exchanged with
++ *     the least recently used CN block of the open ways, which is evicted
++ *     instead (an empty open way is taken first, with no eviction);
++ *   3 clean and most recently used with no CN block in the set: evicted;
++ *   4 dirty with no CN block in the set: evicted (written back).
++ * Evictions go through the bank's power queue and the protocol's replacement
++ * path, tagged with num_banks + bank. The way is gated when it is empty.
++ * wayOn(bank) opens the most recently gated way again (empty).
++ * While a bank has a gated way, a replacement takes the least recently used
++ * block of its open ways (see CacheMemory::cacheProbe). The cache must use
++ * LRU replacement (CacheMemory::moveWay).
+  */
+ 
+ #ifndef __MEM_RUBY_STRUCTURES_BANKPOWERPORT_HH__
+ #define __MEM_RUBY_STRUCTURES_BANKPOWERPORT_HH__
+ 
++#include <functional>
+ #include <unordered_set>
+ #include <vector>
+ 
+ #include "base/statistics.hh"
+ #include "mem/ruby/common/Address.hh"
+ #include "params/BankPowerController.hh"
++#include "sim/eventq.hh"
+ #include "sim/sim_object.hh"
+ 
+ namespace gem5
+@@ -44,6 +62,7 @@ namespace gem5
+ namespace ruby
+ {
+ 
++class AbstractCacheEntry;
+ class AbstractController;
+ class CacheMemory;
+ class MessageBuffer;
+@@ -69,6 +88,14 @@ class BankPowerController : public SimObject
+     bool migrate() const { return m_migrate; }
+     void setHoldRequests(bool h) { m_hold_requests = h; }
+     bool holdRequests() const { return m_hold_requests; }
++    // Way gating. Return false if the request is not allowed now.
++    bool wayOff(int bank);
++    bool wayOn(int bank);
++    int waysOff(int bank) const { return m_banks.at(bank).waysOff; }
++    int wayClosing(int bank) const { return m_banks.at(bank).closing; }
++    // Valid blocks in the gated ways of a bank (must be 0).
++    int gatedBlocks(int bank) const;
++    int numBanks() const { return m_num_banks; }
+ 
+     // Called by BankPowerPort.
+     void registerPort(int bank, BankPowerPort *port);
+@@ -95,6 +122,11 @@ class BankPowerController : public SimObject
+         uint64_t sent = 0;    // messages this bank forwarded
+         uint64_t consumed = 0; // forwarded messages its target consumed
+         Tick offSince = 0;
++        int waysOff = 0;      // gated ways: the highest waysOff ways
++        int closing = -1;     // way being emptied
++        int walkSet = 0;      // next set of the closing way to look at
++        int wayPending = 0;   // queued evictions of the closing way
++        Tick waySince = 0;
+     };
+ 
+     void setState(int bank, State s);
+@@ -102,8 +134,14 @@ class BankPowerController : public SimObject
+     // `home` (or every block if home < 0). Returns the number queued.
+     int queueWritebacks(int holder, int home, int bank);
+     void check(int bank);
++    void wayWalk();
++    void waySet(int bank, int64_t set);
++    void wayEvict(int bank, Addr addr);
++    void wayCheck(int bank);
++    void wayAccount(int bank);
+ 
+     static BankPowerController *s_instance;
++    EventFunctionWrapper m_wayEvent;
+ 
+     const int m_num_banks;
+     const int m_block_bits;
+@@ -127,14 +165,28 @@ class BankPowerController : public SimObject
+         statistics::Vector turnOns;
+         statistics::Vector migrations;
+         statistics::Vector refused;
++        statistics::Vector wayOffs;
++        statistics::Vector wayOns;
++        statistics::Vector gatedWayTicks;
++        statistics::Vector wayBlocks;
++        statistics::Vector wayCleanEvicted;
++        statistics::Vector wayMoved;
++        statistics::Vector wayMovedToEmpty;
++        statistics::Vector wayMruEvicted;
++        statistics::Vector wayDirtyEvicted;
++        statistics::Vector wayExclusiveEvicted;
++        statistics::Vector wayBusy;
+     } stats;
+ };
+ 
+ class BankPowerPort
+ {
+   public:
++    // dirty: the protocol's test of a cache entry's Dirty bit (a field of
++    // the SLICC entry type), used by way gating.
+     BankPowerPort(int version, CacheMemory *cache, MessageBuffer *queue,
+-                  AbstractController *ctrl, RubySystem *rs);
++                  AbstractController *ctrl, RubySystem *rs,
++                  std::function<bool(AbstractCacheEntry *)> dirty = nullptr);
+ 
+     // 0 = handle here, 1 = forward to the target, 2 = wait (recycle),
+     // 3 = send to the home bank.
+@@ -155,6 +207,11 @@ class BankPowerPort
+     void migrated(Addr addr);
+     void migrateRefused(Addr addr);
+     void clearRefused() { m_refused.clear(); }
++    // A power-queue message: 0 = not for way gating, 1 = evict the block,
++    // 2 = the block is no longer in a closed way, drop the message.
++    int wayAction(Addr addr, int bank);
++    bool dirty(AbstractCacheEntry *e) const { return m_dirty && m_dirty(e); }
++    Tick nextCycle() const;
+ 
+     CacheMemory *cache() const { return m_cache; }
+     void queueWriteback(Addr addr, int bank);
+@@ -170,6 +227,7 @@ class BankPowerPort
+     bool m_registered = false;
+     // blocks the other bank refused: write them back instead
+     std::unordered_set<Addr> m_refused;
++    std::function<bool(AbstractCacheEntry *)> m_dirty;
+ };
+ 
+ } // namespace ruby
+diff --git a/src/mem/ruby/structures/CacheMemory.cc b/src/mem/ruby/structures/CacheMemory.cc
+index 062e00fd..f4791421 100644
+--- a/src/mem/ruby/structures/CacheMemory.cc
++++ b/src/mem/ruby/structures/CacheMemory.cc
+@@ -110,6 +110,7 @@ CacheMemory::init()
+ 
+     m_cache.resize(m_cache_num_sets,
+                     std::vector<AbstractCacheEntry*>(m_cache_assoc, nullptr));
++    m_way_on.assign(m_cache_assoc, true);
+     replacement_data.resize(m_cache_num_sets,
+                                std::vector<ReplData>(m_cache_assoc, nullptr));
+     // instantiate all the replacement_data here
+@@ -276,11 +277,12 @@ CacheMemory::cacheAvail(Addr address) const
+         AbstractCacheEntry* entry = m_cache[cacheSet][i];
+         if (entry != NULL) {
+             if (entry->m_Address == address ||
+-                entry->m_Permission == AccessPermission_NotPresent) {
++                (m_way_on[i] &&
++                 entry->m_Permission == AccessPermission_NotPresent)) {
+                 // Already in the cache or we found an empty entry
+                 return true;
+             }
+-        } else {
++        } else if (m_way_on[i]) {
+             return true;
+         }
+     }
+@@ -302,6 +304,8 @@ CacheMemory::allocate(Addr address, AbstractCacheEntry *entry)
+     int64_t cacheSet = addressToCacheSet(address);
+     std::vector<AbstractCacheEntry*> &set = m_cache[cacheSet];
+     for (int i = 0; i < m_cache_assoc; i++) {
++        if (!m_way_on[i])
++            continue;
+         if (!set[i] || set[i]->m_Permission == AccessPermission_NotPresent) {
+             if (set[i] && (set[i] != entry)) {
+                 warn_once("This protocol contains a cache entry handling bug: "
+@@ -345,6 +349,24 @@ CacheMemory::deallocate(Addr address)
+     m_tag_index.erase(address);
+ }
+ 
++void
++CacheMemory::moveWay(int64_t cacheSet, int from, int to)
++{
++    std::vector<AbstractCacheEntry*> &set = m_cache[cacheSet];
++    std::swap(set[from], set[to]);
++    // Each block keeps its replacement record, so the LRU order of the
++    // set does not change. (Needs a policy whose record is not tied to
++    // the way, as LRU; not TreePLRU.)
++    std::swap(replacement_data[cacheSet][from], replacement_data[cacheSet][to]);
++    for (int w : {from, to}) {
++        if (set[w]) {
++            m_tag_index[set[w]->m_Address] = w;
++            set[w]->setPosition(cacheSet, w);
++            set[w]->replacementData = replacement_data[cacheSet][w];
++        }
++    }
++}
++
+ // Returns with the physical address of the conflicting cache line
+ Addr
+ CacheMemory::cacheProbe(Addr address) const
+@@ -353,6 +375,20 @@ CacheMemory::cacheProbe(Addr address) const
+     assert(!cacheAvail(address));
+ 
+     int64_t cacheSet = addressToCacheSet(address);
++    // With a gated way, take the least recently used block of the open
++    // ways (the same choice as LRU; a policy such as TreePLRU could not be
++    // asked, it needs every way as a candidate).
++    AbstractCacheEntry *lru = nullptr;
++    bool gated = false;
++    for (int i = 0; i < m_cache_assoc; i++) {
++        AbstractCacheEntry *e = m_cache[cacheSet][i];
++        if (!m_way_on[i])
++            gated = true;
++        else if (!lru || e->getLastAccess() < lru->getLastAccess())
++            lru = e;
++    }
++    if (gated)
++        return lru->m_Address;
+     std::vector<ReplaceableEntry*> candidates;
+     for (int i = 0; i < m_cache_assoc; i++) {
+         candidates.push_back(static_cast<ReplaceableEntry*>(
+diff --git a/src/mem/ruby/structures/CacheMemory.hh b/src/mem/ruby/structures/CacheMemory.hh
+index 159e365b..827f3821 100644
+--- a/src/mem/ruby/structures/CacheMemory.hh
++++ b/src/mem/ruby/structures/CacheMemory.hh
+@@ -157,6 +157,19 @@ class CacheMemory : public SimObject
+     int getCacheSize() const { return m_cache_size; }
+     int getCacheAssoc() const { return m_cache_assoc; }
+     int getNumBlocks() const { return m_cache_num_sets * m_cache_assoc; }
++
++    // P2 way gating (WaFFLe): a way that is not enabled takes no new block.
++    // Blocks already in it stay valid until the protocol evicts them.
++    void setWayEnabled(int way, bool on) { m_way_on[way] = on; }
++    bool wayEnabled(int way) const { return m_way_on[way]; }
++    int getNumSets() const { return m_cache_num_sets; }
++    AbstractCacheEntry* entryAt(int64_t set, int way) const
++    {
++        return m_cache[set][way];
++    }
++    // Move the block of way `from` to way `to` of the same set; a block
++    // in `to` goes to `from`.
++    void moveWay(int64_t set, int from, int to);
+     Addr getAddressAtIdx(int idx) const;
+ 
+   private:
+@@ -180,6 +193,7 @@ class CacheMemory : public SimObject
+     // The second index is the the amount associativity.
+     std::unordered_map<Addr, int> m_tag_index;
+     std::vector<std::vector<AbstractCacheEntry*> > m_cache;
++    std::vector<bool> m_way_on;
+ 
+     /** We use the replacement policies from the Classic memory system. */
+     replacement_policy::Base *m_replacementPolicy_ptr;

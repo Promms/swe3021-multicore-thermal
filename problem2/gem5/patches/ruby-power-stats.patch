@@ -1,0 +1,396 @@
+diff --git a/src/mem/ruby/network/garnet/GarnetNetwork.py b/src/mem/ruby/network/garnet/GarnetNetwork.py
+index b735260b..d3c2162f 100644
+--- a/src/mem/ruby/network/garnet/GarnetNetwork.py
++++ b/src/mem/ruby/network/garnet/GarnetNetwork.py
+@@ -34,6 +34,7 @@ from m5.objects.ClockedObject import ClockedObject
+ from m5.objects.Network import RubyNetwork
+ from m5.params import *
+ from m5.proxy import *
++from m5.SimObject import PyBindMethod
+ 
+ 
+ class GarnetNetwork(RubyNetwork):
+@@ -75,6 +76,8 @@ class GarnetRouter(BasicRouter):
+     type = "GarnetRouter"
+     cxx_class = "gem5::ruby::garnet::Router"
+     cxx_header = "mem/ruby/network/garnet/Router.hh"
++    # Step 2 power trace: read the crossbar count without a stats dump.
++    cxx_exports = [PyBindMethod("crossbarActivity")]
+     vcs_per_vnet = Param.UInt32(
+         Parent.vcs_per_vnet, "virtual channels per virtual network"
+     )
+diff --git a/src/mem/ruby/network/garnet/Router.hh b/src/mem/ruby/network/garnet/Router.hh
+index dbcdda9d..682a10ab 100644
+--- a/src/mem/ruby/network/garnet/Router.hh
++++ b/src/mem/ruby/network/garnet/Router.hh
+@@ -66,6 +66,8 @@ class OutputUnit;
+ class Router : public BasicRouter, public Consumer
+ {
+   public:
++    // Flits through the crossbar since the last stats reset (step 2 power trace).
++    double crossbarActivity() { return crossbarSwitch.get_crossbar_activity(); }
+     typedef GarnetRouterParams Params;
+     Router(const Params &p);
+ 
+diff --git a/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm b/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
+index c70969e7..02790ad1 100644
+--- a/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
++++ b/src/mem/ruby/protocol/MESI_Three_Level-L0cache.sm
+@@ -206,6 +206,15 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+   void profileMsgDelay(int virtualNetworkType, Cycles c);
+   MachineID mapAddressToMachine(Addr addr, MachineType mtype);
+ 
++  // Step 2 power stats: count a data-array access on the cache holding addr.
++  void recordData(Addr addr, CacheRequestType t) {
++    if (Dcache.isTagPresent(addr)) {
++      Dcache.recordRequestType(t, addr);
++    } else {
++      Icache.recordRequestType(t, addr);
++    }
++  }
++
+   // inclusive cache returns L0 entries only
+   Entry getCacheEntry(Addr addr), return_by_pointer="yes" {
+     Entry Dcache_entry := static_cast(Entry, "pointer", Dcache[addr]);
+@@ -658,6 +667,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+       if (cache_entry.Dirty) {
+         out_msg.MessageSize := MessageSizeType:Data;
+         out_msg.DataBlk := cache_entry.DataBlk;
++        recordData(address, CacheRequestType:DataArrayRead);
+         out_msg.Dirty := true;
+       } else {
+         out_msg.MessageSize := MessageSizeType:Control;
+@@ -683,6 +693,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+       out_msg.addr := address;
+       out_msg.Class := CoherenceClass:FLUSH_DATA;
+       out_msg.DataBlk := cache_entry.DataBlk;
++      recordData(address, CacheRequestType:DataArrayRead);
+       out_msg.Dirty := cache_entry.Dirty;
+       out_msg.Sender := machineID;
+       out_msg.Dest := createMachineID(MachineType:L1Cache, version);
+@@ -696,6 +707,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+       out_msg.addr := address;
+       out_msg.Class := CoherenceClass:INV_DATA;
+       out_msg.DataBlk := cache_entry.DataBlk;
++      recordData(address, CacheRequestType:DataArrayRead);
+       out_msg.Dirty := cache_entry.Dirty;
+       out_msg.Sender := machineID;
+       out_msg.Dest := createMachineID(MachineType:L1Cache, version);
+@@ -732,6 +744,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+       // clean PUTX carries the block too. MessageSize still says whether
+       // the data is sent.
+       out_msg.DataBlk := cache_entry.DataBlk;
++      recordData(address, CacheRequestType:DataArrayRead);
+       out_msg.Dirty := cache_entry.Dirty;
+       out_msg.Sender:= machineID;
+       out_msg.Dest := createMachineID(MachineType:L1Cache, version);
+@@ -749,6 +762,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
+     Dcache.setMRU(cache_entry);
+     sequencer.readCallback(address, cache_entry.DataBlk);
++    recordData(address, CacheRequestType:DataArrayRead);
+   }
+ 
+   action(h_ifetch_hit, "hi", desc="Notify sequencer the ifetch completed (cache hit)") {
+@@ -756,6 +770,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
+     Icache.setMRU(cache_entry);
+     sequencer.readCallback(address, cache_entry.DataBlk);
++    recordData(address, CacheRequestType:DataArrayRead);
+   }
+ 
+   // The action name uses a counterintuitive _hit prefix when it is only
+@@ -766,6 +781,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
+     Dcache.setMRU(cache_entry);
+     sequencer.readCallback(address, cache_entry.DataBlk, true);
++    recordData(address, CacheRequestType:DataArrayRead);
+   }
+ 
+   // The action name uses a counterintuitive _hit prefix when it is only
+@@ -776,18 +792,21 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
+     Icache.setMRU(cache_entry);
+     sequencer.readCallback(address, cache_entry.DataBlk, true);
++    recordData(address, CacheRequestType:DataArrayRead);
+   }
+ 
+   action(hx_stale_load_hit, "hxsd", desc="Notify sequencer the load completed with stale data") {
+     assert(is_valid(cache_entry));
+     DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
+     sequencer.staleReadCallback(address, cache_entry.DataBlk, true);
++    recordData(address, CacheRequestType:DataArrayRead);
+   }
+ 
+   action(hx_stale_ifetch_hit, "hxsi", desc="Notify sequencer the ifetch completed with stale data") {
+     assert(is_valid(cache_entry));
+     DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
+     sequencer.staleReadCallback(address, cache_entry.DataBlk, true);
++    recordData(address, CacheRequestType:DataArrayRead);
+   }
+ 
+   action(hh_store_hit, "\h", desc="Notify sequencer that store completed (cache hit)") {
+@@ -795,6 +814,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
+     Dcache.setMRU(cache_entry);
+     sequencer.writeCallback(address, cache_entry.DataBlk);
++    recordData(address, CacheRequestType:DataArrayWrite);
+     cache_entry.Dirty := true;
+   }
+ 
+@@ -806,6 +826,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     DPRINTF(RubySlicc, "%s\n", cache_entry.DataBlk);
+     Dcache.setMRU(cache_entry);
+     sequencer.writeCallback(address, cache_entry.DataBlk, true);
++    recordData(address, CacheRequestType:DataArrayWrite);
+     cache_entry.Dirty := true;
+   }
+ 
+@@ -814,6 +835,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+   action(f_flush_complete, "fcm", desc="Notify sequencer that flush completed") {
+     assert(is_valid(cache_entry));
+     sequencer.writeUniqueCallback(address, cache_entry.DataBlk);
++    recordData(address, CacheRequestType:DataArrayWrite);
+   }
+ 
+   action(f_flush_complete_not_present, "fcn", desc="Notify sequencer that flush of an absent block completed") {
+@@ -830,6 +852,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     set_tbe(TBEs[address]);
+     tbe.Dirty := cache_entry.Dirty;
+     tbe.DataBlk := cache_entry.DataBlk;
++    recordData(address, CacheRequestType:DataArrayRead);
+   }
+ 
+   action(i_allocateTBE_flush, "if", desc="Allocate TBE for flush (block not present, will not be present)") {
+@@ -863,6 +886,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     peek(messgeBuffer_in, CoherenceMsg) {
+       assert(is_valid(cache_entry));
+       cache_entry.DataBlk := in_msg.DataBlk;
++      recordData(address, CacheRequestType:DataArrayWrite);
+     }
+   }
+ 
+@@ -870,6 +894,7 @@ machine(MachineType:L0Cache, "MESI Directory L0 Cache")
+     peek(messgeBuffer_in, CoherenceMsg) {
+       assert(is_valid(cache_entry));
+       cache_entry.DataBlk := in_msg.DataBlk;
++      recordData(address, CacheRequestType:DataArrayWrite);
+     }
+   }
+ 
+diff --git a/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm b/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm
+index 69d11158..ff34871f 100644
+--- a/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm
++++ b/src/mem/ruby/protocol/MESI_Three_Level-L1cache.sm
+@@ -496,6 +496,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+         out_msg.addr := address;
+         out_msg.Type := CoherenceResponseType:DATA;
+         out_msg.DataBlk := cache_entry.DataBlk;
++        cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+         out_msg.Dirty := cache_entry.Dirty;
+         out_msg.Sender := machineID;
+         out_msg.Destination.add(in_msg.Requestor);
+@@ -510,6 +511,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+       out_msg.addr := address;
+       out_msg.Type := CoherenceResponseType:DATA;
+       out_msg.DataBlk := cache_entry.DataBlk;
++      cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+       out_msg.Dirty := cache_entry.Dirty;
+       out_msg.Sender := machineID;
+       out_msg.Destination.add(mapAddressToRange(address, MachineType:L2Cache,
+@@ -565,6 +567,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+       out_msg.addr := address;
+       out_msg.Type := CoherenceResponseType:DATA;
+       out_msg.DataBlk := cache_entry.DataBlk;
++      cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+       out_msg.Dirty := cache_entry.Dirty;
+       out_msg.Sender := machineID;
+       out_msg.Destination.add(mapAddressToRange(address, MachineType:L2Cache,
+@@ -629,6 +632,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+       // clean PUTX carries the block too. MessageSize still says whether
+       // the data is sent.
+       out_msg.DataBlk := cache_entry.DataBlk;
++      cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+       out_msg.Dirty := cache_entry.Dirty;
+       out_msg.Requestor:= machineID;
+       out_msg.Destination.add(mapAddressToRange(address, MachineType:L2Cache,
+@@ -681,6 +685,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+         } else if (is_valid(cache_entry) && cache_entry.Dirty) {
+           out_msg.MessageSize := MessageSizeType:Data;
+           out_msg.DataBlk := cache_entry.DataBlk;
++          cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+           out_msg.Dirty := true;
+         } else {
+           out_msg.MessageSize := in_msg.MessageSize;
+@@ -722,6 +727,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+                           l2_select_low_bit, l2_select_num_bits, clusterID));
+       out_msg.MessageSize := MessageSizeType:Data;
+       out_msg.DataBlk := cache_entry.DataBlk;
++      cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+       out_msg.Dirty := cache_entry.Dirty;
+     }
+   }
+@@ -759,6 +765,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+           out_msg.Sender := machineID;
+           out_msg.Dest := createMachineID(MachineType:L0Cache, version);
+           out_msg.DataBlk := cache_entry.DataBlk;
++          cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+           out_msg.MessageSize := MessageSizeType:Response_Data;
+       }
+ 
+@@ -774,6 +781,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+           out_msg.Sender := machineID;
+           out_msg.Dest := createMachineID(MachineType:L0Cache, version);
+           out_msg.DataBlk := cache_entry.DataBlk;
++          cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+           out_msg.Dirty := cache_entry.Dirty;
+           out_msg.MessageSize := MessageSizeType:Response_Data;
+ 
+@@ -792,6 +800,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+           out_msg.Sender := machineID;
+           out_msg.Dest := createMachineID(MachineType:L0Cache, version);
+           out_msg.DataBlk := cache_entry.DataBlk;
++          cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+           out_msg.Dirty := cache_entry.Dirty;
+           out_msg.MessageSize := MessageSizeType:Response_Data;
+        }
+@@ -804,6 +813,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+     set_tbe(TBEs[address]);
+     tbe.Dirty := cache_entry.Dirty;
+     tbe.DataBlk := cache_entry.DataBlk;
++    cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+   }
+ 
+   action(i_allocateTBE_flush, "if", desc="Allocate TBE for flush (block not present, will not be present)") {
+@@ -838,6 +848,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+       assert(is_valid(cache_entry));
+       if (in_msg.Dirty) {
+           cache_entry.DataBlk := in_msg.DataBlk;
++          cache.recordRequestType(CacheRequestType:DataArrayWrite, address);
+           cache_entry.Dirty := in_msg.Dirty;
+       }
+     }
+@@ -847,6 +858,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+     peek(responseNetwork_in, ResponseMsg) {
+       assert(is_valid(cache_entry));
+       cache_entry.DataBlk := in_msg.DataBlk;
++      cache.recordRequestType(CacheRequestType:DataArrayWrite, address);
+       cache_entry.Dirty := in_msg.Dirty;
+     }
+   }
+@@ -856,6 +868,7 @@ machine(MachineType:L1Cache, "MESI Directory L1 Cache CMP")
+       assert(is_valid(cache_entry));
+       if (in_msg.Dirty) {
+           cache_entry.DataBlk := in_msg.DataBlk;
++          cache.recordRequestType(CacheRequestType:DataArrayWrite, address);
+           cache_entry.Dirty := in_msg.Dirty;
+       }
+     }
+diff --git a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+index 5c61e1b2..fc0229fd 100644
+--- a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+@@ -588,6 +588,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+       out_msg.Sender := machineID;
+       out_msg.Destination.add(mapAddressToMachine(address, MachineType:Directory));
+       out_msg.DataBlk := cache_entry.DataBlk;
++      L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+       out_msg.Dirty := cache_entry.Dirty;
+       out_msg.MessageSize := MessageSizeType:Response_Data;
+     }
+@@ -625,6 +626,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+         out_msg.Sender := machineID;
+         out_msg.Destination.add(in_msg.Requestor);
+         out_msg.DataBlk := cache_entry.DataBlk;
++        L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+         out_msg.MessageSize := MessageSizeType:Response_Data;
+ 
+         out_msg.AckCount := 0 - cache_entry.Sharers.count();
+@@ -644,6 +646,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+         out_msg.Sender := machineID;
+         out_msg.Destination.add(in_msg.Requestor);
+         out_msg.DataBlk := cache_entry.DataBlk;
++        L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+         out_msg.MessageSize := MessageSizeType:Response_Data;
+ 
+         out_msg.AckCount := 0 - cache_entry.Sharers.count();
+@@ -663,6 +666,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+         out_msg.Sender := machineID;
+         out_msg.Destination.add(in_msg.Requestor);
+         out_msg.DataBlk := cache_entry.DataBlk;
++        L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+         out_msg.MessageSize := MessageSizeType:Response_Data;
+         out_msg.AckCount := 0;
+       }
+@@ -679,6 +683,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+       out_msg.Sender := machineID;
+       out_msg.Destination := tbe.L1_GetS_IDs;  // internal nodes
+       out_msg.DataBlk := cache_entry.DataBlk;
++      L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+       out_msg.MessageSize := MessageSizeType:Response_Data;
+     }
+   }
+@@ -693,6 +698,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+       out_msg.Sender := machineID;
+       out_msg.Destination := tbe.L1_GetS_IDs;  // internal nodes
+       out_msg.DataBlk := cache_entry.DataBlk;
++      L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+       out_msg.MessageSize := MessageSizeType:Response_Data;
+     }
+   }
+@@ -707,6 +713,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+       out_msg.Destination.add(tbe.L1_GetX_ID);
+       DPRINTF(RubySlicc, "%s\n", out_msg.Destination);
+       out_msg.DataBlk := cache_entry.DataBlk;
++      L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+       DPRINTF(RubySlicc, "Address: %#x, Destination: %s, DataBlock: %s\n",
+               out_msg.addr, out_msg.Destination, out_msg.DataBlk);
+       out_msg.MessageSize := MessageSizeType:Response_Data;
+@@ -860,6 +867,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+         out_msg.Destination.add(createMachineID(MachineType:L2Cache,
+                                 intToID(bankPower.migrateDest(in_msg.bank))));
+         out_msg.DataBlk := cache_entry.DataBlk;
++        L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+         out_msg.Dirty := cache_entry.Dirty;
+         out_msg.Sharers := cache_entry.Sharers;
+         out_msg.Exclusive := cache_entry.Exclusive;
+@@ -873,6 +881,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     peek(L1RequestL2Network_in, RequestMsg) {
+       assert(is_valid(cache_entry));
+       cache_entry.DataBlk := in_msg.DataBlk;
++      L2cache.recordRequestType(CacheRequestType:DataArrayWrite, address);
+       cache_entry.Dirty := in_msg.Dirty;
+       cache_entry.Sharers := in_msg.Sharers;
+       cache_entry.Exclusive := in_msg.Exclusive;
+@@ -925,6 +934,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     set_tbe(TBEs[address]);
+     tbe.L1_GetS_IDs.clear();
+     tbe.DataBlk := cache_entry.DataBlk;
++    L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+     tbe.Dirty := cache_entry.Dirty;
+     tbe.pendingAcks := cache_entry.Sharers.count();
+   }
+@@ -963,6 +973,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+     peek(responseL2Network_in, ResponseMsg) {
+       assert(is_valid(cache_entry));
+       cache_entry.DataBlk := in_msg.DataBlk;
++      L2cache.recordRequestType(CacheRequestType:DataArrayWrite, address);
+       if (in_msg.Dirty) {
+         cache_entry.Dirty := in_msg.Dirty;
+       }
+@@ -974,6 +985,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+       assert(is_valid(cache_entry));
+       if (in_msg.Dirty) {
+         cache_entry.DataBlk := in_msg.DataBlk;
++        L2cache.recordRequestType(CacheRequestType:DataArrayWrite, address);
+         cache_entry.Dirty := in_msg.Dirty;
+       }
+     }
+@@ -1105,6 +1117,7 @@ machine(MachineType:L2Cache, "MESI Directory L2 Cache CMP")
+         out_msg.Sender := machineID;
+         out_msg.Destination.add(mapAddressToMachine(address, MachineType:Directory));
+         out_msg.DataBlk := cache_entry.DataBlk;
++        L2cache.recordRequestType(CacheRequestType:DataArrayRead, address);
+         out_msg.Dirty := cache_entry.Dirty;
+         if (in_msg.Dirty) {
+           out_msg.DataBlk := in_msg.DataBlk;

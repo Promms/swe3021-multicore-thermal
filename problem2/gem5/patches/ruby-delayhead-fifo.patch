@@ -1,0 +1,69 @@
+diff --git a/src/mem/ruby/network/MessageBuffer.cc b/src/mem/ruby/network/MessageBuffer.cc
+index 8b365e38..31a2e0b5 100644
+--- a/src/mem/ruby/network/MessageBuffer.cc
++++ b/src/mem/ruby/network/MessageBuffer.cc
+@@ -40,6 +40,7 @@
+ 
+ #include "mem/ruby/network/MessageBuffer.hh"
+ 
++#include <algorithm>
+ #include <cassert>
+ 
+ #include "base/cprintf.hh"
+@@ -301,6 +302,31 @@ MessageBuffer::enqueue(MsgPtr message, Tick current_time, Tick delta,
+     m_consumer->storeEventInfo(m_vnet_id);
+ }
+ 
++void
++MessageBuffer::delayHead(Tick current_time, Tick delta, bool ruby_is_random,
++                         bool ruby_warmup)
++{
++    // The head is the oldest message, so arriving before messages enqueued
++    // after it is still FIFO order: skip the strict FIFO check (it panicked
++    // here when another controller had just enqueued a message with a longer
++    // delay, gem5 issue #1597). Keep the head's own message counter, so it
++    // also stays ahead of later messages that arrive at the same tick, and
++    // do not move m_last_arrival_time or the bypass flag back.
++    MsgPtr m = m_prio_heap.front();
++    std::pop_heap(m_prio_heap.begin(), m_prio_heap.end(),
++                  std::greater<MsgPtr>());
++    m_prio_heap.pop_back();
++    const uint64_t counter = m->getMsgCounter();
++    const Tick last_arrival = m_last_arrival_time;
++    const bool last_bypassed = m_last_message_strict_fifo_bypassed;
++    enqueue(m, current_time, delta, ruby_is_random, ruby_warmup, true);
++    m->setMsgCounter(counter);
++    std::make_heap(m_prio_heap.begin(), m_prio_heap.end(),
++                   std::greater<MsgPtr>());
++    m_last_arrival_time = std::max(last_arrival, m_last_arrival_time);
++    m_last_message_strict_fifo_bypassed = last_bypassed;
++}
++
+ Tick
+ MessageBuffer::dequeue(Tick current_time, bool decrement_messages)
+ {
+diff --git a/src/mem/ruby/network/MessageBuffer.hh b/src/mem/ruby/network/MessageBuffer.hh
+index b45e531d..73c32ed5 100644
+--- a/src/mem/ruby/network/MessageBuffer.hh
++++ b/src/mem/ruby/network/MessageBuffer.hh
+@@ -89,16 +89,10 @@ class MessageBuffer : public SimObject
+     // earliest tick the head of queue will be ready, or MaxTick if empty
+     Tick readyTime() const;
+ 
+-    void
+-    delayHead(Tick current_time, Tick delta, bool ruby_is_random,
+-              bool ruby_warmup)
+-    {
+-        MsgPtr m = m_prio_heap.front();
+-        std::pop_heap(m_prio_heap.begin(), m_prio_heap.end(),
+-                      std::greater<MsgPtr>());
+-        m_prio_heap.pop_back();
+-        enqueue(m, current_time, delta, ruby_is_random, ruby_warmup);
+-    }
++    // Put the head message back to arrive delta later (used when the
++    // consumer cannot handle it yet, e.g. its address is blocked).
++    void delayHead(Tick current_time, Tick delta, bool ruby_is_random,
++                   bool ruby_warmup);
+ 
+     bool areNSlotsAvailable(unsigned int n, Tick curTime);
+     int getPriority() { return m_priority_rank; }
