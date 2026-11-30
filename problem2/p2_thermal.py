@@ -296,13 +296,25 @@ def run(run_dir, work, dumps, energy_work, max_passes=10, tol=0.02):
     require(len({round(s, 15) for s in seconds.values()}) == 1, 'Intervals differ in length')
     interval_s = seconds[dumps[0]]
     thermal_config(work, interval_s, json.load(open(PROJECT / 'configs/power_thermal_p2.json'))['ambient_kelvin'])
-    dynamic = {d: predict(model, inputs[d][1]) for d in dumps}
+    # WaFFLe runs (step 8): FG-DVFS shares and gated ways from waffle.json, as in Stepper.step.
+    path = Path(run_dir) / 'waffle.json'
+    waffle = json.load(open(path)) if path.exists() else {}
+    fg, ways = waffle.get('fg'), waffle.get('ways_off')
+    fg_table = json.load(open(energy_work / 'leakage_fg' / 'leakage.json')) if fg else None
+    dynamic = {d: predict(model, inputs[d][1], fg_scale(fg[d]) if fg else None) for d in dumps}
     routers = {d: [r['crossbar_activity'] for r in norms[d]['routers']] for d in dumps}
     on = bank_states(run_dir, dumps)
+
+    def power_of(d, t):
+        power = interval_power(dynamic[d], routers[d], on[d], table, t, fg=fg and (fg_table, fg[d]),
+                               ways_off=ways and ways[d])
+        for i, share in enumerate(fg[d] if fg else []):
+            power[f'core{i}_rest'] += share[4] * FG_SWITCH_J / interval_s
+        return power
     temps = [{n: 350.0 for n in names} for _ in dumps]      # McPAT reference temperature as first guess
     history = []
     for p in range(max_passes):
-        rows = [interval_power(dynamic[d], routers[d], on[d], table, t) for d, t in zip(dumps, temps)]
+        rows = [power_of(d, t) for d, t in zip(dumps, temps)]
         average = [sum(r[n] for r in rows) / len(rows) for n in names]
         write_ptrace(work / 'average.ptrace', names, [average])
         hotspot(work, 'average.ptrace', steady='start.steady')
@@ -315,7 +327,7 @@ def run(run_dir, work, dumps, energy_work, max_passes=10, tol=0.02):
         if change < tol:
             break
     require(history[-1]['max_change_k'] < tol, 'Leakage-temperature loop did not converge')
-    rows = [interval_power(dynamic[d], routers[d], on[d], table, t) for d, t in zip(dumps, temps)]
+    rows = [power_of(d, t) for d, t in zip(dumps, temps)]
     result = {'dumps': dumps, 'interval_s': interval_s, 'blocks': names, 'passes': history,
               'power_w': [[r[n] for n in names] for r in rows], 'temperature_k': [[t[n] for n in names] for t in temps]}
     write_json(work / 'thermal.json', result)
