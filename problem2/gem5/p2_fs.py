@@ -5,6 +5,15 @@ checkpoint: 16 Atomic cores boot Linux and start PARSEC. At ROI begin
 Atomic cores in atomic_noncaching mode, so the caches start empty.
 restore: the same board with 16 P2 O3 cores restores the checkpoint, runs
 --warmup ticks, resets stats, runs --measure ticks or to ROI end, and dumps.
+lpprofile: LoopPoint analysis ([LP] Sabu et al., HPCA 2022) from an ROI
+checkpoint with Atomic cores: the ROI is cut into regions of --region global
+user instructions, each ending at a loop (backward) branch, and every region's
+global BBV, per-core instructions and marker (branch PC, global execution
+count) go to <outdir>/lp_profile.jsonl. Only user-mode code below 0x7f00..
+(the program, not the kernel or shared libraries such as libpthread's spin
+loops) counts. lp_select.py picks the representative window.
+lpsave: replays the same analysis from the same checkpoint to the start of the
+window lp_select.py chose (--lp-select), checks the marker, saves --save.
 
 Run: build/X86_P2/gem5.opt -d <outdir> p2_fs.py two|three checkpoint|restore
      --workload blackscholes --checkpoint <dir> [--warmup N --measure N --interval CYCLES]
@@ -38,7 +47,7 @@ CORES = 16
 CYCLE_TICKS = round(1e12 / 3e9)  # 3 GHz core clock in 1 ps ticks
 parser = argparse.ArgumentParser()
 parser.add_argument('levels', choices=['two', 'three'])
-parser.add_argument('mode', choices=['checkpoint', 'restore', 'forward', 'warm'],
+parser.add_argument('mode', choices=['checkpoint', 'restore', 'forward', 'warm', 'lpprofile', 'lpsave'],
                     help='forward: Atomic from --checkpoint until all cores are busy, save --save. '
                          'warm: O3 from --checkpoint for --warmup ticks, save --save')
 parser.add_argument('--workload', required=True)
@@ -90,6 +99,11 @@ parser.add_argument('--max-cycles', type=int, default=3_000_000_000, help='forwa
 parser.add_argument('--busy-fraction', type=float, default=0.5,
                     help='forward: a chunk is parallel if every core ran this share of the busiest')
 parser.add_argument('--busy-chunks', type=int, default=3, help='forward: parallel chunks in a row')
+parser.add_argument('--region', type=int, default=200_000_000,
+                    help='lpprofile/lpsave: global user instructions per LoopPoint region')
+parser.add_argument('--max-regions', type=int, default=0,
+                    help='lpprofile: stop after this many regions, 0 = to ROI end')
+parser.add_argument('--lp-select', type=Path, help='lpsave: select.json from lp_select.py')
 parser.add_argument('--toolchain', type=Path, default=Path.home() / 'projects/swe3021-toolchain')
 args = parser.parse_args()
 
@@ -109,7 +123,7 @@ else:
                                    l3_size='1MiB', l3_assoc=16,
                                    deadlock_threshold=watchdog, lru=args.lru)
 
-if args.mode in ('checkpoint', 'forward'):
+if args.mode in ('checkpoint', 'forward', 'lpprofile', 'lpsave'):
     processor = SimpleProcessor(cpu_type=CPUTypes.ATOMIC, isa=ISA.X86, num_cores=CORES)
 else:
     processor = SimpleProcessor(cpu_type=CPUTypes.O3, isa=ISA.X86, num_cores=CORES)
@@ -153,6 +167,17 @@ if args.fg_dvfs:
         for apic in cpu.interrupts:
             apic.clk_domain = DerivedClockDomain(clk_domain=board.clk_domain, clk_divider=16)
     board.fg_dvfs = FgDvfsController(domains=[cpu.clk_domain for cpu in cpus], cpus=cpus)
+
+LP_USER_END = 0x7f0000000000   # x86-64 Linux maps shared libraries and the stack above this
+if args.mode in ('lpprofile', 'lpsave'):
+    from m5.objects import AddrRange, LooppointAnalysis, LooppointAnalysisManager
+    board.lp_manager = LooppointAnalysisManager(region_length=args.region)
+    lp_cpus = [core.get_simobject() for core in processor.get_cores()]
+    for cpu in lp_cpus:
+        cpu.lp_probe = LooppointAnalysis(
+            looppoint_analysis_manager=board.lp_manager,
+            bb_valid_addr_range=AddrRange(start=0, end=LP_USER_END),
+            marker_valid_addr_range=AddrRange(start=0, end=LP_USER_END))
 
 root = args.toolchain
 board.set_kernel_disk_workload(
@@ -329,6 +354,85 @@ elif args.mode == 'forward':
     assert streak >= args.busy_chunks, 'no parallel phase within --max-cycles'
     simulator.save_checkpoint(args.save)
     record('checkpoint_saved')
+elif args.mode in ('lpprofile', 'lpsave'):
+    def lp_region_record(k):
+        """Region k just ended: its record. Counters are cleared after this (also in lpsave,
+        so both runs count the same way)."""
+        mgr = board.lp_manager
+        lens = mgr.getBBInstMap()
+        bbv = {f'{pc:x}': n * lens.get(pc, 1) for pc, n in mgr.getGlobalBBV().items()}
+        core = [sum(n * lens.get(pc, 1) for pc, n in cpu.lp_probe.getLocalBBV().items()) for cpu in lp_cpus]
+        pc = mgr.getMostRecentBackwardBranchPC()
+        rec = {'region': k, 'tick': int(m5.curTick()), 'elapsed_s': round(time.monotonic() - started, 1),
+               'insts': int(mgr.getGlobalInstCounter()), 'core_insts': core,
+               'marker': [f'{pc:x}', int(mgr.getMostRecentBackwardBranchCount()) if pc else 0], 'bbv': bbv}
+        mgr.clearGlobalBBV()
+        mgr.clearGlobalInstCounter()
+        for cpu in lp_cpus:
+            cpu.lp_probe.clearLocalBBV()
+        return rec
+
+    if args.mode == 'lpprofile':
+        fh = open(output / 'lp_profile.jsonl', 'w')
+
+        def lp_profile_region():
+            k = 0
+            while True:
+                rec = lp_region_record(k)
+                fh.write(json.dumps(rec) + '\n')
+                fh.flush()
+                print('P2_LP ' + json.dumps({x: rec[x] for x in ('region', 'tick', 'elapsed_s', 'insts', 'marker')}),
+                      flush=True)
+                k += 1
+                yield bool(args.max_regions) and k >= args.max_regions
+
+        def lp_profile_end():
+            record('roi_end')
+            rec = lp_region_record(-1)       # the partial last region, -1 = ROI end
+            fh.write(json.dumps(rec) + '\n')
+            fh.flush()
+            yield True
+
+        simulator = Simulator(board=board, on_exit_event={
+            ExitEvent.SIMPOINT_BEGIN: lp_profile_region(), ExitEvent.WORKEND: lp_profile_end()})
+        record('restored')
+        simulator.run()
+        fh.close()
+        record('lpprofile_end', simulator.get_last_exit_event_cause())
+    else:
+        assert args.save and args.lp_select, '--save and --lp-select are required'
+        sel = json.loads(args.lp_select.read_text())
+        start, expect = sel['start_region'], sel['start_marker']
+        assert start >= 1, 'start_region 0 is the ROI checkpoint itself; copy it instead'
+
+        def lp_save_region():
+            k = 0
+            while True:
+                rec = lp_region_record(k)
+                k += 1
+                if k == start:         # region start-1 ended: the window starts here
+                    got = {'marker': rec['marker'], 'tick': rec['tick']}
+                    print('P2_LPSAVE ' + json.dumps({'expected': expect, 'got': got}), flush=True)
+                    assert got['marker'] == expect['marker'], \
+                        f'marker differs from the profile: {got} vs {expect} (run not deterministic?)'
+                    simulator.save_checkpoint(args.save)
+                    record('checkpoint_saved')
+                    (args.save / 'lp_window.json').write_text(json.dumps(
+                        {**{x: sel[x] for x in sel if x not in ('labels', 'timeline')}, 'saved_at': got},
+                        indent=2) + '\n')
+                    yield True
+                yield False
+
+        def lp_save_end():
+            record('roi_end')
+            raise RuntimeError('ROI ended before the window start')
+            yield True
+
+        simulator = Simulator(board=board, on_exit_event={
+            ExitEvent.SIMPOINT_BEGIN: lp_save_region(), ExitEvent.WORKEND: lp_save_end()})
+        record('restored')
+        simulator.run()
+        assert events[-1]['event'] == 'checkpoint_saved', 'no checkpoint saved'
 elif args.mode == 'warm':
     # Option B: warm the caches with O3 cores, then save (Ruby saves cache contents).
     assert args.save and args.warmup, '--save and --warmup are required'
