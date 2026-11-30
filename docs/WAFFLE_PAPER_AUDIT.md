@@ -96,8 +96,8 @@
 | NoC | 4×4 mesh, 타일당 라우터 | Garnet 4×4 mesh, XY | ✅ |
 | DRAM | 고정 70 ns | 같음 | ✅ |
 | 공정·주위 온도 | 32 nm, 47 °C | 22 nm, 47 °C | 🔁 (D6) |
-| 워크로드 | PARSEC 9개, large 입력, 16 스레드, ROI | PARSEC simlarge, 16 스레드, ROI. bodytrack·fluidanimate 2개 | 🔁 부분집합 |
-| 측정 구간 | ROI에서 80M cycle (그림 15). 3.2.2절은 "80M instructions" | ROI 체크포인트 → O3 워밍업 50M → 측정 100M cycle | ❓/🔁 |
+| 워크로드 | PARSEC 9개(Black, Body, Can, Ded, Fluid, Freq, Stream, Swap, X264; Table 2), large 입력, 16 스레드, ROI | PARSEC simlarge, 16 스레드, ROI. bodytrack·fluidanimate 2개 | 🔁 부분집합. 9개 체크포인트는 `team_p2.sh ckpt`로 만든다 |
+| 측정 구간 | RoI 안의 연속 구간 80M cycle (4절, 그림 15, 각주 4 "epochs are contiguous within the RoI"). 3.2.2절 사전 분석만 "80M instructions". SimPoint 등 샘플링은 쓰지 않았고, 워밍업과 RoI 안 시작 위치는 적혀 있지 않다 | ROI 시작 체크포인트 → O3 워밍업 50M → 측정 100M cycle | 🔁 방식은 같다(RoI 연속 구간). 길이만 100M vs 80M, 워밍업은 빈 캐시 보정용 추가 |
 
 ## F. 논문 주장과 현재 판정 상태
 
