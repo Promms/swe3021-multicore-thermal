@@ -12,10 +12,14 @@ HPCA 2022 for the global, loop-bounded regions of a multi-threaded program):
   3. cluster weight = its share of the ROI's instructions; the main phase is the
      heaviest cluster, and the simpoint is its region closest to the centroid;
   4. the window: the thermal and WaFFLe runs need one contiguous stretch
-     (warm-up + measurement), so among all windows of --window regions the one
-     with the largest instruction share in the main phase is chosen (ties: one
-     that holds the simpoint, then the one closest to the centroid). --pick mix instead picks the window whose
-     phase mix is closest to the whole ROI.
+     (warm-up + measurement), so among all windows of --window regions that end
+     at least --tail-margin regions before ROI end (the run may go past the
+     window), the default --pick mix takes the one whose phase mix (instruction
+     share per cluster) is closest in L1 to the whole ROI's; for a program that
+     repeats (e.g. fluidanimate's frames) that is one full period. Ties: the
+     window that holds the simpoint, then the earliest. --pick phase instead
+     takes the largest share of the heaviest phase (ties: holds the simpoint,
+     then closest to the centroid).
 
 Output (-o select.json): start_region (the window's first region; lpsave saves
 the checkpoint where the region before it ends), start_marker (that region's
@@ -23,7 +27,7 @@ end marker, checked by lpsave), cluster weights, the window's phase share and
 active cores, and a one-line timeline (one letter per region, A = main phase,
 lower case = fewer than half the cores active).
 
-Run: python3 lp_select.py <lp_profile.jsonl> -o select.json [--window 8]
+Run: python3 lp_select.py <lp_profile.jsonl> -o select.json [--window 10 --pick mix]
 """
 import argparse
 import json
@@ -91,13 +95,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('profile', type=Path)
     ap.add_argument('-o', '--out', type=Path, required=True)
-    ap.add_argument('--window', type=int, default=8,
-                    help='regions per window (warm-up + measurement); 8 x 200M = 1.6G instructions')
+    ap.add_argument('--window', type=int, default=10,
+                    help='regions per window (warm-up + measurement); 10 x 200M = 2G instructions')
+    ap.add_argument('--tail-margin', type=int, default=3,
+                    help='regions to keep between the window end and ROI end')
     ap.add_argument('--maxk', type=int, default=10)
     ap.add_argument('--dims', type=int, default=15)
     ap.add_argument('--restarts', type=int, default=5)
     ap.add_argument('--seed', type=int, default=1)
-    ap.add_argument('--pick', choices=['phase', 'mix'], default='phase')
+    ap.add_argument('--pick', choices=['phase', 'mix'], default='mix')
     a = ap.parse_args()
 
     recs = load(a.profile)
@@ -141,8 +147,9 @@ def main():
     simpoint = int(members[dist[members].argmin()])
 
     w = min(a.window, n)
+    last = max(n - w - a.tail_margin, 0)        # latest window start
     cands = []
-    for s in range(0, n - w + 1):
+    for s in range(0, last + 1):
         sl = slice(s, s + w)
         share = float(insts[sl][labels[sl] == main_c].sum() / insts[sl].sum())
         mix = np.array([insts[sl][labels[sl] == j].sum() for j in range(k)]) / insts[sl].sum()
@@ -152,7 +159,7 @@ def main():
     if a.pick == 'phase':
         s, share, l1, _ = max(cands, key=lambda t: (round(t[1], 6), t[0] <= simpoint < t[0] + w, -t[3]))
     else:
-        s, share, l1, _ = min(cands, key=lambda t: (t[2], t[3]))
+        s, share, l1, _ = min(cands, key=lambda t: (round(t[2], 6), not t[0] <= simpoint < t[0] + w, t[0]))
     win = slice(s, s + w)
 
     timeline = ''.join(letter[int(j)] if active[i] >= 8 else letter[int(j)].lower()
@@ -162,7 +169,7 @@ def main():
         'roi_insts': int(insts.sum()), 'k': k, 'bic': {str(kk): round(v, 1) for kk, v in scores.items()},
         'weights': {letter[int(j)]: round(float(weight[j]), 4) for j in order},
         'simpoint_region': simpoint, 'pick': a.pick, 'window_regions': w,
-        'start_region': s,
+        'tail_margin': a.tail_margin, 'start_region': s,
         'start_marker': ({'marker': regs[s - 1]['marker'], 'tick': regs[s - 1]['tick']} if s > 0 else None),
         'window_main_phase_share': round(share, 4), 'window_mix_l1': round(l1, 4),
         'window_active_cores_mean': round(float(active[win].mean()), 2),
