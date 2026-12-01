@@ -134,6 +134,7 @@ def main():
         best = min((kmeans(x, k, rng) for _ in range(a.restarts)), key=lambda t: t[2])
         runs[k] = (best, bic(x, *best))
     scores = {k: s for k, (_, s) in runs.items() if math.isfinite(s)}   # k = n has no BIC
+    scores = scores or {1: 0.0}
     lo, hi = min(scores.values()), max(scores.values())
     k = min(kk for kk, s in scores.items() if s >= lo + 0.9 * (hi - lo)) if hi > lo else 1
     (labels, centers, _), _ = runs[k]
