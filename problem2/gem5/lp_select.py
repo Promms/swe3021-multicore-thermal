@@ -18,8 +18,10 @@ HPCA 2022 for the global, loop-bounded regions of a multi-threaded program):
      share per cluster) is closest in L1 to the whole ROI's; for a program that
      repeats (e.g. fluidanimate's frames) that is one full period. Ties: the
      window that holds the simpoint, then the earliest. --pick phase instead
-     takes the largest share of the heaviest phase (ties: holds the simpoint,
-     then closest to the centroid).
+     takes the largest share of the heaviest phase, the earliest such window
+     (inside one long phase all windows are alike, and the earliest is the
+     cheapest to reach); use it when no window holds the whole mix, e.g. a
+     program made of a few long phases (swaptions, dedup).
 
 Output (-o select.json): start_region (the window's first region; lpsave saves
 the checkpoint where the region before it ends), start_marker (that region's
@@ -140,7 +142,9 @@ def main():
     (labels, centers, _), _ = runs[k]
 
     weight = np.array([insts[labels == j].sum() for j in range(k)]) / insts.sum()
-    order = np.argsort(-weight)              # cluster letters by weight: A = heaviest
+    first = [int(np.where(labels == j)[0][0]) if (labels == j).any() else n for j in range(k)]
+    # cluster letters by weight (A = heaviest); equal weights: the one met first in the ROI
+    order = np.array(sorted(range(k), key=lambda j: (-round(float(weight[j]), 3), first[j])))
     letter = {int(j): chr(65 + r) for r, j in enumerate(order)}
     main_c = int(order[0])
     dist = ((x - centers[labels]) ** 2).sum(1)
@@ -158,7 +162,7 @@ def main():
         cdist = float(((x[sl].mean(0) - centers[main_c]) ** 2).sum())
         cands.append((s, share, l1, cdist))
     if a.pick == 'phase':
-        s, share, l1, _ = max(cands, key=lambda t: (round(t[1], 6), t[0] <= simpoint < t[0] + w, -t[3]))
+        s, share, l1, _ = max(cands, key=lambda t: (round(t[1], 6), -t[0]))
     else:
         s, share, l1, _ = min(cands, key=lambda t: (round(t[2], 6), not t[0] <= simpoint < t[0] + w, t[0]))
     win = slice(s, s + w)
