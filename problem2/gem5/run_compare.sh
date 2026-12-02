@@ -15,6 +15,9 @@
 # stepping from the workload's start state ($P/start/APP.steady: steady state
 # at the vanilla run's average power, shared by every policy), and a summary.
 # DRY=echo prints the gem5 command lines into the logs instead of running.
+# LP=1: LoopPoint window runs instead. Checkpoint ckpt/lp_three_APP_simlarge,
+# warm-up and measurement end at the loop-branch markers of its lp_marks.json
+# (lp_marks.py), outputs in cmp_lp/, start states start_lp/ and start_lp_lru/.
 #
 # Run (WSL): bash run_compare.sh bodytrack:none fluidanimate:none
 set -u
@@ -27,13 +30,23 @@ CYCLE=333                       # ticks per 3 GHz cycle
 WARMUP=$((50000000 * CYCLE))
 MEASURE=$((20 * 5000000 * CYCLE))
 THRESHOLD=74.5                  # GDVFS, Celsius (plan section 3, decided 2026-11-27 for the split-core model, r_convec 0.15)
-mkdir -p $P/cmp
+LP=${LP:-0}
+C=$P/cmp; S=start
+[ "$LP" = 1 ] && { C=$P/cmp_lp; S=start_lp; }
+mkdir -p $C
 
 for run in "$@"; do
   app=${run%%:*}; pol=${run##*:}
-  out=$P/cmp/${app}_${pol}
+  out=$C/${app}_${pol}
   [ -e $out ] && { echo "$out exists, not overwriting"; exit 1; }
-  gd="--gdvfs $THRESHOLD --thermal-start $P/start/${app}.steady"
+  gd="--gdvfs $THRESHOLD --thermal-start $P/$S/${app}.steady"
+  if [ "$LP" = 1 ]; then
+    ck=$P/ckpt/lp_three_${app}_simlarge
+    timing=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('--warmup-marker', d['warmup_marker'], '--end-marker', d['end_marker'])" $ck/lp_marks.json) \
+      || { echo "no markers: $ck/lp_marks.json (team_lpmark.sh mark $app)"; exit 1; }
+  else
+    ck=$P/ckpt/three_${app}_simlarge; timing="--warmup $WARMUP --measure $MEASURE"
+  fi
   case $pol in
     none) extra="" ;;
     p1|p2) extra="--policy $pol --migrate --hold-requests" ;;
@@ -46,27 +59,27 @@ for run in "$@"; do
     *) echo "unknown policy $pol"; exit 1 ;;
   esac
   (cd $GEM5 && /usr/bin/time -f "%e s %M KB" ${DRY:-} build/X86_P2/gem5.opt -d $out --stats-file=stats.txt.gz "$HERE/p2_fs.py" three restore \
-     --workload $app --size simlarge --checkpoint $P/ckpt/three_${app}_simlarge \
-     --warmup $WARMUP --interval 5000000 --measure $MEASURE --trace 100000 --trace-check $extra \
-     > $P/cmp/${app}_${pol}.log 2>&1; echo "rc=$?" >> $P/cmp/${app}_${pol}.log) &
+     --workload $app --size simlarge --checkpoint $ck \
+     $timing --interval 5000000 --trace 100000 --trace-check $extra \
+     > $C/${app}_${pol}.log 2>&1; echo "rc=$?" >> $C/${app}_${pol}.log) &
 done
 wait
 
 cd "$PROJ"
 for run in "$@"; do
   app=${run%%:*}; pol=${run##*:}
-  out=$P/cmp/${app}_${pol}; log=$P/cmp/${app}_${pol}.log
+  out=$C/${app}_${pol}; log=$C/${app}_${pol}.log
   echo "== $app $pol: gem5 $(grep '^rc=' $log) errors=$(grep -c 'panic\|fatal\|Traceback' $log) $(grep ' KB$' $log)"
   case $pol in p1|gdp1) rp=p1 ;; p2|gdp2) rp=p2 ;; *) rp="" ;; esac
   [ -n "$rp" ] && python3 "$HERE/policy_replay.py" $out $rp | tail -2
-  start=$P/start/${app}.steady
-  case $pol in lru|ws|fgdvfs|waffle) start=$P/start_lru/${app}.steady ;; esac
+  start=$P/$S/${app}.steady
+  case $pol in lru|ws|fgdvfs|waffle) start=$P/${S}_lru/${app}.steady ;; esac
   [ -f $out/waffle.json ] && python3 "$HERE/waffle_replay.py" $out | tail -3
   n=$(zcat $out/power.txt.gz | grep -c Begin)
-  python3 -m problem2.p2_thermal replay $out $P/cmp/th_${app}_${pol} \
-    --start $start --dumps 0-$((n - 1)) > $P/cmp/th_${app}_${pol}.log 2>&1 \
-    || { echo "thermal failed: $(tail -1 $P/cmp/th_${app}_${pol}.log)"; continue; }
-  python3 - $out $P/cmp/th_${app}_${pol} <<'EOF'
+  python3 -m problem2.p2_thermal replay $out $C/th_${app}_${pol} \
+    --start $start --dumps 0-$((n - 1)) > $C/th_${app}_${pol}.log 2>&1 \
+    || { echo "thermal failed: $(tail -1 $C/th_${app}_${pol}.log)"; continue; }
+  python3 - $out $C/th_${app}_${pol} <<'EOF'
 import json, sys
 from pathlib import Path
 from problem2.p2_mcpat import parse_dumps

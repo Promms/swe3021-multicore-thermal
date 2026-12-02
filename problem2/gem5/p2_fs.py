@@ -14,6 +14,11 @@ count) go to <outdir>/lp_profile.jsonl. Only user-mode code below 0x7f00..
 loops) counts. lp_select.py picks the representative window.
 lpsave: replays the same analysis from the same checkpoint to the start of the
 window lp_select.py chose (--lp-select), checks the marker, saves --save.
+restore with --warmup-marker/--end-marker ([LP]'s region bounds): the warm-up
+ends and the measurement ends when a loop branch PC has run N times (gem5
+PcCountTracker, all cores together, counted from the restore), so every policy
+does the same work; lp_marks.py gives the markers. --warmup and --measure are
+then not used; the last power record ends at the end marker (shorter).
 
 Run: build/X86_P2/gem5.opt -d <outdir> p2_fs.py two|three checkpoint|restore
      --workload blackscholes --checkpoint <dir> [--warmup N --measure N --interval CYCLES]
@@ -104,6 +109,10 @@ parser.add_argument('--region', type=int, default=200_000_000,
 parser.add_argument('--max-regions', type=int, default=0,
                     help='lpprofile: stop after this many regions, 0 = to ROI end')
 parser.add_argument('--lp-select', type=Path, help='lpsave: select.json from lp_select.py')
+parser.add_argument('--warmup-marker', metavar='PC:N',
+                    help='restore: warm-up ends when loop branch PC (hex) has run N times since the restore')
+parser.add_argument('--end-marker', metavar='PC:N',
+                    help='restore: the measurement ends when loop branch PC (hex) has run N times since the restore')
 parser.add_argument('--toolchain', type=Path, default=Path.home() / 'projects/swe3021-toolchain')
 args = parser.parse_args()
 
@@ -179,6 +188,19 @@ if args.mode in ('lpprofile', 'lpsave'):
             bb_valid_addr_range=AddrRange(start=0, end=LP_USER_END),
             marker_valid_addr_range=AddrRange(start=0, end=LP_USER_END))
 
+marker_pairs, marker_hits = {}, []
+if args.warmup_marker or args.end_marker:
+    from m5.objects import PcCountTrackerManager
+    from m5.params import PcCountPair
+    assert args.mode == 'restore', '--warmup-marker/--end-marker need restore mode'
+    for name, value in (('warmup', args.warmup_marker), ('end', args.end_marker)):
+        if value:
+            pc, n = value.split(':')
+            marker_pairs[name] = PcCountPair(int(pc, 16), int(n))
+    board.pc_manager = PcCountTrackerManager(targets=list(marker_pairs.values()))
+    for core in processor.get_cores():
+        core.add_pc_tracker_probe(list(marker_pairs.values()), board.pc_manager)
+
 root = args.toolchain
 board.set_kernel_disk_workload(
     kernel=KernelResource(local_path=str(root / 'resources/vmlinux-4.19.83')),
@@ -222,6 +244,15 @@ def save_at_roi():
 
 def end_roi():
     record('roi_end')
+    return True
+
+
+def hit_marker():
+    """A PcCountTracker target was reached: note which one and stop run()."""
+    cur = board.pc_manager.getCurrentPcCountPair()
+    name = next((n for n, p in marker_pairs.items() if cur == p), 'unknown')
+    marker_hits.append(name)
+    record(f'marker_{name}', str(cur))
     return True
 
 
@@ -365,6 +396,8 @@ elif args.mode in ('lpprofile', 'lpsave'):
         pc = mgr.getMostRecentBackwardBranchPC()
         rec = {'region': k, 'tick': int(m5.curTick()), 'elapsed_s': round(time.monotonic() - started, 1),
                'insts': int(mgr.getGlobalInstCounter()), 'core_insts': core,
+               # all instructions (kernel and libraries too) per core since the restore
+               'core_total_cum': [int(cpu.totalInsts()) for cpu in lp_cpus],
                'marker': [f'{pc:x}', int(mgr.getMostRecentBackwardBranchCount()) if pc else 0], 'bbv': bbv}
         mgr.clearGlobalBBV()
         mgr.clearGlobalInstCounter()
@@ -446,11 +479,18 @@ elif args.mode == 'warm':
     simulator.save_checkpoint(args.save)
     record('checkpoint_saved')
 else:
-    simulator = Simulator(board=board, on_exit_event={ExitEvent.WORKEND: end_roi})
+    simulator = Simulator(board=board, on_exit_event={ExitEvent.WORKEND: end_roi,
+                                                      ExitEvent.SIMPOINT_BEGIN: hit_marker})
     record('restored')
-    if args.warmup:
+    if args.warmup_marker:
+        simulator.run(max_ticks=m5.MaxTick)
+        assert marker_hits == ['warmup'], f'warm-up marker not reached first: {marker_hits}'
+        record('warmup_end')
+    elif args.warmup:
         simulator.run(max_ticks=args.warmup)
         record('warmup_end')
+    if args.end_marker:
+        args.measure = 0          # runs to the end marker (or ROI end)
     m5.stats.reset()
     if args.trace:
         # Step 2: one power record per --trace cycles (dump + reset to the
@@ -527,7 +567,7 @@ else:
                   'fg': [[0.0] * 5 for _ in range(CORES)]}
             waffle_log = {'interval_records': way_steps, 'miss_source': args.way_miss, 'ways_off': [], 'fg': [],
                           'fg_fetches': [], 'way_log': []}
-            if args.warmup:
+            if args.warmup or args.warmup_marker:
                 # The controllers count from the start of the simulation, so the
                 # differences start after the warm-up (without one all are 0;
                 # the system does not exist yet then).
@@ -593,6 +633,9 @@ else:
                     waffle_record()
                 if args.policy:
                     bank_start = bank_states_now()
+                if 'end' in marker_hits:
+                    ended = True        # this record stops at the end marker
+                    break
             record('interval_end', simulator.get_last_exit_event_cause())
             if args.ways or args.fg_dvfs:
                 (output / 'waffle.json').write_text(json.dumps(waffle_log) + '\n')
@@ -632,7 +675,7 @@ else:
                 entry = policy_command(policy, policy_log)
             m5.stats.reset()
             record('interval_end', simulator.get_last_exit_event_cause())
-            if events[-2]['event'] == 'roi_end':
+            if events[-2]['event'] == 'roi_end' or 'end' in marker_hits:
                 break
             if args.policy:
                 print('P2_POLICY ' + json.dumps({k: entry[k] for k in entry if k != 'accesses'}),
