@@ -17,7 +17,13 @@
 # DRY=echo prints the gem5 command lines into the logs instead of running.
 # LP=1: LoopPoint window runs instead. Checkpoint ckpt/lp_three_APP_simlarge,
 # warm-up and measurement end at the loop-branch markers of its lp_marks.json
-# (lp_marks.py), outputs in cmp_lp/, start states start_lp/ and start_lp_lru/.
+# (lp_marks.py), so every policy does the same work; outputs in cmp_lp/. One
+# start state per workload for every policy, start_lp/APP.steady: made here
+# from the APP:waffle run of the same call when missing (as start_waffle/),
+# else start_waffle/APP.steady stands in (ROI-start window; note printed). The
+# last power record ends at the end marker and is shorter, so the thermal
+# replay leaves it out; the summary gives the measured cycles (marker to marker).
+#   LP=1 bash run_compare.sh bodytrack:lru bodytrack:waffle
 #
 # Run (WSL): bash run_compare.sh bodytrack:none fluidanimate:none
 set -u
@@ -39,7 +45,9 @@ for run in "$@"; do
   app=${run%%:*}; pol=${run##*:}
   out=$C/${app}_${pol}
   [ -e $out ] && { echo "$out exists, not overwriting"; exit 1; }
-  gd="--gdvfs $THRESHOLD --thermal-start $P/$S/${app}.steady"
+  st=$P/$S/${app}.steady
+  [ "$LP" = 1 ] && [ ! -f $st ] && st=$P/start_waffle/${app}.steady
+  gd="--gdvfs $THRESHOLD --thermal-start $st"
   if [ "$LP" = 1 ]; then
     ck=$P/ckpt/lp_three_${app}_simlarge
     timing=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('--warmup-marker', d['warmup_marker'], '--end-marker', d['end_marker'])" $ck/lp_marks.json) \
@@ -66,18 +74,41 @@ done
 wait
 
 cd "$PROJ"
+if [ "$LP" = 1 ]; then
+  # start_lp/APP.steady: steady state at the average power of the APP:waffle run
+  # (full records only), shared by every policy of APP.
+  for run in "$@"; do
+    app=${run%%:*}; pol=${run##*:}
+    st=$P/start_lp/${app}.steady; out=$C/${app}_waffle
+    [ "$pol" = waffle ] && [ ! -f $st ] && [ -f $out/power.txt.gz ] || continue
+    n=$(zcat $out/power.txt.gz | grep -c Begin)
+    if python3 -m problem2.p2_thermal run $out $C/st_${app} --dumps 0-$((n - 2)) > $C/st_${app}.log 2>&1; then
+      mkdir -p $P/start_lp && cp $C/st_${app}/start.steady $st && echo "== start state $st (from ${app}_waffle)"
+    else
+      echo "== start state for $app failed: $(tail -1 $C/st_${app}.log)"
+    fi
+  done
+fi
 for run in "$@"; do
   app=${run%%:*}; pol=${run##*:}
   out=$C/${app}_${pol}; log=$C/${app}_${pol}.log
   echo "== $app $pol: gem5 $(grep '^rc=' $log) errors=$(grep -c 'panic\|fatal\|Traceback' $log) $(grep ' KB$' $log)"
   case $pol in p1|gdp1) rp=p1 ;; p2|gdp2) rp=p2 ;; *) rp="" ;; esac
   [ -n "$rp" ] && python3 "$HERE/policy_replay.py" $out $rp | tail -2
-  start=$P/$S/${app}.steady
-  case $pol in lru|ws|fgdvfs|waffle) start=$P/${S}_lru/${app}.steady ;; esac
+  if [ "$LP" = 1 ]; then
+    start=$P/start_lp/${app}.steady
+    [ -f $start ] || { start=$P/start_waffle/${app}.steady; echo "   (no start_lp/${app}.steady: start_waffle stands in)"; }
+    last=2      # the record cut at the end marker is shorter: left out of the thermal replay
+    python3 -c "import json,sys; e={x['event']: x['sim_tick'] for x in json.load(open(sys.argv[1]))}; print('   measured cycles (warm-up marker to end marker): %d' % ((e['marker_end'] - e['warmup_end']) // 333))" $out/phases.json 2>/dev/null
+  else
+    start=$P/$S/${app}.steady
+    case $pol in lru|ws|fgdvfs|waffle) start=$P/${S}_lru/${app}.steady ;; esac
+    last=1
+  fi
   [ -f $out/waffle.json ] && python3 "$HERE/waffle_replay.py" $out | tail -3
   n=$(zcat $out/power.txt.gz | grep -c Begin)
   python3 -m problem2.p2_thermal replay $out $C/th_${app}_${pol} \
-    --start $start --dumps 0-$((n - 1)) > $C/th_${app}_${pol}.log 2>&1 \
+    --start $start --dumps 0-$((n - last)) > $C/th_${app}_${pol}.log 2>&1 \
     || { echo "thermal failed: $(tail -1 $C/th_${app}_${pol}.log)"; continue; }
   python3 - $out $C/th_${app}_${pol} <<'EOF'
 import json, sys
