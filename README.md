@@ -97,7 +97,7 @@ build/X86_P2/gem5.opt -d <출력> <repo>/problem2/gem5/p2_fs.py three checkpoint
 # 2. 비교 실행: 체크포인트 복원, O3 워밍업 5천만 cycle, 5M cycle × 20 구간, 0.1M cycle마다 전력 기록,
 #    끝나면 정책 재계산 검증과 온도 계산
 bash <repo>/problem2/gem5/run_compare.sh bodytrack:none bodytrack:gdp1 bodytrack:gdp2
-bash <repo>/problem2/gem5/run_compare.sh bodytrack:lru bodytrack:ws bodytrack:fgdvfs bodytrack:waffle
+bash <repo>/problem2/gem5/run_compare.sh bodytrack:base bodytrack:ws bodytrack:fgdvfs bodytrack:waffle
 ```
 
 `run_compare.sh`의 정책 이름:
@@ -108,7 +108,7 @@ bash <repo>/problem2/gem5/run_compare.sh bodytrack:lru bodytrack:ws bodytrack:fg
 | `p1`, `p2` | GDP 뱅크 정책 (블록 이동, 끄는 동안 요청 멈춤) |
 | `gdvfs` | 온도 임계 기반 코어 DVFS |
 | `gdp1`, `gdp2` | GDVFS + P1 / P2 |
-| `lru` | 기법 없음, LLC LRU (WaFFLe 쪽 기준) |
+| `base` | 기법 없음, LLC LRU (WaFFLe 쪽 기준) |
 | `ws`, `fgdvfs`, `waffle` | WaFFLe way 끄기만, 미스 단위 DVFS만, 둘 다 |
 
 온도 계산에는 도구 폴더 `p2check/` 아래의 이벤트 에너지 모델, 온도별 누설 표, 워크로드별 시작 온도 상태가 필요하다. 각각 `python -m problem2.p2_energy build`, `python -m problem2.p2_thermal leakage` / `leakage-low`, 기준 실행의 정상 상태 계산으로 만든다.

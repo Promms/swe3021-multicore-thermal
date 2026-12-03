@@ -2,9 +2,9 @@
 # Problem 2 comparison runs on heavy workloads (plan step 7).
 # Each argument is APP:POLICY; all given runs start at once (WSL memory: about
 # 4.6 GB each). POLICY: none, p1, p2, gdvfs, gdp1 (= GDVFS + P1), gdp2, and for
-# WaFFLe (plan step 8) lru (no technique), ws (way shutdown), fgdvfs, waffle
+# WaFFLe (plan step 8) base (no technique), ws (way shutdown), fgdvfs, waffle
 # (both). The WaFFLe runs use LRU caches ([WF] Table 1) and their own start
-# state $P/start_lru/APP.steady (the lru run's steady state).
+# state $P/start_base/APP.steady (the base run's steady state).
 # Per run: O3 warm-up 50M cycles, then 20 x T = 5M cycles with 0.1M-cycle power
 # records. P1/P2 move blocks (--migrate) and hold every request to a bank
 # while it turns off (--hold-requests, GDP 4.1.1). GDVFS uses the threshold below and
@@ -23,7 +23,7 @@
 # else start_waffle/APP.steady stands in (ROI-start window; note printed). The
 # last power record ends at the end marker and is shorter, so the thermal
 # replay leaves it out; the summary gives the measured cycles (marker to marker).
-#   LP=1 bash run_compare.sh bodytrack:lru bodytrack:waffle
+#   LP=1 bash run_compare.sh bodytrack:base bodytrack:waffle
 #
 # Run (WSL): bash run_compare.sh bodytrack:none fluidanimate:none
 set -u
@@ -60,7 +60,7 @@ for run in "$@"; do
     p1|p2) extra="--policy $pol --migrate --hold-requests" ;;
     gdvfs) extra="$gd" ;;
     gdp1|gdp2) extra="--policy p${pol#gdp} --migrate --hold-requests $gd" ;;
-    lru) extra="--lru" ;;
+    base) extra="--lru" ;;
     ws) extra="--lru --ways" ;;
     fgdvfs) extra="--lru --fg-dvfs" ;;
     waffle) extra="--lru --ways --fg-dvfs" ;;
@@ -102,7 +102,7 @@ for run in "$@"; do
     python3 -c "import json,sys; e={x['event']: x['sim_tick'] for x in json.load(open(sys.argv[1]))}; print('   measured cycles (warm-up marker to end marker): %d' % ((e['marker_end'] - e['warmup_end']) // 333))" $out/phases.json 2>/dev/null
   else
     start=$P/$S/${app}.steady
-    case $pol in lru|ws|fgdvfs|waffle) start=$P/${S}_lru/${app}.steady ;; esac
+    case $pol in base|ws|fgdvfs|waffle) start=$P/${S}_base/${app}.steady ;; esac
     last=1
   fi
   [ -f $out/waffle.json ] && python3 "$HERE/waffle_replay.py" $out | tail -3
