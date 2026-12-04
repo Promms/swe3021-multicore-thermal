@@ -9,8 +9,8 @@ Based on the stdlib MESIThreeLevelCacheHierarchy. Changes:
 - Directories go to the corner routers in turn, DMA to router 0, as in
   mesi_two_level_mesh.py.
 """
-from m5.objects import (LRURP, BankPowerController, DMASequencer, RubyPortProxy,
-                        RubySequencer, RubySystem)
+from m5.objects import (LRURP, BankPowerController, DerivedClockDomain, DMASequencer,
+                        RubyPortProxy, RubySequencer, RubySystem)
 
 from gem5.components.cachehierarchies.ruby.abstract_ruby_cache_hierarchy import (
     AbstractRubyCacheHierarchy,
@@ -94,6 +94,13 @@ class MESIThreeLevelMesh(MESIThreeLevelCacheHierarchy):
             if board.get_processor().get_isa() == ISA.X86:
                 core.connect_interrupt(l1.sequencer.interrupt_out_port,
                                        l1.sequencer.in_ports)
+                # The local APIC timer stays on the board clock (1/16). Its default
+                # parent is the core's clock domain, which a per-core DVFS domain
+                # (--gdvfs, --fg-dvfs) would slow down with the core. The APIC only
+                # exists after connect_interrupt, so it cannot be set in p2_fs.py.
+                for apic in core.get_simobject().interrupts:
+                    apic.clk_domain = DerivedClockDomain(
+                        clk_domain=board.get_clock_domain(), clk_divider=16)
             else:
                 core.connect_interrupt()
             l1.request_latency = l1.response_latency = self._l1_to_l2_latency

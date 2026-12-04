@@ -146,8 +146,8 @@ board = X86Board(
 if args.gdvfs is not None:
     # Step 6 (C1): one clock/voltage domain per core with the two GDVFS points.
     # Only the core changes clock; its Ruby L1/L2 stay on the Ruby clock. The
-    # local APIC timer stays at the bus clock (1/16 of the board clock) as before.
-    from m5.objects import DerivedClockDomain, P2ClockDomain, VoltageDomain
+    # local APIC timer is put on the board clock in mesi_three_level_mesh.py.
+    from m5.objects import P2ClockDomain, VoltageDomain
     from problem2.p2_thermal import POINTS
     assert args.mode == 'restore' and args.trace and args.thermal_start, \
         '--gdvfs needs restore mode, --trace and --thermal-start'
@@ -157,14 +157,12 @@ if args.gdvfs is not None:
         cpu.clk_domain = P2ClockDomain(
             clock=[f'{mhz}MHz' for mhz, _ in POINTS], domain_id=i,
             voltage_domain=VoltageDomain(voltage=[f'{v}V' for _, v in POINTS]))
-        for apic in cpu.interrupts:
-            apic.clk_domain = DerivedClockDomain(clk_domain=board.clk_domain, clk_divider=16)
         domains.append(cpu.clk_domain)
 
 if args.fg_dvfs:
     # Step 8 (W5, W6): one clock domain per core with the two WaFFLe points, and
     # the controller that lowers a core while an LLC bank fetches a block for it.
-    from m5.objects import DerivedClockDomain, FgDvfsController, P2ClockDomain, VoltageDomain
+    from m5.objects import FgDvfsController, P2ClockDomain, VoltageDomain
     from problem2.p2_thermal import FG_POINT, POINTS
     assert args.mode == 'restore' and args.trace and args.gdvfs is None, \
         '--fg-dvfs needs restore mode and --trace, and not --gdvfs'
@@ -173,8 +171,6 @@ if args.fg_dvfs:
         cpu.clk_domain = P2ClockDomain(
             clock=[f'{mhz}MHz' for mhz, _ in (POINTS[0], FG_POINT)], domain_id=i,
             voltage_domain=VoltageDomain(voltage=[f'{v}V' for _, v in (POINTS[0], FG_POINT)]))
-        for apic in cpu.interrupts:
-            apic.clk_domain = DerivedClockDomain(clk_domain=board.clk_domain, clk_divider=16)
     board.fg_dvfs = FgDvfsController(domains=[cpu.clk_domain for cpu in cpus], cpus=cpus)
 
 LP_USER_END = 0x7f0000000000   # x86-64 Linux maps shared libraries and the stack above this
