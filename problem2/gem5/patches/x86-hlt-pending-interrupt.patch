@@ -1,0 +1,34 @@
+diff --git a/src/arch/x86/insts/microspecop.hh b/src/arch/x86/insts/microspecop.hh
+index 3e26dd3c..c2e319ef 100644
+--- a/src/arch/x86/insts/microspecop.hh
++++ b/src/arch/x86/insts/microspecop.hh
+@@ -29,7 +29,9 @@
+ #define __ARCH_X86_INSTS_MICROSPECOP_HH__
+ 
+ #include "arch/x86/insts/microop.hh"
++#include "cpu/base.hh"
+ #include "cpu/exec_context.hh"
++#include "cpu/thread_context.hh"
+ 
+ namespace gem5
+ {
+@@ -51,7 +53,18 @@ class MicroHalt : public InstOperands<X86MicroopBase>
+     Fault
+     execute(ExecContext *xc, trace::InstRecord *) const override
+     {
+-        xc->tcBase()->suspend();
++        // An interrupt that is pending and not masked ends HLT at once on
++        // real hardware, for instance one that arrived while interrupts
++        // were off just before "sti; hlt". A suspended core is only woken
++        // by a new interrupt request, so suspending here unconditionally
++        // would leave it asleep until the next one (the timer). Wake up
++        // on the next cycle instead, as the Arm WFI does.
++        ThreadContext *tc = xc->tcBase();
++        BaseCPU *cpu = tc->getCpuPtr();
++        if (cpu->checkInterrupts(tc->threadId()))
++            tc->quiesceTick(cpu->nextCycle() + 1);
++        else
++            tc->suspend();
+         return NoFault;
+     }
+ };

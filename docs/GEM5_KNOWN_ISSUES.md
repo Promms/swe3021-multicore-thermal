@@ -143,6 +143,20 @@
   - GitHub 밖(메일링 리스트, 예전 Gerrit·Jira)은 찾지 않았다.
 - 우리 실험과의 관계: SE 모드의 syscall이 functional 접근으로 사용자 메모리를 읽고 쓴다. 수정 전 바이너리로 돌린 우리 워크로드에서 이 문제가 실제로 났는지는 확인하지 않았다.
 
+### 0.4 x86 `hlt`가 걸려 있는 인터럽트를 보지 않고 코어를 재움 (수정함, upstream 검색 안 함)
+
+- 해당 문제: FS 모드에서 x86 코어가 idle에 드는 모든 실행. 스레드가 자주 잠들고 깨는 워크로드(barrier, 락)에서 크게 드러난다.
+- 증상: 코어 하나가 깨우는 IPI를 받고도 다음 타이머(1 ms)까지 잔다. 그 스레드를 기다리는 나머지 코어도 멈춰 16개 코어가 모두 잠든 구간이 생긴다. streamcluster에서 WaFFLe way 끄기를 켠 실행은 이런 구간이 전체의 38%였고 `base`보다 2배 느렸다.
+- 원인: `MicroHalt::execute`(`src/arch/x86/insts/microspecop.hh`)가 조건 없이 `suspend()`를 부른다. 인터럽트가 꺼진 동안 도착한 IPI는 `sti; hlt`의 `hlt`가 commit된 뒤에야 처리될 수 있는데(O3 commit은 명령어 목록이 빌 때까지 인터럽트를 미룬다), 그 전에 코어가 잠든다. 잠든 코어는 새 인터럽트 요청이 올 때만 깨므로(`interrupts.cc`의 `cpu->wakeup(0)`) 이미 걸려 있는 IPI로는 깨지 않는다. 실제 CPU는 걸려 있고 막히지 않은 인터럽트가 있으면 `hlt`에서 바로 깬다.
+- gem5 안의 다른 구현: KVM CPU는 걸린 인터럽트를 확인한다(`kvm/x86_cpu.cc`의 `checkInterruptsRaw`). Arm WFI는 깨울 조건이 이미 있으면 `quiesceTick(next_cycle + 1)`로 다음 cycle에 깬다(`arch/arm/isa/insts/misc.isa`).
+- 수정: `problem2/gem5/patches/x86-hlt-pending-interrupt.patch`(13줄). `BaseCPU::checkInterrupts`가 참이면 Arm WFI처럼 다음 cycle에 깨고, 아니면 전과 같이 잠든다.
+- 확인 (2026-12-04, X86_P2, streamcluster 16스레드):
+  - way 끄기만 켠 짧은 실행(측정 3,500만 cycle, `Quiesce`·`LocalApic` 추적): 인터럽트가 걸린 채 `hlt`에 들어간 24번이 모두 1 cycle 뒤에 깼다. 16개 코어가 모두 잠든 100k cycle 기록이 처음 300개 중 0개다(수정 전 64개). 걸린 인터럽트 없이 잠든 경우는 전처럼 IPI로 깬다.
+  - WaFFLe 전체(`--ways --fg-dvfs`) 실행의 처음 300개 기록: 모두 잠든 기록 0개(수정 전 47개).
+  - `base`·`waffle`을 끝까지 돌린 비교는 진행 중이다.
+- develop: 2026-11-22 기준 develop에도 같은 코드가 있다. upstream 이슈·PR은 아직 검색하지 않았다.
+- 우리 실험과의 관계: 수정 전 바이너리로 돈 실행은 `base`를 포함해 모두 이 동작을 가진다. 얼마나 영향을 받았는지는 실행마다 다르고, 고친 바이너리로 다시 돌려 cycle 수가 같으면 그 실행은 이 경우를 만나지 않은 것이다.
+
 ## 1. 수정 PR이 없는 이슈
 
 ### 1.1 MESI_Three_Level checkpoint 복원 후 MessageBuffer panic — [gem5/gem5#1597](https://github.com/gem5/gem5/issues/1597)

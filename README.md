@@ -14,7 +14,7 @@
 | `problem1/` | gem5 실행 설정, gem5 → McPAT 변환기, McPAT → HotSpot 변환기. 자세한 내용은 [problem1/README.md](problem1/README.md) |
 | `problem2/` | GDP·WaFFLe 정책(`gdp_policy.py`, `waffle_policy.py`), 구간별 전력·온도 계산(`p2_mcpat.py`, `p2_energy.py`, `p2_thermal.py`) |
 | `problem2/gem5/` | Problem 2 gem5 설정(코어, 2·3단계 캐시 mesh, 실행 스크립트), 검증 스크립트, 비교 실행 스크립트 |
-| `problem2/gem5/patches/` | gem5 v25.1.0.1에 적용하는 패치 12개 |
+| `problem2/gem5/patches/` | gem5 v25.1.0.1에 적용하는 패치 13개 |
 | `patches/` | McPAT·HotSpot 패치 |
 | `scripts/` | 설치, 진단, Problem 1 실행·스윕·집계 |
 | `configs/` | 도구 버전 고정, 코어 구성, 전력·열 조건 |
@@ -54,7 +54,7 @@ gem5 (v25.1.0.1 `c8222cc`, `MESI_Two_Level`과 `MESI_Three_Level`을 한 바이�
 cd ~/projects/swe3021-toolchain/gem5
 for p in ruby-stale-coalesced-load ruby-three-level-flush ruby-mesi-functional-read ruby-bank-power \
          ruby-block-migrate ruby-power-stats p2-clock-domain ruby-delayhead-fifo ruby-bank-hold \
-         ruby-way-gating p2-fg-dvfs p2-waffle-checks; do
+         ruby-way-gating p2-fg-dvfs p2-waffle-checks x86-hlt-pending-interrupt; do
   git apply <repo>/problem2/gem5/patches/$p.patch
 done
 scons defconfig build/X86_P2 build_opts/X86
