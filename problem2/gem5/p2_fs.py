@@ -113,6 +113,10 @@ parser.add_argument('--warmup-marker', metavar='PC:N',
                     help='restore: warm-up ends when loop branch PC (hex) has run N times since the restore')
 parser.add_argument('--end-marker', metavar='PC:N',
                     help='restore: the measurement ends when loop branch PC (hex) has run N times since the restore')
+parser.add_argument('--rename-width', type=int, default=8,
+                    help='restore: renameWidth of every O3 core (default 8; the other widths stay 8)')
+parser.add_argument('--issue-width', type=int, default=8,
+                    help='restore: issueWidth of every O3 core (default 8; the other widths stay 8)')
 parser.add_argument('--toolchain', type=Path, default=Path.home() / 'projects/swe3021-toolchain')
 args = parser.parse_args()
 
@@ -137,7 +141,7 @@ if args.mode in ('checkpoint', 'forward', 'lpprofile', 'lpsave'):
 else:
     processor = SimpleProcessor(cpu_type=CPUTypes.O3, isa=ISA.X86, num_cores=CORES)
     for core in processor.get_cores():
-        configure_core(core.get_simobject())
+        configure_core(core.get_simobject(), rename_width=args.rename_width, issue_width=args.issue_width)
 
 board = X86Board(
     clk_freq='3GHz', processor=processor,

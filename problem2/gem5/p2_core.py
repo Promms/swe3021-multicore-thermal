@@ -15,13 +15,17 @@ WIDTHS = ('fetchWidth', 'decodeWidth', 'renameWidth', 'dispatchWidth',
           'issueWidth', 'wbWidth', 'commitWidth')
 
 
-def configure_core(core):
-    """Apply the P2 values to one BaseO3CPU."""
+def configure_core(core, rename_width=8, issue_width=8):
+    """Apply the P2 values to one BaseO3CPU. rename_width / issue_width set
+    renameWidth / issueWidth only (default 8 = the P2 core; the other widths
+    stay 8)."""
     for name, value in SPEC['o3'].items():
         setattr(core, name, value)
     core.numROBEntries = 200
     for name in WIDTHS:
         setattr(core, name, 8)
+    core.renameWidth = rename_width
+    core.issueWidth = issue_width
     core.instQueues[0].numEntries = SPEC['iq_entries']
     core.instQueues[0].fuPool = FUPool(FUList=[
         FUDesc(count=unit['count'],

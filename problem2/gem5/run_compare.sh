@@ -39,6 +39,12 @@ THRESHOLD=74.5                  # GDVFS, Celsius (plan section 3, decided 2026-1
 LP=${LP:-0}
 C=$P/cmp; S=start
 [ "$LP" = 1 ] && { C=$P/cmp_lp; S=start_lp; }
+# RENAME_WIDTH=n: renameWidth of every core (default: unset = 8, unchanged).
+# CMP_DIR: output folder instead of cmp/ or cmp_lp/. SKIP_POST=1: stop after gem5.
+C=${CMP_DIR:-$C}
+RW=""; [ -n "${RENAME_WIDTH:-}" ] && RW="--rename-width $RENAME_WIDTH"
+# ISSUE_WIDTH=n: issueWidth of every core (default: unset = 8, unchanged).
+[ -n "${ISSUE_WIDTH:-}" ] && RW="$RW --issue-width $ISSUE_WIDTH"
 mkdir -p $C
 
 for run in "$@"; do
@@ -68,10 +74,11 @@ for run in "$@"; do
   esac
   (cd $GEM5 && /usr/bin/time -f "%e s %M KB" ${DRY:-} build/X86_P2/gem5.opt -d $out --stats-file=stats.txt.gz "$HERE/p2_fs.py" three restore \
      --workload $app --size simlarge --checkpoint $ck \
-     $timing --interval 5000000 --trace 100000 --trace-check $extra \
+     $timing --interval 5000000 --trace 100000 --trace-check $extra $RW \
      > $C/${app}_${pol}.log 2>&1; echo "rc=$?" >> $C/${app}_${pol}.log) &
 done
 wait
+[ "${SKIP_POST:-0}" = 1 ] && exit 0
 
 cd "$PROJ"
 if [ "$LP" = 1 ]; then
