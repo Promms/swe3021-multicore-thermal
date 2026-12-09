@@ -1,0 +1,23 @@
+canneal dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5
+blackscholes dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5
+bodytrack dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5
+dedup dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5
+fluidanimate dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5
+freqmine dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5
+streamcluster dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5
+swaptions dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5
+swaptions_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5
+swaptions_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855
+swaptions_w4 stockw4_model bound_dcl
+bodytrack_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5
+bodytrack_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855
+bodytrack_w4 stockw4_model bound_dcl
+blackscholes_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5
+blackscholes_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855
+blackscholes_w4 stockw4_model bound_dcl
+freqmine_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5
+freqmine_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855
+freqmine_w4 stockw4_model bound_dcl
+fluidanimate_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5
+fluidanimate_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855
+fluidanimate_w4 stockw4_model bound_dcl
