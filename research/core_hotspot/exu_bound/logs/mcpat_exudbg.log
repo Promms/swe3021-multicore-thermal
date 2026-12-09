@@ -1,0 +1,5 @@
+EXUDBG vdd 1.12 sckt 1.1296 F_sz_um 0.022 int_data_width 64 fp_data_width 64 phy_ireg_width 8 phy_freg_width 8
+EXUDBG heights_um int_rf 914.342 fp_rf 914.342 alu_fu 547.536 fpu_fu 1701.35 mul_fu 205.348 lsq 625.864 iw 187.92 fp_iw 334.276 rob 656.762
+EXUDBG len_um int_data 2087.74 int_tag 2932.42 mul_data 2293.09 mul_tag 3137.77 fp_data 2615.69 fp_tag 4232.59
+EXUDBG E_access_J int_data 8.65474e-11 (64 b, bit 1.19715e-12) int_tag 1.51955e-11 (8 b) mul_data 9.50601e-11 mul_tag 1.62595e-11 fp_data 1.08433e-10 (64 b) fp_tag 2.19328e-11
+EXUDBG FU alu n 4 pa 5.21636e-11 base 0.0775289 | fpu n 2 pa 1.56491e-10 base 0.232587 | mul n 1 pa 1.04327e-10 base 0.155058

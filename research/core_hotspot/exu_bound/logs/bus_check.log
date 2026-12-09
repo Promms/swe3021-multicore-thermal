@@ -1,0 +1,5 @@
+core 0 mcpat_bus 0.5849  dbg 0.5849  model 0.5849  L2 0.00157641
+core 1 mcpat_bus 0.5903  dbg 0.5903  model 0.5903  L2 0.000166706
+core 2 mcpat_bus 0.5908  dbg 0.5908  model 0.5907  L2 0.000488689
+core 3 mcpat_bus 0.5890  dbg 0.5890  model 0.5890  L2 0.00181304
+max |mcpat-model|/mcpat 2.9086225276202846e-05 max |mcpat-dbg|/mcpat 9.633845183855373e-07 max L2/bus 0.003078114123699088
