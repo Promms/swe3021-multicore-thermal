@@ -1,0 +1,156 @@
+{
+ "app": "canneal",
+ "records": [
+  0,
+  4104
+ ],
+ "time_s": 0.13669663669663537,
+ "p0_j": {
+  "ren": 6.909850949053427e-08,
+  "exu": 1.149257835498873
+ },
+ "groups_j": {
+  "ren": {
+   "core*/pipeline_duty_cycle": 0.020752579990636556,
+   "core*/rename_reads": 0.05997217907271801,
+   "core*/rename_writes": 0.006251674403499655,
+   "core*/fp_rename_reads": 0.036253359185106936,
+   "core*/fp_rename_writes": 0.003834958997018237
+  },
+  "exu": {
+   "core*/pipeline_duty_cycle": 0.020752821958424622,
+   "core*/ROB_reads": 0.07385552522433692,
+   "core*/ROB_writes": 0.09983264100824578,
+   "core*/inst_window_reads": 0.056308778860758225,
+   "core*/inst_window_writes": 0.004926159824850309,
+   "core*/inst_window_wakeup_accesses": 0.005355145150228723,
+   "core*/fp_inst_window_reads": 0.014427059617636833,
+   "core*/fp_inst_window_writes": 0.011554971619617995,
+   "core*/fp_inst_window_wakeup_accesses": 0.007144282289032383,
+   "core*/int_regfile_reads": 0.020443070933143334,
+   "core*/float_regfile_reads": 0.012885549987611059,
+   "core*/int_regfile_writes": 0.027599504755459987,
+   "core*/float_regfile_writes": 0.01577980663601586,
+   "core*/ialu_accesses": 0.0636825020039234,
+   "core*/fpu_accesses": 0.10295757218469759,
+   "core*/mul_accesses": 3.2208602666517684e-05,
+   "core*/cdb_alu_accesses": 0.10994714662365965,
+   "core*/cdb_mul_accesses": 3.0559359127521595e-05,
+   "core*/cdb_fpu_accesses": 0.0759383492498636
+  }
+ },
+ "per_core": {
+  "0": {
+   "total_instructions": 145132008.0,
+   "rename_reads": 128988220.0,
+   "rename_writes": 72638751.66550204,
+   "fp_rename_reads": 77727292.0,
+   "fp_rename_writes": 44418642.936727
+  },
+  "1": {
+   "total_instructions": 146801033.0,
+   "rename_reads": 130356757.0,
+   "rename_writes": 73407207.96545473,
+   "fp_rename_reads": 78942173.0,
+   "fp_rename_writes": 45092939.80870677
+  },
+  "2": {
+   "total_instructions": 127611818.0,
+   "rename_reads": 113376112.0,
+   "rename_writes": 63860374.627837695,
+   "fp_rename_reads": 68364627.0,
+   "fp_rename_writes": 39104009.93049075
+  },
+  "3": {
+   "total_instructions": 145269725.0,
+   "rename_reads": 129041215.0,
+   "rename_writes": 72666054.97803319,
+   "fp_rename_reads": 77926950.0,
+   "fp_rename_writes": 44569537.592058696
+  },
+  "4": {
+   "total_instructions": 144872949.0,
+   "rename_reads": 128633408.0,
+   "rename_writes": 72446679.91513662,
+   "fp_rename_reads": 77832273.0,
+   "fp_rename_writes": 44470827.664674655
+  },
+  "5": {
+   "total_instructions": 148618988.0,
+   "rename_reads": 131856889.0,
+   "rename_writes": 74303174.93211421,
+   "fp_rename_reads": 79964483.0,
+   "fp_rename_writes": 45643406.457671136
+  },
+  "6": {
+   "total_instructions": 148428065.0,
+   "rename_reads": 131798086.0,
+   "rename_writes": 74225201.1276304,
+   "fp_rename_reads": 79794682.0,
+   "fp_rename_writes": 45580723.584560916
+  },
+  "7": {
+   "total_instructions": 145110309.0,
+   "rename_reads": 128923154.0,
+   "rename_writes": 72588499.37707955,
+   "fp_rename_reads": 77848219.0,
+   "fp_rename_writes": 44507569.43014933
+  },
+  "8": {
+   "total_instructions": 144827497.0,
+   "rename_reads": 128690042.0,
+   "rename_writes": 72460933.4626953,
+   "fp_rename_reads": 77579970.0,
+   "fp_rename_writes": 44379414.6344274
+  },
+  "9": {
+   "total_instructions": 146808365.0,
+   "rename_reads": 130373992.0,
+   "rename_writes": 73412474.60488938,
+   "fp_rename_reads": 78924166.0,
+   "fp_rename_writes": 45086619.55952382
+  },
+  "10": {
+   "total_instructions": 148520384.0,
+   "rename_reads": 131900749.0,
+   "rename_writes": 74281366.73813784,
+   "fp_rename_reads": 79788200.0,
+   "fp_rename_writes": 45579528.166781105
+  },
+  "11": {
+   "total_instructions": 146730753.0,
+   "rename_reads": 130300882.0,
+   "rename_writes": 73371782.63742843,
+   "fp_rename_reads": 78775436.0,
+   "fp_rename_writes": 45026914.11760141
+  },
+  "12": {
+   "total_instructions": 145009400.0,
+   "rename_reads": 128777387.0,
+   "rename_writes": 72538345.95057781,
+   "fp_rename_reads": 77802563.0,
+   "fp_rename_writes": 44474165.92605101
+  },
+  "13": {
+   "total_instructions": 145002110.0,
+   "rename_reads": 128774837.0,
+   "rename_writes": 72514135.13567387,
+   "fp_rename_reads": 77771424.0,
+   "fp_rename_writes": 44467099.88687005
+  },
+  "14": {
+   "total_instructions": 147094215.0,
+   "rename_reads": 130592565.0,
+   "rename_writes": 73549302.06758633,
+   "fp_rename_reads": 79083414.0,
+   "fp_rename_writes": 45171013.12017833
+  },
+  "15": {
+   "total_instructions": 144857020.0,
+   "rename_reads": 128637913.0,
+   "rename_writes": 72456053.77498916,
+   "fp_rename_reads": 77765148.0,
+   "fp_rename_writes": 44440348.1133165
+  }
+ }
+}

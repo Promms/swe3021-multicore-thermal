@@ -1,0 +1,436 @@
+{
+ "mcpat": {
+  "blackscholes": {
+   "records": 10,
+   "exu_W_per_core": 2.3718027250000002,
+   "share": {
+    "int IQ": 0.022587250959077973,
+    "fp IQ": 0.07583413160974421,
+    "ROB": 0.13234860400331147,
+    "int RF": 0.027458455127162287,
+    "fp RF": 0.05690975589271974,
+    "int ALU": 0.08450172168092099,
+    "FPU": 0.2901027081626276,
+    "complex ALU": 0.0738527800620517,
+    "result bus": 0.21440887721806628
+   },
+   "scheduler_share": 0.23076997471406474,
+   "rf_share": 0.08436792403339533,
+   "sum_of_parts_vs_exu": 0.9780042847156822
+  },
+  "bodytrack": {
+   "records": 10,
+   "exu_W_per_core": 1.9177974562499998,
+   "share": {
+    "int IQ": 0.030733388252454044,
+    "fp IQ": 0.05265624311089186,
+    "ROB": 0.13036239088243395,
+    "int RF": 0.044766993425534224,
+    "fp RF": 0.040321304552472084,
+    "int ALU": 0.11835612476191074,
+    "FPU": 0.251025377930861,
+    "complex ALU": 0.09591304175555322,
+    "result bus": 0.21393763369035138
+   },
+   "scheduler_share": 0.21375203161525208,
+   "rf_share": 0.08508796834524951,
+   "sum_of_parts_vs_exu": 0.9780724983624626
+  },
+  "canneal": {
+   "records": 10,
+   "exu_W_per_core": 0.8313405812499999,
+   "share": {
+    "int IQ": 0.033693644797037264,
+    "fp IQ": 0.017045179430184354,
+    "ROB": 0.08809020901203601,
+    "int RF": 0.024286749784747142,
+    "fp RF": 0.014760645447936266,
+    "int ALU": 0.1374594744348648,
+    "FPU": 0.3689462320470598,
+    "complex ALU": 0.21069828834366186,
+    "result bus": 0.09448724891955947
+   },
+   "scheduler_share": 0.13882903120940365,
+   "rf_share": 0.0390466087781878,
+   "sum_of_parts_vs_exu": 0.9894676722170869
+  },
+  "dedup": {
+   "records": 10,
+   "exu_W_per_core": 1.46448676875,
+   "share": {
+    "int IQ": 0.05881842741554642,
+    "fp IQ": 0.0016412772776715464,
+    "ROB": 0.15514895311980945,
+    "int RF": 0.08005708218831935,
+    "fp RF": 0.0003837389101539466,
+    "int ALU": 0.17721404046655712,
+    "FPU": 0.1794731988083043,
+    "complex ALU": 0.11965916404254982,
+    "result bus": 0.2028450717865183
+   },
+   "scheduler_share": 0.21560868603443292,
+   "rf_share": 0.08044036449454435,
+   "sum_of_parts_vs_exu": 0.9752409540154302
+  },
+  "fluidanimate": {
+   "records": 10,
+   "exu_W_per_core": 1.7312451062499998,
+   "share": {
+    "int IQ": 0.034965679884936283,
+    "fp IQ": 0.049413865509229944,
+    "ROB": 0.13788242459183558,
+    "int RF": 0.04327622548039549,
+    "fp RF": 0.02985037750908877,
+    "int ALU": 0.1256436612959812,
+    "FPU": 0.25155771469202387,
+    "complex ALU": 0.10170831277115125,
+    "result bus": 0.20370816708842898
+   },
+   "scheduler_share": 0.22226196978744525,
+   "rf_share": 0.07312621407157263,
+   "sum_of_parts_vs_exu": 0.9780064288230713
+  },
+  "freqmine": {
+   "records": 10,
+   "exu_W_per_core": 2.0208521249999998,
+   "share": {
+    "int IQ": 0.07043705078123914,
+    "fp IQ": 0.0,
+    "ROB": 0.1868304410200227,
+    "int RF": 0.09562604067331251,
+    "fp RF": 1.611632023792934e-07,
+    "int ALU": 0.17321506453620403,
+    "FPU": 0.1300095126950469,
+    "complex ALU": 0.08831496948347967,
+    "result bus": 0.22580967236778896
+   },
+   "scheduler_share": 0.25726750355372985,
+   "rf_share": 0.09562588789122808,
+   "sum_of_parts_vs_exu": 0.9702429127202962
+  },
+  "streamcluster": {
+   "records": 10,
+   "exu_W_per_core": 2.1038793750000004,
+   "share": {
+    "int IQ": 0.02888667452714583,
+    "fp IQ": 0.07712723680382698,
+    "ROB": 0.1359121497875799,
+    "int RF": 0.032380127247076604,
+    "fp RF": 0.048805105593922184,
+    "int ALU": 0.08934624638354088,
+    "FPU": 0.2828464262595853,
+    "complex ALU": 0.0832664509342414,
+    "result bus": 0.1989087688309126
+   },
+   "scheduler_share": 0.24192606990598017,
+   "rf_share": 0.08118493218034423,
+   "sum_of_parts_vs_exu": 0.9774791863678317
+  },
+  "swaptions": {
+   "records": 10,
+   "exu_W_per_core": 2.4313176875000004,
+   "share": {
+    "int IQ": 0.04131385416699066,
+    "fp IQ": 0.04680169444125758,
+    "ROB": 0.15521132663581627,
+    "int RF": 0.05788631027443631,
+    "fp RF": 0.03489673823604345,
+    "int ALU": 0.1302190656234429,
+    "FPU": 0.2009976226111751,
+    "complex ALU": 0.07379380928803446,
+    "result bus": 0.23284678989528387
+   },
+   "scheduler_share": 0.24332684259715848,
+   "rf_share": 0.09278277933804564,
+   "sum_of_parts_vs_exu": 0.9739672111724805
+  }
+ },
+ "model": {
+  "blackscholes": {
+   "exu_W_per_core": 2.370129821939581,
+   "share": {
+    "int IQ wakeup": 0.0028568736189488117,
+    "int IQ read (issue)": 0.017374013863270577,
+    "int IQ write (dispatch)": 0.0023098591449734226,
+    "fp IQ wakeup": 0.015961701095794176,
+    "fp IQ read (issue)": 0.03460896572491347,
+    "fp IQ write (dispatch)": 0.02516492856346937,
+    "ROB": 0.13209720676253026,
+    "int RF read": 0.011000794815639857,
+    "int RF write": 0.01642150421895197,
+    "fp RF read": 0.02287881713018754,
+    "fp RF write": 0.03409260367347675,
+    "int ALU": 0.04751739538256178,
+    "FPU": 0.17954370390776153,
+    "complex ALU": 3.848877322672643e-06,
+    "result bus": 0.2144678501575061,
+    "pipeline regs (1/5 share)": 0.021998997048181684,
+    "constant P0": 0.22170093601451
+   }
+  },
+  "bodytrack": {
+   "exu_W_per_core": 2.054039967247387,
+   "share": {
+    "int IQ wakeup": 0.004793237238424249,
+    "int IQ read (issue)": 0.023150995951314802,
+    "int IQ write (dispatch)": 0.00383270886587867,
+    "fp IQ wakeup": 0.010971114489215833,
+    "fp IQ read (issue)": 0.025484653545078003,
+    "fp IQ write (dispatch)": 0.017131966895386902,
+    "ROB": 0.13423890968523003,
+    "int RF read": 0.020372723050096776,
+    "int RF write": 0.025892300246913413,
+    "fp RF read": 0.017824791091579074,
+    "fp RF write": 0.023091418530815467,
+    "int ALU": 0.07497210948368148,
+    "FPU": 0.1155823066000385,
+    "complex ALU": 0.004947013858698569,
+    "result bus": 0.2193821991325913,
+    "pipeline regs (1/5 share)": 0.022513744291994525,
+    "constant P0": 0.2558178070430625
+   }
+  },
+  "canneal": {
+   "exu_W_per_core": 0.8562351718390284,
+   "share": {
+    "int IQ wakeup": 0.0028595676241934885,
+    "int IQ read (issue)": 0.030068047918592397,
+    "int IQ write (dispatch)": 0.002630495859882146,
+    "fp IQ wakeup": 0.0038149401666439206,
+    "fp IQ read (issue)": 0.007703834618402739,
+    "fp IQ write (dispatch)": 0.006170182472182467,
+    "ROB": 0.0927468897538691,
+    "int RF read": 0.010916294916303219,
+    "int RF write": 0.014737723820448963,
+    "fp RF read": 0.0068806914716262385,
+    "fp RF write": 0.008426181346449077,
+    "int ALU": 0.034005506078631405,
+    "FPU": 0.05497780766453185,
+    "complex ALU": 1.719891334817549e-05,
+    "result bus": 0.0992764000688851,
+    "pipeline regs (1/5 share)": 0.011081697343054859,
+    "constant P0": 0.6136865399629549
+   }
+  },
+  "dedup": {
+   "exu_W_per_core": 1.3079307738424577,
+   "share": {
+    "int IQ wakeup": 0.00850568388546025,
+    "int IQ read (issue)": 0.03909309980607389,
+    "int IQ write (dispatch)": 0.007759035895226571,
+    "fp IQ wakeup": 0.0003950276276296701,
+    "fp IQ read (issue)": 0.001073812508430525,
+    "fp IQ write (dispatch)": 0.0009543748574080799,
+    "ROB": 0.14569785046120134,
+    "int RF read": 0.03185390565506343,
+    "int RF write": 0.042297933124272706,
+    "fp RF read": 0.00030031826051582917,
+    "fp RF write": 0.0002756205945061536,
+    "int ALU": 0.10872732594121547,
+    "FPU": 0.00013033974863806182,
+    "complex ALU": 0.00010570415200142694,
+    "result bus": 0.18791297107520263,
+    "pipeline regs (1/5 share)": 0.023167905011334484,
+    "constant P0": 0.4017490913958194
+   }
+  },
+  "fluidanimate": {
+   "exu_W_per_core": 1.6795271232397315,
+   "share": {
+    "int IQ wakeup": 0.005070027191352887,
+    "int IQ read (issue)": 0.02465125159429411,
+    "int IQ write (dispatch)": 0.00474087071215515,
+    "fp IQ wakeup": 0.009108531990314521,
+    "fp IQ read (issue)": 0.023514503193424522,
+    "fp IQ write (dispatch)": 0.0156291883785948,
+    "ROB": 0.13544394164640736,
+    "int RF read": 0.017551400579400744,
+    "int RF write": 0.02534265231619384,
+    "fp RF read": 0.009549646612805007,
+    "fp RF write": 0.019747442392113325,
+    "int ALU": 0.07469779305918862,
+    "FPU": 0.09806328915330141,
+    "complex ALU": 0.0005198913652960917,
+    "result bus": 0.20178667315311963,
+    "pipeline regs (1/5 share)": 0.02172102457369763,
+    "constant P0": 0.3128618720883403
+   }
+  },
+  "freqmine": {
+   "exu_W_per_core": 2.021209911659852,
+   "share": {
+    "int IQ wakeup": 0.011135793534811712,
+    "int IQ read (issue)": 0.049404731545811924,
+    "int IQ write (dispatch)": 0.009905451028782744,
+    "fp IQ wakeup": 0.0,
+    "fp IQ read (issue)": 0.0,
+    "fp IQ write (dispatch)": 0.0,
+    "ROB": 0.1866761524425458,
+    "int RF read": 0.03959509363915312,
+    "int RF write": 0.05630638291919671,
+    "fp RF read": 0.0,
+    "fp RF write": 0.0,
+    "int ALU": 0.1297985906197844,
+    "FPU": 0.0,
+    "complex ALU": 0.0016899686036803503,
+    "result bus": 0.22569928770130115,
+    "pipeline regs (1/5 share)": 0.029815550124018524,
+    "constant P0": 0.25997299784091343
+   }
+  },
+  "streamcluster": {
+   "exu_W_per_core": 2.210199499989333,
+   "share": {
+    "int IQ wakeup": 0.0032963512612053402,
+    "int IQ read (issue)": 0.020158301160647717,
+    "int IQ write (dispatch)": 0.0027273314052097546,
+    "fp IQ wakeup": 0.015004953652410004,
+    "fp IQ read (issue)": 0.045880466861314154,
+    "fp IQ write (dispatch)": 0.022611554307101874,
+    "ROB": 0.13454764415695747,
+    "int RF read": 0.014849368250862062,
+    "int RF write": 0.014859427265322998,
+    "fp RF read": 0.01889156421610364,
+    "fp RF write": 0.03391202592355482,
+    "int ALU": 0.04252927340547088,
+    "FPU": 0.17096612497987962,
+    "complex ALU": 1.4455041577560095e-05,
+    "result bus": 0.199539415641283,
+    "pipeline regs (1/5 share)": 0.022468498025247814,
+    "constant P0": 0.23774324444585127
+   }
+  },
+  "swaptions": {
+   "exu_W_per_core": 2.4301046720505277,
+   "share": {
+    "int IQ wakeup": 0.006455349999708302,
+    "int IQ read (issue)": 0.02990417945570098,
+    "int IQ write (dispatch)": 0.005060216542143299,
+    "fp IQ wakeup": 0.010115904722446053,
+    "fp IQ read (issue)": 0.020552464649614653,
+    "fp IQ write (dispatch)": 0.01585612591440555,
+    "ROB": 0.15520955003511927,
+    "int RF read": 0.024290625874827106,
+    "int RF write": 0.03380846448916627,
+    "fp RF read": 0.013754704425568635,
+    "fp RF write": 0.02096982158335134,
+    "int ALU": 0.09434151997822211,
+    "FPU": 0.09255902759232387,
+    "complex ALU": 0.001896560690892596,
+    "result bus": 0.23294775616930383,
+    "pipeline regs (1/5 share)": 0.02604835881193457,
+    "constant P0": 0.2162293690652715
+   }
+  }
+ },
+ "model_ren": {
+  "blackscholes": {
+   "ren_W_per_core": 0.2994446865696393,
+   "share": {
+    "RAT read incl. DCL (int)": 0.23402856572401223,
+    "RAT read incl. DCL (fp)": 0.5032456426663706,
+    "RAT write / free list": 0.08860380863376664,
+    "pipeline regs (1/5 share)": 0.17412187747055538
+   }
+  },
+  "bodytrack": {
+   "ren_W_per_core": 0.2855289479548058,
+   "share": {
+    "RAT read incl. DCL (int)": 0.40329664417516004,
+    "RAT read incl. DCL (fp)": 0.3566788193996197,
+    "RAT write / free list": 0.07806679683923894,
+    "pipeline regs (1/5 share)": 0.1619576289387063
+   }
+  },
+  "canneal": {
+   "ren_W_per_core": 0.058096171849073217,
+   "share": {
+    "RAT read incl. DCL (int)": 0.4719809835634873,
+    "RAT read incl. DCL (fp)": 0.28531389704749094,
+    "RAT write / free list": 0.07938179380556225,
+    "pipeline regs (1/5 share)": 0.16332278177826554
+   }
+  },
+  "dedup": {
+   "ren_W_per_core": 0.16901363195131483,
+   "share": {
+    "RAT read incl. DCL (int)": 0.7361475259196281,
+    "RAT read incl. DCL (fp)": 0.006678681863865884,
+    "RAT write / free list": 0.07788828804618575,
+    "pipeline regs (1/5 share)": 0.17928531724456975
+   }
+  },
+  "fluidanimate": {
+   "ren_W_per_core": 0.18796550006833826,
+   "share": {
+    "RAT read incl. DCL (int)": 0.4617623554669912,
+    "RAT read incl. DCL (fp)": 0.24982267314206652,
+    "RAT write / free list": 0.0943333120196246,
+    "pipeline regs (1/5 share)": 0.19408149129260122
+   }
+  },
+  "freqmine": {
+   "ren_W_per_core": 0.3257292232502347,
+   "share": {
+    "RAT read incl. DCL (int)": 0.7304611205063677,
+    "RAT read incl. DCL (fp)": 0.0,
+    "RAT write / free list": 0.08452995158390762,
+    "pipeline regs (1/5 share)": 0.18500883091812015
+   }
+  },
+  "streamcluster": {
+   "ren_W_per_core": 0.2742350514630592,
+   "share": {
+    "RAT read incl. DCL (int)": 0.31883872001170344,
+    "RAT read incl. DCL (fp)": 0.4139119196275722,
+    "RAT write / free list": 0.08616632440604978,
+    "pipeline regs (1/5 share)": 0.18108292075058305
+   }
+  },
+  "swaptions": {
+   "ren_W_per_core": 0.34766495433968825,
+   "share": {
+    "RAT read incl. DCL (int)": 0.46577477937468875,
+    "RAT read incl. DCL (fp)": 0.2679265147954398,
+    "RAT write / free list": 0.08422820605393157,
+    "pipeline regs (1/5 share)": 0.18207040890396775
+   }
+  }
+ },
+ "mcpat_mean": {
+  "int IQ": 0.040179496348053456,
+  "fp IQ": 0.04006495352285081,
+  "ROB": 0.14022331238160568,
+  "int RF": 0.050717248025122987,
+  "fp RF": 0.028240978413192352,
+  "int ALU": 0.12949442489792784,
+  "FPU": 0.24436984915083548,
+  "complex ALU": 0.10590085208509042,
+  "result bus": 0.19836902872461373
+ },
+ "model_mean": {
+  "int IQ wakeup": 0.00562161054426313,
+  "int IQ read (issue)": 0.0292255776619633,
+  "int IQ write (dispatch)": 0.00487074618178147,
+  "fp IQ wakeup": 0.008171521718056773,
+  "fp IQ read (issue)": 0.01985233763764726,
+  "fp IQ write (dispatch)": 0.012939790173568631,
+  "ROB": 0.13958226811798258,
+  "int RF read": 0.02130377584766829,
+  "int RF write": 0.02870829855005836,
+  "fp RF read": 0.011260066651048246,
+  "fp RF write": 0.01756438925553337,
+  "int ALU": 0.07582368924359452,
+  "FPU": 0.08897782495580936,
+  "complex ALU": 0.0011493301878521803,
+  "result bus": 0.1976265691373991,
+  "pipeline regs (1/5 share)": 0.022351971903683012,
+  "constant P0": 0.3149702322320904
+ },
+ "model_ren_mean": {
+  "RAT read incl. DCL (int)": 0.47778633684275484,
+  "RAT read incl. DCL (fp)": 0.2604472685678032,
+  "RAT write / free list": 0.08414981017353339,
+  "pipeline regs (1/5 share)": 0.17761640716217114
+ }
+}
