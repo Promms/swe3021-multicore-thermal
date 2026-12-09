@@ -1,0 +1,32 @@
+canneal combo1 --ucut ialu=0.1248 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json
+canneal combo2 --ucut ialu=0.1248,bus=0.2950 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json
+canneal acc_combo1 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut ialu=0.1248 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json
+canneal acc_combo2 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut ialu=0.1248,bus=0.2950 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json
+blackscholes combo1 --ucut ialu=0.2813 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json
+blackscholes combo2 --ucut ialu=0.2813,bus=0.2936 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json
+bodytrack combo1 --ucut ialu=0.3187 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json
+bodytrack combo2 --ucut ialu=0.3187,bus=0.2952 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json
+dedup combo1 --ucut ialu=0.3094 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json
+dedup combo2 --ucut ialu=0.3094,bus=0.2977 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json
+fluidanimate combo1 --ucut ialu=0.2945 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json
+fluidanimate combo2 --ucut ialu=0.2945,bus=0.2954 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json
+freqmine combo1 --ucut ialu=0.3749 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json
+freqmine combo2 --ucut ialu=0.3749,bus=0.2977 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json
+streamcluster combo1 --ucut ialu=0.2588 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json
+streamcluster combo2 --ucut ialu=0.2588,bus=0.2935 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json
+swaptions combo1 --ucut ialu=0.3618 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json
+swaptions combo2 --ucut ialu=0.3618,bus=0.2958 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json
+blackscholes acc_combo1 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut ialu=0.2813 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json
+blackscholes acc_combo2 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut ialu=0.2813,bus=0.2936 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json
+bodytrack acc_combo1 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut ialu=0.3187 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json
+bodytrack acc_combo2 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut ialu=0.3187,bus=0.2952 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json
+dedup acc_combo1 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut ialu=0.3094 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json
+dedup acc_combo2 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut ialu=0.3094,bus=0.2977 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json
+fluidanimate acc_combo1 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut ialu=0.2945 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json
+fluidanimate acc_combo2 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut ialu=0.2945,bus=0.2954 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json
+freqmine acc_combo1 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut ialu=0.3749 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json
+freqmine acc_combo2 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut ialu=0.3749,bus=0.2977 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json
+streamcluster acc_combo1 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut ialu=0.2588 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json
+streamcluster acc_combo2 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut ialu=0.2588,bus=0.2935 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json
+swaptions acc_combo1 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut ialu=0.3618 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json
+swaptions acc_combo2 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut ialu=0.3618,bus=0.2958 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json

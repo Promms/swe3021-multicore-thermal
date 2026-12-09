@@ -1,0 +1,224 @@
+canneal fpu25 --ucut fpu=0.25
+canneal acc_fpu25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut fpu=0.25
+canneal fpu50 --ucut fpu=0.5
+canneal acc_fpu50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut fpu=0.5
+canneal bus25 --ucut bus=0.25
+canneal acc_bus25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut bus=0.25
+canneal bus50 --ucut bus=0.5
+canneal acc_bus50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut bus=0.5
+canneal rob25 --ucut rob=0.25
+canneal acc_rob25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut rob=0.25
+canneal rob50 --ucut rob=0.5
+canneal acc_rob50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut rob=0.5
+canneal ialu25 --ucut ialu=0.25
+canneal acc_ialu25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut ialu=0.25
+canneal ialu50 --ucut ialu=0.5
+canneal acc_ialu50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut ialu=0.5
+canneal mul25 --ucut mul=0.25
+canneal acc_mul25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut mul=0.25
+canneal mul50 --ucut mul=0.5
+canneal acc_mul50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut mul=0.5
+canneal iq25 --ucut iq=0.25
+canneal acc_iq25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut iq=0.25
+canneal iq50 --ucut iq=0.5
+canneal acc_iq50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut iq=0.5
+canneal rf25 --ucut rf=0.25
+canneal acc_rf25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut rf=0.25
+canneal rf50 --ucut rf=0.5
+canneal acc_rf50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut rf=0.5
+blackscholes fpu25 --ucut fpu=0.25
+blackscholes acc_fpu25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut fpu=0.25
+blackscholes fpu50 --ucut fpu=0.5
+blackscholes acc_fpu50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut fpu=0.5
+blackscholes bus25 --ucut bus=0.25
+blackscholes acc_bus25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut bus=0.25
+blackscholes bus50 --ucut bus=0.5
+blackscholes acc_bus50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut bus=0.5
+blackscholes rob25 --ucut rob=0.25
+blackscholes acc_rob25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut rob=0.25
+blackscholes rob50 --ucut rob=0.5
+blackscholes acc_rob50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut rob=0.5
+blackscholes ialu25 --ucut ialu=0.25
+blackscholes acc_ialu25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut ialu=0.25
+blackscholes ialu50 --ucut ialu=0.5
+blackscholes acc_ialu50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut ialu=0.5
+blackscholes mul25 --ucut mul=0.25
+blackscholes acc_mul25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut mul=0.25
+blackscholes mul50 --ucut mul=0.5
+blackscholes acc_mul50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut mul=0.5
+blackscholes iq25 --ucut iq=0.25
+blackscholes acc_iq25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut iq=0.25
+blackscholes iq50 --ucut iq=0.5
+blackscholes acc_iq50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut iq=0.5
+blackscholes rf25 --ucut rf=0.25
+blackscholes acc_rf25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut rf=0.25
+blackscholes rf50 --ucut rf=0.5
+blackscholes acc_rf50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut rf=0.5
+bodytrack fpu25 --ucut fpu=0.25
+bodytrack acc_fpu25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut fpu=0.25
+bodytrack fpu50 --ucut fpu=0.5
+bodytrack acc_fpu50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut fpu=0.5
+bodytrack bus25 --ucut bus=0.25
+bodytrack acc_bus25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut bus=0.25
+bodytrack bus50 --ucut bus=0.5
+bodytrack acc_bus50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut bus=0.5
+bodytrack rob25 --ucut rob=0.25
+bodytrack acc_rob25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut rob=0.25
+bodytrack rob50 --ucut rob=0.5
+bodytrack acc_rob50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut rob=0.5
+bodytrack ialu25 --ucut ialu=0.25
+bodytrack acc_ialu25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut ialu=0.25
+bodytrack ialu50 --ucut ialu=0.5
+bodytrack acc_ialu50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut ialu=0.5
+bodytrack mul25 --ucut mul=0.25
+bodytrack acc_mul25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut mul=0.25
+bodytrack mul50 --ucut mul=0.5
+bodytrack acc_mul50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut mul=0.5
+bodytrack iq25 --ucut iq=0.25
+bodytrack acc_iq25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut iq=0.25
+bodytrack iq50 --ucut iq=0.5
+bodytrack acc_iq50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut iq=0.5
+bodytrack rf25 --ucut rf=0.25
+bodytrack acc_rf25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut rf=0.25
+bodytrack rf50 --ucut rf=0.5
+bodytrack acc_rf50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut rf=0.5
+dedup fpu25 --ucut fpu=0.25
+dedup acc_fpu25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut fpu=0.25
+dedup fpu50 --ucut fpu=0.5
+dedup acc_fpu50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut fpu=0.5
+dedup bus25 --ucut bus=0.25
+dedup acc_bus25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut bus=0.25
+dedup bus50 --ucut bus=0.5
+dedup acc_bus50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut bus=0.5
+dedup rob25 --ucut rob=0.25
+dedup acc_rob25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut rob=0.25
+dedup rob50 --ucut rob=0.5
+dedup acc_rob50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut rob=0.5
+dedup ialu25 --ucut ialu=0.25
+dedup acc_ialu25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut ialu=0.25
+dedup ialu50 --ucut ialu=0.5
+dedup acc_ialu50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut ialu=0.5
+dedup mul25 --ucut mul=0.25
+dedup acc_mul25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut mul=0.25
+dedup mul50 --ucut mul=0.5
+dedup acc_mul50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut mul=0.5
+dedup iq25 --ucut iq=0.25
+dedup acc_iq25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut iq=0.25
+dedup iq50 --ucut iq=0.5
+dedup acc_iq50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut iq=0.5
+dedup rf25 --ucut rf=0.25
+dedup acc_rf25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut rf=0.25
+dedup rf50 --ucut rf=0.5
+dedup acc_rf50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut rf=0.5
+fluidanimate fpu25 --ucut fpu=0.25
+fluidanimate acc_fpu25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut fpu=0.25
+fluidanimate fpu50 --ucut fpu=0.5
+fluidanimate acc_fpu50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut fpu=0.5
+fluidanimate bus25 --ucut bus=0.25
+fluidanimate acc_bus25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut bus=0.25
+fluidanimate bus50 --ucut bus=0.5
+fluidanimate acc_bus50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut bus=0.5
+fluidanimate rob25 --ucut rob=0.25
+fluidanimate acc_rob25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut rob=0.25
+fluidanimate rob50 --ucut rob=0.5
+fluidanimate acc_rob50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut rob=0.5
+fluidanimate ialu25 --ucut ialu=0.25
+fluidanimate acc_ialu25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut ialu=0.25
+fluidanimate ialu50 --ucut ialu=0.5
+fluidanimate acc_ialu50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut ialu=0.5
+fluidanimate mul25 --ucut mul=0.25
+fluidanimate acc_mul25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut mul=0.25
+fluidanimate mul50 --ucut mul=0.5
+fluidanimate acc_mul50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut mul=0.5
+fluidanimate iq25 --ucut iq=0.25
+fluidanimate acc_iq25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut iq=0.25
+fluidanimate iq50 --ucut iq=0.5
+fluidanimate acc_iq50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut iq=0.5
+fluidanimate rf25 --ucut rf=0.25
+fluidanimate acc_rf25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut rf=0.25
+fluidanimate rf50 --ucut rf=0.5
+fluidanimate acc_rf50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut rf=0.5
+freqmine fpu25 --ucut fpu=0.25
+freqmine acc_fpu25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut fpu=0.25
+freqmine fpu50 --ucut fpu=0.5
+freqmine acc_fpu50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut fpu=0.5
+freqmine bus25 --ucut bus=0.25
+freqmine acc_bus25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut bus=0.25
+freqmine bus50 --ucut bus=0.5
+freqmine acc_bus50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut bus=0.5
+freqmine rob25 --ucut rob=0.25
+freqmine acc_rob25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut rob=0.25
+freqmine rob50 --ucut rob=0.5
+freqmine acc_rob50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut rob=0.5
+freqmine ialu25 --ucut ialu=0.25
+freqmine acc_ialu25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut ialu=0.25
+freqmine ialu50 --ucut ialu=0.5
+freqmine acc_ialu50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut ialu=0.5
+freqmine mul25 --ucut mul=0.25
+freqmine acc_mul25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut mul=0.25
+freqmine mul50 --ucut mul=0.5
+freqmine acc_mul50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut mul=0.5
+freqmine iq25 --ucut iq=0.25
+freqmine acc_iq25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut iq=0.25
+freqmine iq50 --ucut iq=0.5
+freqmine acc_iq50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut iq=0.5
+freqmine rf25 --ucut rf=0.25
+freqmine acc_rf25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut rf=0.25
+freqmine rf50 --ucut rf=0.5
+freqmine acc_rf50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut rf=0.5
+streamcluster fpu25 --ucut fpu=0.25
+streamcluster acc_fpu25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut fpu=0.25
+streamcluster fpu50 --ucut fpu=0.5
+streamcluster acc_fpu50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut fpu=0.5
+streamcluster bus25 --ucut bus=0.25
+streamcluster acc_bus25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut bus=0.25
+streamcluster bus50 --ucut bus=0.5
+streamcluster acc_bus50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut bus=0.5
+streamcluster rob25 --ucut rob=0.25
+streamcluster acc_rob25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut rob=0.25
+streamcluster rob50 --ucut rob=0.5
+streamcluster acc_rob50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut rob=0.5
+streamcluster ialu25 --ucut ialu=0.25
+streamcluster acc_ialu25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut ialu=0.25
+streamcluster ialu50 --ucut ialu=0.5
+streamcluster acc_ialu50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut ialu=0.5
+streamcluster mul25 --ucut mul=0.25
+streamcluster acc_mul25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut mul=0.25
+streamcluster mul50 --ucut mul=0.5
+streamcluster acc_mul50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut mul=0.5
+streamcluster iq25 --ucut iq=0.25
+streamcluster acc_iq25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut iq=0.25
+streamcluster iq50 --ucut iq=0.5
+streamcluster acc_iq50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut iq=0.5
+streamcluster rf25 --ucut rf=0.25
+streamcluster acc_rf25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut rf=0.25
+streamcluster rf50 --ucut rf=0.5
+streamcluster acc_rf50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut rf=0.5
+swaptions fpu25 --ucut fpu=0.25
+swaptions acc_fpu25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut fpu=0.25
+swaptions fpu50 --ucut fpu=0.5
+swaptions acc_fpu50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut fpu=0.5
+swaptions bus25 --ucut bus=0.25
+swaptions acc_bus25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut bus=0.25
+swaptions bus50 --ucut bus=0.5
+swaptions acc_bus50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut bus=0.5
+swaptions rob25 --ucut rob=0.25
+swaptions acc_rob25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut rob=0.25
+swaptions rob50 --ucut rob=0.5
+swaptions acc_rob50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut rob=0.5
+swaptions ialu25 --ucut ialu=0.25
+swaptions acc_ialu25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut ialu=0.25
+swaptions ialu50 --ucut ialu=0.5
+swaptions acc_ialu50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut ialu=0.5
+swaptions mul25 --ucut mul=0.25
+swaptions acc_mul25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut mul=0.25
+swaptions mul50 --ucut mul=0.5
+swaptions acc_mul50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut mul=0.5
+swaptions iq25 --ucut iq=0.25
+swaptions acc_iq25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut iq=0.25
+swaptions iq50 --ucut iq=0.5
+swaptions acc_iq50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut iq=0.5
+swaptions rf25 --ucut rf=0.25
+swaptions acc_rf25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut rf=0.25
+swaptions rf50 --ucut rf=0.5
+swaptions acc_rf50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut rf=0.5

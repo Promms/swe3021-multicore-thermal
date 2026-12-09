@@ -1,0 +1,16 @@
+canneal lsu25 --cut-part lsu=0.25
+canneal acc_lsu25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --cut-part lsu=0.25
+canneal noc25 --cut-noc 0.25
+canneal acc_noc25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --cut-noc 0.25
+canneal lsu50 --cut-part lsu=0.5
+canneal acc_lsu50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --cut-part lsu=0.5
+canneal noc50 --cut-noc 0.5
+canneal acc_noc50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --cut-noc 0.5
+freqmine lsu25 --cut-part lsu=0.25
+freqmine acc_lsu25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --cut-part lsu=0.25
+freqmine noc25 --cut-noc 0.25
+freqmine acc_noc25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --cut-noc 0.25
+freqmine lsu50 --cut-part lsu=0.5
+freqmine acc_lsu50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --cut-part lsu=0.5
+freqmine noc50 --cut-noc 0.5
+freqmine acc_noc50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --cut-noc 0.5

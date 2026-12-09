@@ -1,0 +1,321 @@
+2026-12-09T16:35:20+09:00 blackscholes base  :: CONVERGED 7 75.40 s 128056 KB 
+2026-12-09T16:35:20+09:00 blackscholes acc --acct bus=0.5,fpu=0.7995 :: CONVERGED 7 75.76 s 128220 KB 
+2026-12-09T16:36:08+09:00 bodytrack base  :: CONVERGED 7 48.13 s 89304 KB 
+2026-12-09T16:36:36+09:00 blackscholes acclo --acct bus=0.175,fpu=0.7995 :: CONVERGED 7 76.30 s 128288 KB 
+2026-12-09T16:36:50+09:00 bodytrack acc --acct bus=0.5,fpu=0.9138 :: CONVERGED 6 41.42 s 89132 KB 
+2026-12-09T16:37:18+09:00 bodytrack acclo --acct bus=0.175,fpu=0.9138 :: CONVERGED 6 41.94 s 88152 KB 
+2026-12-09T16:37:27+09:00 canneal base  :: CONVERGED 5 202.83 s 409588 KB 
+2026-12-09T16:37:27+09:00 canneal acclo --acct bus=0.175,fpu=0.5227 :: CONVERGED 5 202.91 s 409660 KB 
+2026-12-09T16:37:28+09:00 canneal acc --acct bus=0.5,fpu=0.5227 :: CONVERGED 5 202.98 s 409688 KB 
+2026-12-09T16:37:55+09:00 dedup base  :: CONVERGED 5 65.45 s 141936 KB 
+2026-12-09T16:38:23+09:00 fluidanimate acc --acct bus=0.5,fpu=0.9968 :: CONVERGED 5 55.42 s 123388 KB 
+2026-12-09T16:38:23+09:00 dedup acc --acct bus=0.5,fpu=0.5712 :: CONVERGED 5 65.17 s 141848 KB 
+2026-12-09T16:38:32+09:00 fluidanimate base  :: CONVERGED 6 64.39 s 123860 KB 
+2026-12-09T16:38:32+09:00 dedup acclo --acct bus=0.175,fpu=0.5712 :: CONVERGED 5 64.94 s 142060 KB 
+2026-12-09T16:40:16+09:00 bodytrack acc --acct bus=0.5,fpu=0.9138,rob=0.5515 :: CONVERGED 6 41.52 s 88388 KB 
+2026-12-09T16:40:50+09:00 blackscholes acc --acct bus=0.5,fpu=0.7995,rob=0.5388 :: CONVERGED 7 75.53 s 129232 KB 
+2026-12-09T16:40:50+09:00 blackscholes acclo --acct bus=0.175,fpu=0.7995,rob=0.5388 :: CONVERGED 7 75.53 s 128292 KB 
+2026-12-09T16:40:58+09:00 bodytrack acclo --acct bus=0.175,fpu=0.9138,rob=0.5515 :: CONVERGED 6 41.53 s 88384 KB 
+2026-12-09T16:41:53+09:00 fluidanimate acc --acct bus=0.5,fpu=0.9968,rob=0.5354 :: CONVERGED 5 55.86 s 123048 KB 
+2026-12-09T16:41:55+09:00 dedup acc --acct bus=0.5,fpu=0.5712,rob=0.5425 :: CONVERGED 5 65.25 s 141076 KB 
+2026-12-09T16:41:55+09:00 dedup acclo --acct bus=0.175,fpu=0.5712,rob=0.5425 :: CONVERGED 5 65.34 s 142132 KB 
+2026-12-09T16:42:33+09:00 freqmine base  :: CONVERGED 7 37.51 s 75132 KB 
+2026-12-09T16:42:33+09:00 freqmine acc --acct bus=0.5,fpu=1.0000,rob=0.5485 :: CONVERGED 7 37.53 s 75224 KB 
+2026-12-09T16:42:48+09:00 fluidanimate acclo --acct bus=0.175,fpu=0.9968,rob=0.5354 :: CONVERGED 5 54.28 s 123188 KB 
+2026-12-09T16:42:58+09:00 canneal acc --acct bus=0.5,fpu=0.5227,rob=0.4013 :: CONVERGED 5 202.95 s 409436 KB 
+2026-12-09T16:42:58+09:00 canneal acclo --acct bus=0.175,fpu=0.5227,rob=0.4013 :: CONVERGED 5 203.08 s 409624 KB 
+2026-12-09T16:43:11+09:00 freqmine acclo --acct bus=0.175,fpu=1.0000,rob=0.5485 :: CONVERGED 7 37.75 s 75180 KB 
+2026-12-09T16:43:30+09:00 streamcluster base  :: CONVERGED 7 57.37 s 102024 KB 
+2026-12-09T16:43:45+09:00 streamcluster acc --acct bus=0.5,fpu=0.9977,rob=0.5351 :: CONVERGED 7 56.95 s 103160 KB 
+2026-12-09T16:43:51+09:00 swaptions base  :: CONVERGED 7 53.63 s 98108 KB 
+2026-12-09T16:43:54+09:00 streamcluster acclo --acct bus=0.175,fpu=0.9977,rob=0.5351 :: CONVERGED 7 56.18 s 102216 KB 
+2026-12-09T16:44:05+09:00 swaptions acc --acct bus=0.5,fpu=0.8752,rob=0.5508 :: CONVERGED 7 54.61 s 98848 KB 
+2026-12-09T16:44:24+09:00 swaptions acclo --acct bus=0.175,fpu=0.8752,rob=0.5508 :: CONVERGED 7 53.50 s 97964 KB 
+2026-12-09T16:47:07+09:00 canneal lsu25 --cut-part lsu=0.25 :: CONVERGED 5 202.15 s 409656 KB 
+2026-12-09T16:47:14+09:00 canneal acc_lsu25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --cut-part lsu=0.25 :: CONVERGED 5 202.60 s 409428 KB 
+2026-12-09T16:47:17+09:00 canneal noc25 --cut-noc 0.25 :: CONVERGED 5 203.33 s 409600 KB 
+2026-12-09T16:47:28+09:00 canneal acc_noc25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --cut-noc 0.25 :: CONVERGED 5 202.71 s 406656 KB 
+2026-12-09T16:47:46+09:00 canneal lsu50 --cut-part lsu=0.5 :: CONVERGED 5 202.34 s 409804 KB 
+2026-12-09T16:48:05+09:00 freqmine lsu25 --cut-part lsu=0.25 :: CONVERGED 7 37.49 s 75360 KB 
+2026-12-09T16:48:25+09:00 freqmine acc_lsu25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --cut-part lsu=0.25 :: CONVERGED 7 38.43 s 75428 KB 
+2026-12-09T16:48:43+09:00 freqmine noc25 --cut-noc 0.25 :: CONVERGED 7 37.85 s 75376 KB 
+2026-12-09T16:49:02+09:00 freqmine acc_noc25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --cut-noc 0.25 :: CONVERGED 7 37.72 s 75236 KB 
+2026-12-09T16:49:21+09:00 freqmine lsu50 --cut-part lsu=0.5 :: CONVERGED 7 37.79 s 75320 KB 
+2026-12-09T16:49:40+09:00 freqmine acc_lsu50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --cut-part lsu=0.5 :: CONVERGED 7 37.86 s 75444 KB 
+2026-12-09T16:49:59+09:00 freqmine noc50 --cut-noc 0.5 :: CONVERGED 7 37.87 s 75120 KB 
+2026-12-09T16:50:18+09:00 freqmine acc_noc50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --cut-noc 0.5 :: CONVERGED 7 37.76 s 75360 KB 
+2026-12-09T16:50:29+09:00 canneal acc_lsu50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --cut-part lsu=0.5 :: CONVERGED 5 202.37 s 409812 KB 
+2026-12-09T16:50:37+09:00 canneal noc50 --cut-noc 0.5 :: CONVERGED 5 203.20 s 409844 KB 
+2026-12-09T16:50:39+09:00 canneal acc_noc50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --cut-noc 0.5 :: CONVERGED 5 202.37 s 406592 KB 
+2026-12-09T16:51:27+09:00 bodytrack fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json :: CONVERGED 7 47.58 s 90268 KB 
+2026-12-09T16:51:46+09:00 blackscholes fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json :: CONVERGED 7 76.48 s 127960 KB 
+2026-12-09T16:51:53+09:00 blackscholes acc_fpgate --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json :: CONVERGED 7 75.80 s 128344 KB 
+2026-12-09T16:52:09+09:00 bodytrack acc_fpgate --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json :: CONVERGED 6 41.50 s 89264 KB 
+2026-12-09T16:52:50+09:00 dedup fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json :: CONVERGED 5 64.68 s 146820 KB 
+2026-12-09T16:52:58+09:00 dedup acc_fpgate --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json :: CONVERGED 5 64.69 s 146988 KB 
+2026-12-09T16:53:04+09:00 fluidanimate fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json :: CONVERGED 5 55.16 s 125008 KB 
+2026-12-09T16:53:24+09:00 canneal fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json :: CONVERGED 5 204.76 s 411544 KB 
+2026-12-09T16:53:35+09:00 freqmine fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json :: CONVERGED 7 37.78 s 77408 KB 
+2026-12-09T16:53:41+09:00 canneal acc_fpgate --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json :: CONVERGED 5 202.83 s 411276 KB 
+2026-12-09T16:53:41+09:00 freqmine acc_fpgate --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json :: CONVERGED 7 37.78 s 77340 KB 
+2026-12-09T16:53:45+09:00 fluidanimate acc_fpgate --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json :: CONVERGED 5 54.49 s 124900 KB 
+2026-12-09T16:54:20+09:00 streamcluster fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json :: CONVERGED 7 56.49 s 103168 KB 
+2026-12-09T16:54:33+09:00 streamcluster acc_fpgate --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json :: CONVERGED 7 57.14 s 103532 KB 
+2026-12-09T16:54:35+09:00 swaptions fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json :: CONVERGED 7 54.46 s 99328 KB 
+2026-12-09T16:54:36+09:00 swaptions acc_fpgate --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json :: CONVERGED 7 54.43 s 98272 KB 
+2026-12-09T16:57:08+09:00 canneal fpu25 --ucut fpu=0.25 :: CONVERGED 5 202.90 s 409608 KB 
+2026-12-09T16:57:43+09:00 canneal acc_fpu25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut fpu=0.25 :: CONVERGED 5 202.55 s 409828 KB 
+2026-12-09T16:57:55+09:00 canneal fpu50 --ucut fpu=0.5 :: CONVERGED 5 202.60 s 409784 KB 
+2026-12-09T16:57:58+09:00 canneal acc_fpu50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut fpu=0.5 :: CONVERGED 5 202.83 s 409844 KB 
+2026-12-09T16:57:59+09:00 canneal bus25 --ucut bus=0.25 :: CONVERGED 5 202.70 s 409408 KB 
+2026-12-09T17:00:30+09:00 canneal acc_bus25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut bus=0.25 :: CONVERGED 5 202.19 s 409844 KB 
+2026-12-09T17:01:06+09:00 canneal bus50 --ucut bus=0.5 :: CONVERGED 5 202.94 s 409568 KB 
+2026-12-09T17:01:17+09:00 canneal acc_bus50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut bus=0.5 :: CONVERGED 5 202.24 s 409780 KB 
+2026-12-09T17:01:20+09:00 canneal rob25 --ucut rob=0.25 :: CONVERGED 5 202.13 s 409692 KB 
+2026-12-09T17:01:21+09:00 canneal acc_rob25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut rob=0.25 :: CONVERGED 5 202.17 s 409676 KB 
+2026-12-09T17:03:54+09:00 canneal rob50 --ucut rob=0.5 :: CONVERGED 5 204.36 s 409716 KB 
+2026-12-09T17:04:29+09:00 canneal acc_rob50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut rob=0.5 :: CONVERGED 5 203.53 s 409516 KB 
+2026-12-09T17:04:41+09:00 canneal ialu25 --ucut ialu=0.25 :: CONVERGED 5 203.60 s 409556 KB 
+2026-12-09T17:04:44+09:00 canneal acc_ialu25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut ialu=0.25 :: CONVERGED 5 203.46 s 409768 KB 
+2026-12-09T17:04:44+09:00 canneal ialu50 --ucut ialu=0.5 :: CONVERGED 5 203.45 s 409588 KB 
+2026-12-09T17:07:18+09:00 canneal acc_ialu50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut ialu=0.5 :: CONVERGED 5 203.26 s 409768 KB 
+2026-12-09T17:07:52+09:00 canneal mul25 --ucut mul=0.25 :: CONVERGED 5 202.67 s 409664 KB 
+2026-12-09T17:08:04+09:00 canneal acc_mul25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut mul=0.25 :: CONVERGED 5 202.55 s 409796 KB 
+2026-12-09T17:08:07+09:00 canneal mul50 --ucut mul=0.5 :: CONVERGED 5 203.15 s 409580 KB 
+2026-12-09T17:08:07+09:00 canneal acc_mul50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut mul=0.5 :: CONVERGED 5 202.74 s 409816 KB 
+2026-12-09T17:10:40+09:00 canneal iq25 --ucut iq=0.25 :: CONVERGED 5 202.70 s 409460 KB 
+2026-12-09T17:11:15+09:00 canneal acc_iq25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut iq=0.25 :: CONVERGED 5 202.53 s 409648 KB 
+2026-12-09T17:11:26+09:00 canneal iq50 --ucut iq=0.5 :: CONVERGED 5 202.63 s 409684 KB 
+2026-12-09T17:11:30+09:00 canneal acc_iq50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut iq=0.5 :: CONVERGED 5 202.54 s 409696 KB 
+2026-12-09T17:11:30+09:00 canneal rf25 --ucut rf=0.25 :: CONVERGED 5 202.49 s 409596 KB 
+2026-12-09T17:12:46+09:00 blackscholes acc_fpu25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut fpu=0.25 :: CONVERGED 7 76.31 s 128220 KB 
+2026-12-09T17:12:46+09:00 blackscholes fpu25 --ucut fpu=0.25 :: CONVERGED 7 76.48 s 128128 KB 
+2026-12-09T17:13:52+09:00 blackscholes acc_fpu50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut fpu=0.5 :: CONVERGED 6 66.41 s 128336 KB 
+2026-12-09T17:14:02+09:00 blackscholes fpu50 --ucut fpu=0.5 :: CONVERGED 7 75.72 s 128252 KB 
+2026-12-09T17:14:03+09:00 canneal acc_rf25 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut rf=0.25 :: CONVERGED 5 202.86 s 409408 KB 
+2026-12-09T17:14:38+09:00 canneal rf50 --ucut rf=0.5 :: CONVERGED 5 203.10 s 409544 KB 
+2026-12-09T17:14:49+09:00 canneal acc_rf50 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut rf=0.5 :: CONVERGED 5 203.25 s 409604 KB 
+2026-12-09T17:15:08+09:00 blackscholes bus25 --ucut bus=0.25 :: CONVERGED 7 75.61 s 128288 KB 
+2026-12-09T17:15:17+09:00 blackscholes acc_bus25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut bus=0.25 :: CONVERGED 7 75.75 s 128272 KB 
+2026-12-09T17:15:19+09:00 blackscholes bus50 --ucut bus=0.5 :: CONVERGED 7 75.75 s 128420 KB 
+2026-12-09T17:15:53+09:00 blackscholes acc_bus50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut bus=0.5 :: CONVERGED 7 75.41 s 127136 KB 
+2026-12-09T17:16:06+09:00 blackscholes rob25 --ucut rob=0.25 :: CONVERGED 7 76.46 s 128232 KB 
+2026-12-09T17:16:24+09:00 blackscholes acc_rob25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut rob=0.25 :: CONVERGED 7 75.90 s 127076 KB 
+2026-12-09T17:16:33+09:00 blackscholes rob50 --ucut rob=0.5 :: CONVERGED 7 75.93 s 128096 KB 
+2026-12-09T17:16:35+09:00 blackscholes acc_rob50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut rob=0.5 :: CONVERGED 7 75.91 s 128096 KB 
+2026-12-09T17:17:10+09:00 blackscholes ialu25 --ucut ialu=0.25 :: CONVERGED 7 76.54 s 128036 KB 
+2026-12-09T17:17:22+09:00 blackscholes acc_ialu25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut ialu=0.25 :: CONVERGED 7 75.54 s 129048 KB 
+2026-12-09T17:17:39+09:00 blackscholes ialu50 --ucut ialu=0.5 :: CONVERGED 7 75.46 s 128064 KB 
+2026-12-09T17:17:50+09:00 blackscholes acc_ialu50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut ialu=0.5 :: CONVERGED 7 76.22 s 129108 KB 
+2026-12-09T17:17:51+09:00 blackscholes mul25 --ucut mul=0.25 :: CONVERGED 7 76.21 s 127100 KB 
+2026-12-09T17:18:25+09:00 blackscholes acc_mul25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut mul=0.25 :: CONVERGED 7 75.78 s 129268 KB 
+2026-12-09T17:18:37+09:00 blackscholes mul50 --ucut mul=0.5 :: CONVERGED 7 75.88 s 128368 KB 
+2026-12-09T17:18:56+09:00 blackscholes acc_mul50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut mul=0.5 :: CONVERGED 7 76.69 s 129100 KB 
+2026-12-09T17:19:05+09:00 blackscholes iq25 --ucut iq=0.25 :: CONVERGED 7 75.89 s 128120 KB 
+2026-12-09T17:19:07+09:00 blackscholes acc_iq25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut iq=0.25 :: CONVERGED 7 75.91 s 128192 KB 
+2026-12-09T17:19:41+09:00 blackscholes iq50 --ucut iq=0.5 :: CONVERGED 7 75.70 s 128840 KB 
+2026-12-09T17:19:53+09:00 blackscholes acc_iq50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut iq=0.5 :: CONVERGED 7 75.81 s 128204 KB 
+2026-12-09T17:20:12+09:00 blackscholes rf25 --ucut rf=0.25 :: CONVERGED 7 75.72 s 129080 KB 
+2026-12-09T17:20:21+09:00 blackscholes acc_rf25 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut rf=0.25 :: CONVERGED 7 75.71 s 128204 KB 
+2026-12-09T17:20:23+09:00 blackscholes rf50 --ucut rf=0.5 :: CONVERGED 7 75.70 s 128200 KB 
+2026-12-09T17:20:35+09:00 bodytrack fpu25 --ucut fpu=0.25 :: CONVERGED 6 42.23 s 88240 KB 
+2026-12-09T17:20:53+09:00 bodytrack acc_fpu25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut fpu=0.25 :: CONVERGED 6 41.51 s 89168 KB 
+2026-12-09T17:20:57+09:00 blackscholes acc_rf50 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut rf=0.5 :: CONVERGED 7 75.65 s 128276 KB 
+2026-12-09T17:21:03+09:00 bodytrack fpu50 --ucut fpu=0.5 :: CONVERGED 6 42.24 s 88400 KB 
+2026-12-09T17:21:05+09:00 bodytrack acc_fpu50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut fpu=0.5 :: CONVERGED 6 42.29 s 88284 KB 
+2026-12-09T17:21:23+09:00 bodytrack bus25 --ucut bus=0.25 :: CONVERGED 7 47.39 s 89788 KB 
+2026-12-09T17:21:36+09:00 bodytrack acc_bus25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut bus=0.25 :: CONVERGED 6 42.28 s 88964 KB 
+2026-12-09T17:21:39+09:00 bodytrack bus50 --ucut bus=0.5 :: CONVERGED 6 42.31 s 88272 KB 
+2026-12-09T17:21:45+09:00 bodytrack acc_bus50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut bus=0.5 :: CONVERGED 6 41.52 s 89300 KB 
+2026-12-09T17:21:53+09:00 bodytrack rob25 --ucut rob=0.25 :: CONVERGED 7 47.37 s 89392 KB 
+2026-12-09T17:22:04+09:00 bodytrack acc_rob25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut rob=0.25 :: CONVERGED 6 41.52 s 88240 KB 
+2026-12-09T17:22:17+09:00 bodytrack rob50 --ucut rob=0.5 :: CONVERGED 6 41.51 s 88248 KB 
+2026-12-09T17:22:21+09:00 bodytrack acc_rob50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut rob=0.5 :: CONVERGED 6 41.54 s 88176 KB 
+2026-12-09T17:22:32+09:00 bodytrack ialu25 --ucut ialu=0.25 :: CONVERGED 7 47.45 s 89472 KB 
+2026-12-09T17:22:34+09:00 bodytrack acc_ialu25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut ialu=0.25 :: CONVERGED 6 41.59 s 88008 KB 
+2026-12-09T17:22:53+09:00 bodytrack ialu50 --ucut ialu=0.5 :: CONVERGED 7 48.19 s 88236 KB 
+2026-12-09T17:22:59+09:00 bodytrack acc_ialu50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut ialu=0.5 :: CONVERGED 6 41.54 s 88136 KB 
+2026-12-09T17:23:08+09:00 bodytrack mul25 --ucut mul=0.25 :: CONVERGED 7 47.44 s 89200 KB 
+2026-12-09T17:23:15+09:00 bodytrack acc_mul25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut mul=0.25 :: CONVERGED 6 42.31 s 88316 KB 
+2026-12-09T17:23:22+09:00 bodytrack mul50 --ucut mul=0.5 :: CONVERGED 7 48.24 s 89088 KB 
+2026-12-09T17:23:34+09:00 bodytrack acc_mul50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut mul=0.5 :: CONVERGED 6 41.58 s 88496 KB 
+2026-12-09T17:23:46+09:00 bodytrack iq25 --ucut iq=0.25 :: CONVERGED 7 47.53 s 89544 KB 
+2026-12-09T17:23:50+09:00 bodytrack acc_iq25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut iq=0.25 :: CONVERGED 6 42.31 s 88044 KB 
+2026-12-09T17:24:02+09:00 bodytrack iq50 --ucut iq=0.5 :: CONVERGED 7 47.29 s 89248 KB 
+2026-12-09T17:24:04+09:00 bodytrack acc_iq50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut iq=0.5 :: CONVERGED 6 41.56 s 88860 KB 
+2026-12-09T17:24:22+09:00 bodytrack rf25 --ucut rf=0.25 :: CONVERGED 7 48.09 s 89224 KB 
+2026-12-09T17:24:28+09:00 bodytrack acc_rf25 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut rf=0.25 :: CONVERGED 6 42.16 s 89232 KB 
+2026-12-09T17:24:38+09:00 bodytrack rf50 --ucut rf=0.5 :: CONVERGED 7 47.19 s 89384 KB 
+2026-12-09T17:24:43+09:00 bodytrack acc_rf50 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut rf=0.5 :: CONVERGED 6 41.41 s 88388 KB 
+2026-12-09T17:25:08+09:00 dedup fpu25 --ucut fpu=0.25 :: CONVERGED 5 64.18 s 141088 KB 
+2026-12-09T17:25:27+09:00 dedup acc_fpu25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut fpu=0.25 :: CONVERGED 5 64.54 s 142004 KB 
+2026-12-09T17:25:33+09:00 dedup fpu50 --ucut fpu=0.5 :: CONVERGED 5 64.23 s 141948 KB 
+2026-12-09T17:25:43+09:00 dedup acc_fpu50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut fpu=0.5 :: CONVERGED 5 65.32 s 141240 KB 
+2026-12-09T17:25:49+09:00 dedup bus25 --ucut bus=0.25 :: CONVERGED 5 65.37 s 140932 KB 
+2026-12-09T17:26:13+09:00 dedup acc_bus25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut bus=0.25 :: CONVERGED 5 65.14 s 140960 KB 
+2026-12-09T17:26:31+09:00 dedup bus50 --ucut bus=0.5 :: CONVERGED 5 64.37 s 142092 KB 
+2026-12-09T17:26:37+09:00 dedup acc_bus50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut bus=0.5 :: CONVERGED 5 64.78 s 141108 KB 
+2026-12-09T17:26:47+09:00 dedup rob25 --ucut rob=0.25 :: CONVERGED 5 64.10 s 141944 KB 
+2026-12-09T17:26:54+09:00 dedup acc_rob25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut rob=0.25 :: CONVERGED 5 64.72 s 141864 KB 
+2026-12-09T17:27:18+09:00 dedup rob50 --ucut rob=0.5 :: CONVERGED 5 64.68 s 141080 KB 
+2026-12-09T17:27:36+09:00 dedup acc_rob50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut rob=0.5 :: CONVERGED 5 64.87 s 141960 KB 
+2026-12-09T17:27:42+09:00 dedup ialu25 --ucut ialu=0.25 :: CONVERGED 5 64.72 s 141808 KB 
+2026-12-09T17:27:52+09:00 dedup acc_ialu25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut ialu=0.25 :: CONVERGED 5 64.58 s 142004 KB 
+2026-12-09T17:27:58+09:00 dedup ialu50 --ucut ialu=0.5 :: CONVERGED 5 64.71 s 142060 KB 
+2026-12-09T17:28:23+09:00 dedup acc_ialu50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut ialu=0.5 :: CONVERGED 5 64.69 s 140916 KB 
+2026-12-09T17:28:41+09:00 dedup mul25 --ucut mul=0.25 :: CONVERGED 5 64.81 s 141016 KB 
+2026-12-09T17:28:47+09:00 dedup acc_mul25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut mul=0.25 :: CONVERGED 5 64.79 s 141868 KB 
+2026-12-09T17:28:57+09:00 dedup mul50 --ucut mul=0.5 :: CONVERGED 5 64.87 s 141916 KB 
+2026-12-09T17:29:03+09:00 dedup acc_mul50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut mul=0.5 :: CONVERGED 5 64.70 s 141948 KB 
+2026-12-09T17:29:27+09:00 dedup iq25 --ucut iq=0.25 :: CONVERGED 5 64.63 s 141924 KB 
+2026-12-09T17:29:46+09:00 dedup acc_iq25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut iq=0.25 :: CONVERGED 5 64.71 s 141168 KB 
+2026-12-09T17:29:52+09:00 dedup iq50 --ucut iq=0.5 :: CONVERGED 5 64.68 s 140976 KB 
+2026-12-09T17:30:01+09:00 dedup acc_iq50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut iq=0.5 :: CONVERGED 5 64.62 s 141064 KB 
+2026-12-09T17:30:07+09:00 dedup rf25 --ucut rf=0.25 :: CONVERGED 5 63.94 s 141008 KB 
+2026-12-09T17:30:32+09:00 dedup acc_rf25 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut rf=0.25 :: CONVERGED 5 64.77 s 141920 KB 
+2026-12-09T17:30:50+09:00 dedup rf50 --ucut rf=0.5 :: CONVERGED 5 64.73 s 142012 KB 
+2026-12-09T17:30:56+09:00 fluidanimate fpu25 --ucut fpu=0.25 :: CONVERGED 5 55.26 s 123340 KB 
+2026-12-09T17:30:57+09:00 dedup acc_rf50 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut rf=0.5 :: CONVERGED 5 64.88 s 142084 KB 
+2026-12-09T17:31:02+09:00 fluidanimate acc_fpu25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut fpu=0.25 :: CONVERGED 5 55.23 s 122920 KB 
+2026-12-09T17:31:27+09:00 fluidanimate fpu50 --ucut fpu=0.5 :: CONVERGED 5 55.30 s 123220 KB 
+2026-12-09T17:31:45+09:00 fluidanimate acc_fpu50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut fpu=0.5 :: CONVERGED 5 54.67 s 122404 KB 
+2026-12-09T17:31:52+09:00 fluidanimate bus25 --ucut bus=0.25 :: CONVERGED 5 55.47 s 122272 KB 
+2026-12-09T17:31:52+09:00 fluidanimate acc_bus25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut bus=0.25 :: CONVERGED 5 55.43 s 123292 KB 
+2026-12-09T17:31:57+09:00 fluidanimate bus50 --ucut bus=0.5 :: CONVERGED 5 55.27 s 122492 KB 
+2026-12-09T17:32:23+09:00 fluidanimate acc_bus50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut bus=0.5 :: CONVERGED 5 55.46 s 123048 KB 
+2026-12-09T17:32:41+09:00 fluidanimate rob25 --ucut rob=0.25 :: CONVERGED 5 55.46 s 122852 KB 
+2026-12-09T17:32:47+09:00 fluidanimate acc_rob25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut rob=0.25 :: CONVERGED 5 54.63 s 123188 KB 
+2026-12-09T17:32:47+09:00 fluidanimate rob50 --ucut rob=0.5 :: CONVERGED 5 54.68 s 122940 KB 
+2026-12-09T17:32:53+09:00 fluidanimate acc_rob50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut rob=0.5 :: CONVERGED 5 55.25 s 123132 KB 
+2026-12-09T17:33:17+09:00 fluidanimate ialu25 --ucut ialu=0.25 :: CONVERGED 5 54.56 s 123296 KB 
+2026-12-09T17:33:35+09:00 fluidanimate acc_ialu25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut ialu=0.25 :: CONVERGED 5 54.75 s 123368 KB 
+2026-12-09T17:33:41+09:00 fluidanimate ialu50 --ucut ialu=0.5 :: CONVERGED 5 54.87 s 123236 KB 
+2026-12-09T17:33:42+09:00 fluidanimate acc_ialu50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut ialu=0.5 :: CONVERGED 5 54.79 s 123332 KB 
+2026-12-09T17:33:47+09:00 fluidanimate mul25 --ucut mul=0.25 :: CONVERGED 5 54.52 s 123040 KB 
+2026-12-09T17:34:13+09:00 fluidanimate acc_mul25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut mul=0.25 :: CONVERGED 5 55.40 s 123360 KB 
+2026-12-09T17:34:30+09:00 fluidanimate mul50 --ucut mul=0.5 :: CONVERGED 5 54.76 s 123104 KB 
+2026-12-09T17:34:37+09:00 fluidanimate acc_mul50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut mul=0.5 :: CONVERGED 5 55.30 s 122324 KB 
+2026-12-09T17:34:37+09:00 fluidanimate iq25 --ucut iq=0.25 :: CONVERGED 5 55.39 s 123180 KB 
+2026-12-09T17:34:42+09:00 fluidanimate acc_iq25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut iq=0.25 :: CONVERGED 5 55.16 s 123196 KB 
+2026-12-09T17:35:08+09:00 fluidanimate iq50 --ucut iq=0.5 :: CONVERGED 5 55.19 s 122452 KB 
+2026-12-09T17:35:26+09:00 fluidanimate acc_iq50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut iq=0.5 :: CONVERGED 5 55.60 s 123176 KB 
+2026-12-09T17:35:32+09:00 fluidanimate rf25 --ucut rf=0.25 :: CONVERGED 5 54.75 s 123160 KB 
+2026-12-09T17:35:32+09:00 fluidanimate acc_rf25 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut rf=0.25 :: CONVERGED 5 54.70 s 122780 KB 
+2026-12-09T17:35:37+09:00 fluidanimate rf50 --ucut rf=0.5 :: CONVERGED 5 54.52 s 122508 KB 
+2026-12-09T17:36:03+09:00 fluidanimate acc_rf50 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut rf=0.5 :: CONVERGED 5 54.54 s 123040 KB 
+2026-12-09T17:36:03+09:00 freqmine fpu25 --ucut fpu=0.25 :: CONVERGED 7 37.39 s 74840 KB 
+2026-12-09T17:36:09+09:00 freqmine acc_fpu25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut fpu=0.25 :: CONVERGED 7 37.64 s 75316 KB 
+2026-12-09T17:36:09+09:00 freqmine fpu50 --ucut fpu=0.5 :: CONVERGED 7 37.63 s 75248 KB 
+2026-12-09T17:36:16+09:00 freqmine acc_fpu50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut fpu=0.5 :: CONVERGED 7 38.59 s 75212 KB 
+2026-12-09T17:36:40+09:00 freqmine bus25 --ucut bus=0.25 :: CONVERGED 7 37.83 s 75124 KB 
+2026-12-09T17:36:41+09:00 freqmine acc_bus25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut bus=0.25 :: CONVERGED 7 37.83 s 75180 KB 
+2026-12-09T17:36:48+09:00 freqmine bus50 --ucut bus=0.5 :: CONVERGED 7 38.52 s 75168 KB 
+2026-12-09T17:36:48+09:00 freqmine acc_bus50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut bus=0.5 :: CONVERGED 7 38.51 s 75308 KB 
+2026-12-09T17:36:53+09:00 freqmine rob25 --ucut rob=0.25 :: CONVERGED 7 37.87 s 74112 KB 
+2026-12-09T17:37:19+09:00 freqmine acc_rob25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut rob=0.25 :: CONVERGED 7 38.59 s 75072 KB 
+2026-12-09T17:37:19+09:00 freqmine rob50 --ucut rob=0.5 :: CONVERGED 7 38.55 s 75168 KB 
+2026-12-09T17:37:26+09:00 freqmine acc_rob50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut rob=0.5 :: CONVERGED 7 37.85 s 75316 KB 
+2026-12-09T17:37:26+09:00 freqmine ialu25 --ucut ialu=0.25 :: CONVERGED 7 37.81 s 75172 KB 
+2026-12-09T17:37:31+09:00 freqmine acc_ialu25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut ialu=0.25 :: CONVERGED 7 37.55 s 75080 KB 
+2026-12-09T17:37:57+09:00 freqmine ialu50 --ucut ialu=0.5 :: CONVERGED 7 37.88 s 75348 KB 
+2026-12-09T17:37:57+09:00 freqmine acc_ialu50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut ialu=0.5 :: CONVERGED 7 37.95 s 75132 KB 
+2026-12-09T17:38:03+09:00 freqmine mul25 --ucut mul=0.25 :: CONVERGED 7 37.56 s 74868 KB 
+2026-12-09T17:38:03+09:00 freqmine acc_mul25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut mul=0.25 :: CONVERGED 7 37.54 s 75220 KB 
+2026-12-09T17:38:09+09:00 freqmine mul50 --ucut mul=0.5 :: CONVERGED 7 37.84 s 75364 KB 
+2026-12-09T17:38:35+09:00 freqmine acc_mul50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut mul=0.5 :: CONVERGED 7 37.62 s 74880 KB 
+2026-12-09T17:38:35+09:00 freqmine iq25 --ucut iq=0.25 :: CONVERGED 7 37.52 s 75244 KB 
+2026-12-09T17:38:41+09:00 freqmine iq50 --ucut iq=0.5 :: CONVERGED 7 37.84 s 75060 KB 
+2026-12-09T17:38:41+09:00 freqmine acc_iq25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut iq=0.25 :: CONVERGED 7 37.90 s 74912 KB 
+2026-12-09T17:38:47+09:00 freqmine acc_iq50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut iq=0.5 :: CONVERGED 7 37.87 s 74988 KB 
+2026-12-09T17:39:12+09:00 freqmine rf25 --ucut rf=0.25 :: CONVERGED 7 37.77 s 75288 KB 
+2026-12-09T17:39:13+09:00 freqmine acc_rf25 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut rf=0.25 :: CONVERGED 7 37.77 s 75188 KB 
+2026-12-09T17:39:19+09:00 freqmine rf50 --ucut rf=0.5 :: CONVERGED 7 37.77 s 75224 KB 
+2026-12-09T17:39:19+09:00 freqmine acc_rf50 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut rf=0.5 :: CONVERGED 7 37.75 s 75056 KB 
+2026-12-09T17:39:44+09:00 streamcluster fpu25 --ucut fpu=0.25 :: CONVERGED 7 57.09 s 102184 KB 
+2026-12-09T17:40:10+09:00 streamcluster acc_fpu25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut fpu=0.25 :: CONVERGED 7 57.18 s 102052 KB 
+2026-12-09T17:40:10+09:00 streamcluster fpu50 --ucut fpu=0.5 :: CONVERGED 7 57.13 s 103168 KB 
+2026-12-09T17:40:16+09:00 streamcluster acc_fpu50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut fpu=0.5 :: CONVERGED 7 57.12 s 103092 KB 
+2026-12-09T17:40:16+09:00 streamcluster bus25 --ucut bus=0.25 :: CONVERGED 7 57.14 s 102408 KB 
+2026-12-09T17:40:41+09:00 streamcluster acc_bus25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut bus=0.25 :: CONVERGED 7 57.28 s 102184 KB 
+2026-12-09T17:41:06+09:00 streamcluster bus50 --ucut bus=0.5 :: CONVERGED 7 56.42 s 102264 KB 
+2026-12-09T17:41:06+09:00 streamcluster acc_bus50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut bus=0.5 :: CONVERGED 7 56.50 s 102060 KB 
+2026-12-09T17:41:13+09:00 streamcluster rob25 --ucut rob=0.25 :: CONVERGED 7 57.32 s 102924 KB 
+2026-12-09T17:41:13+09:00 streamcluster acc_rob25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut rob=0.25 :: CONVERGED 7 57.34 s 102464 KB 
+2026-12-09T17:41:38+09:00 streamcluster rob50 --ucut rob=0.5 :: CONVERGED 7 56.40 s 102480 KB 
+2026-12-09T17:42:03+09:00 streamcluster acc_rob50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut rob=0.5 :: CONVERGED 7 57.00 s 103196 KB 
+2026-12-09T17:42:03+09:00 streamcluster ialu25 --ucut ialu=0.25 :: CONVERGED 7 56.99 s 103064 KB 
+2026-12-09T17:42:10+09:00 streamcluster acc_ialu25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut ialu=0.25 :: CONVERGED 7 56.30 s 101964 KB 
+2026-12-09T17:42:10+09:00 streamcluster ialu50 --ucut ialu=0.5 :: CONVERGED 7 56.28 s 102088 KB 
+2026-12-09T17:42:35+09:00 streamcluster acc_ialu50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut ialu=0.5 :: CONVERGED 7 57.19 s 103136 KB 
+2026-12-09T17:43:00+09:00 streamcluster mul25 --ucut mul=0.25 :: CONVERGED 7 57.21 s 102648 KB 
+2026-12-09T17:43:01+09:00 streamcluster acc_mul25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut mul=0.25 :: CONVERGED 7 57.21 s 102172 KB 
+2026-12-09T17:43:07+09:00 streamcluster mul50 --ucut mul=0.5 :: CONVERGED 7 57.16 s 102956 KB 
+2026-12-09T17:43:07+09:00 streamcluster acc_mul50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut mul=0.5 :: CONVERGED 7 57.23 s 102956 KB 
+2026-12-09T17:43:32+09:00 streamcluster iq25 --ucut iq=0.25 :: CONVERGED 7 57.24 s 101992 KB 
+2026-12-09T17:43:57+09:00 streamcluster acc_iq25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut iq=0.25 :: CONVERGED 7 57.18 s 102884 KB 
+2026-12-09T17:43:58+09:00 streamcluster iq50 --ucut iq=0.5 :: CONVERGED 7 57.13 s 103112 KB 
+2026-12-09T17:44:04+09:00 streamcluster acc_iq50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut iq=0.5 :: CONVERGED 7 57.13 s 103172 KB 
+2026-12-09T17:44:04+09:00 streamcluster rf25 --ucut rf=0.25 :: CONVERGED 7 57.13 s 102316 KB 
+2026-12-09T17:44:29+09:00 streamcluster acc_rf25 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut rf=0.25 :: CONVERGED 7 57.19 s 103456 KB 
+2026-12-09T17:44:54+09:00 streamcluster rf50 --ucut rf=0.5 :: CONVERGED 7 56.24 s 103576 KB 
+2026-12-09T17:44:54+09:00 streamcluster acc_rf50 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut rf=0.5 :: CONVERGED 7 56.27 s 101916 KB 
+2026-12-09T17:44:58+09:00 swaptions fpu25 --ucut fpu=0.25 :: CONVERGED 7 53.80 s 98092 KB 
+2026-12-09T17:44:58+09:00 swaptions acc_fpu25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut fpu=0.25 :: CONVERGED 7 53.73 s 98716 KB 
+2026-12-09T17:45:23+09:00 swaptions fpu50 --ucut fpu=0.5 :: CONVERGED 7 53.70 s 98072 KB 
+2026-12-09T17:45:48+09:00 swaptions acc_fpu50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut fpu=0.5 :: CONVERGED 7 54.55 s 98316 KB 
+2026-12-09T17:45:49+09:00 swaptions bus25 --ucut bus=0.25 :: CONVERGED 7 54.53 s 98408 KB 
+2026-12-09T17:45:52+09:00 swaptions acc_bus25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut bus=0.25 :: CONVERGED 7 54.57 s 98316 KB 
+2026-12-09T17:45:52+09:00 swaptions bus50 --ucut bus=0.5 :: CONVERGED 7 54.54 s 98144 KB 
+2026-12-09T17:46:17+09:00 swaptions acc_bus50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut bus=0.5 :: CONVERGED 7 54.48 s 97928 KB 
+2026-12-09T17:46:43+09:00 swaptions rob25 --ucut rob=0.25 :: CONVERGED 7 54.41 s 98048 KB 
+2026-12-09T17:46:43+09:00 swaptions acc_rob25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut rob=0.25 :: CONVERGED 7 54.47 s 98748 KB 
+2026-12-09T17:46:47+09:00 swaptions rob50 --ucut rob=0.5 :: CONVERGED 7 54.33 s 98004 KB 
+2026-12-09T17:46:47+09:00 swaptions acc_rob50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut rob=0.5 :: CONVERGED 7 54.36 s 98248 KB 
+2026-12-09T17:47:11+09:00 swaptions ialu25 --ucut ialu=0.25 :: CONVERGED 7 53.66 s 98148 KB 
+2026-12-09T17:47:36+09:00 swaptions acc_ialu25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut ialu=0.25 :: CONVERGED 7 53.58 s 98456 KB 
+2026-12-09T17:47:37+09:00 swaptions ialu50 --ucut ialu=0.5 :: CONVERGED 7 53.53 s 97944 KB 
+2026-12-09T17:47:40+09:00 swaptions mul25 --ucut mul=0.25 :: CONVERGED 7 53.66 s 98288 KB 
+2026-12-09T17:47:40+09:00 swaptions acc_ialu50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut ialu=0.5 :: CONVERGED 7 53.69 s 98800 KB 
+2026-12-09T17:48:06+09:00 swaptions acc_mul25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut mul=0.25 :: CONVERGED 7 54.51 s 97616 KB 
+2026-12-09T17:48:31+09:00 swaptions mul50 --ucut mul=0.5 :: CONVERGED 7 54.56 s 99128 KB 
+2026-12-09T17:48:31+09:00 swaptions acc_mul50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut mul=0.5 :: CONVERGED 7 54.61 s 98844 KB 
+2026-12-09T17:48:35+09:00 swaptions iq25 --ucut iq=0.25 :: CONVERGED 7 54.46 s 97744 KB 
+2026-12-09T17:48:35+09:00 swaptions acc_iq25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut iq=0.25 :: CONVERGED 7 54.51 s 98996 KB 
+2026-12-09T17:49:00+09:00 swaptions iq50 --ucut iq=0.5 :: CONVERGED 7 54.49 s 98708 KB 
+2026-12-09T17:49:25+09:00 swaptions acc_iq50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut iq=0.5 :: CONVERGED 7 53.78 s 98240 KB 
+2026-12-09T17:49:25+09:00 swaptions rf25 --ucut rf=0.25 :: CONVERGED 7 53.76 s 98324 KB 
+2026-12-09T17:49:29+09:00 swaptions acc_rf25 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut rf=0.25 :: CONVERGED 7 54.45 s 98992 KB 
+2026-12-09T17:49:29+09:00 swaptions rf50 --ucut rf=0.5 :: CONVERGED 7 54.47 s 98128 KB 
+2026-12-09T17:49:53+09:00 swaptions acc_rf50 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut rf=0.5 :: CONVERGED 7 52.94 s 99424 KB 
+2026-12-09T17:52:37+09:00 blackscholes combo1 --ucut ialu=0.2813 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json :: CONVERGED 7 76.60 s 128572 KB 
+2026-12-09T17:53:53+09:00 blackscholes combo2 --ucut ialu=0.2813,bus=0.2936 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json :: CONVERGED 7 75.49 s 128756 KB 
+2026-12-09T17:54:36+09:00 bodytrack combo1 --ucut ialu=0.3187 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json :: CONVERGED 6 42.92 s 89312 KB 
+2026-12-09T17:54:47+09:00 canneal combo1 --ucut ialu=0.1248 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json :: CONVERGED 5 206.60 s 411596 KB 
+2026-12-09T17:54:48+09:00 canneal acc_combo2 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut ialu=0.1248,bus=0.2950 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json :: CONVERGED 5 206.89 s 411504 KB 
+2026-12-09T17:54:48+09:00 canneal combo2 --ucut ialu=0.1248,bus=0.2950 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json :: CONVERGED 5 206.89 s 411376 KB 
+2026-12-09T17:54:48+09:00 canneal acc_combo1 --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut ialu=0.1248 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json :: CONVERGED 5 206.98 s 410832 KB 
+2026-12-09T17:55:17+09:00 bodytrack combo2 --ucut ialu=0.3187,bus=0.2952 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json :: CONVERGED 6 41.50 s 90092 KB 
+2026-12-09T17:55:44+09:00 fluidanimate combo1 --ucut ialu=0.2945 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json :: CONVERGED 5 56.06 s 124872 KB 
+2026-12-09T17:55:44+09:00 fluidanimate combo2 --ucut ialu=0.2945,bus=0.2954 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json :: CONVERGED 5 55.99 s 124840 KB 
+2026-12-09T17:55:53+09:00 dedup combo2 --ucut ialu=0.3094,bus=0.2977 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json :: CONVERGED 5 65.26 s 146760 KB 
+2026-12-09T17:55:53+09:00 dedup combo1 --ucut ialu=0.3094 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json :: CONVERGED 5 65.56 s 146808 KB 
+2026-12-09T17:55:55+09:00 freqmine combo1 --ucut ialu=0.3749 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json :: CONVERGED 7 38.08 s 77200 KB 
+2026-12-09T17:56:22+09:00 freqmine combo2 --ucut ialu=0.3749,bus=0.2977 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json :: CONVERGED 7 37.86 s 77576 KB 
+2026-12-09T17:56:41+09:00 streamcluster combo1 --ucut ialu=0.2588 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json :: CONVERGED 7 56.95 s 102912 KB 
+2026-12-09T17:56:48+09:00 swaptions combo1 --ucut ialu=0.3618 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json :: CONVERGED 7 55.14 s 99336 KB 
+2026-12-09T17:56:50+09:00 swaptions combo2 --ucut ialu=0.3618,bus=0.2958 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json :: CONVERGED 7 54.62 s 99528 KB 
+2026-12-09T17:56:50+09:00 streamcluster combo2 --ucut ialu=0.2588,bus=0.2935 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json :: CONVERGED 7 57.24 s 103184 KB 
+2026-12-09T17:57:30+09:00 bodytrack acc_combo1 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut ialu=0.3187 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json :: CONVERGED 6 41.68 s 90388 KB 
+2026-12-09T17:57:32+09:00 bodytrack acc_combo2 --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut ialu=0.3187,bus=0.2952 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json :: CONVERGED 6 41.63 s 89776 KB 
+2026-12-09T17:57:37+09:00 blackscholes acc_combo1 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut ialu=0.2813 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json :: CONVERGED 7 75.57 s 127624 KB 
+2026-12-09T17:57:54+09:00 dedup acc_combo1 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut ialu=0.3094 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json :: CONVERGED 5 63.92 s 146180 KB 
+2026-12-09T17:57:57+09:00 blackscholes acc_combo2 --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut ialu=0.2813,bus=0.2936 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json :: CONVERGED 7 76.19 s 128788 KB 
+2026-12-09T17:58:26+09:00 fluidanimate acc_combo1 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut ialu=0.2945 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json :: CONVERGED 5 54.00 s 124708 KB 
+2026-12-09T17:58:32+09:00 fluidanimate acc_combo2 --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut ialu=0.2945,bus=0.2954 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json :: CONVERGED 5 55.11 s 124920 KB 
+2026-12-09T17:58:33+09:00 freqmine acc_combo1 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut ialu=0.3749 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json :: CONVERGED 7 38.69 s 77144 KB 
+2026-12-09T17:58:35+09:00 dedup acc_combo2 --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut ialu=0.3094,bus=0.2977 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json :: CONVERGED 5 64.66 s 145848 KB 
+2026-12-09T17:58:35+09:00 freqmine acc_combo2 --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut ialu=0.3749,bus=0.2977 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json :: CONVERGED 7 37.98 s 77248 KB 
+2026-12-09T17:59:23+09:00 streamcluster acc_combo1 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut ialu=0.2588 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json :: CONVERGED 7 56.83 s 102872 KB 
+2026-12-09T17:59:26+09:00 swaptions acc_combo1 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut ialu=0.3618 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json :: CONVERGED 7 52.82 s 98776 KB 
+2026-12-09T17:59:27+09:00 swaptions acc_combo2 --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut ialu=0.3618,bus=0.2958 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json :: CONVERGED 7 52.79 s 98520 KB 
+2026-12-09T17:59:28+09:00 streamcluster acc_combo2 --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut ialu=0.2588,bus=0.2935 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json :: CONVERGED 7 55.41 s 102808 KB 

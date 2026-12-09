@@ -1,0 +1,24 @@
+canneal base
+canneal acc --acct bus=0.5,fpu=0.5227,rob=0.4013
+canneal acclo --acct bus=0.175,fpu=0.5227,rob=0.4013
+blackscholes base
+blackscholes acc --acct bus=0.5,fpu=0.7995,rob=0.5388
+blackscholes acclo --acct bus=0.175,fpu=0.7995,rob=0.5388
+bodytrack base
+bodytrack acc --acct bus=0.5,fpu=0.9138,rob=0.5515
+bodytrack acclo --acct bus=0.175,fpu=0.9138,rob=0.5515
+dedup base
+dedup acc --acct bus=0.5,fpu=0.5712,rob=0.5425
+dedup acclo --acct bus=0.175,fpu=0.5712,rob=0.5425
+fluidanimate base
+fluidanimate acc --acct bus=0.5,fpu=0.9968,rob=0.5354
+fluidanimate acclo --acct bus=0.175,fpu=0.9968,rob=0.5354
+freqmine base
+freqmine acc --acct bus=0.5,fpu=1.0000,rob=0.5485
+freqmine acclo --acct bus=0.175,fpu=1.0000,rob=0.5485
+streamcluster base
+streamcluster acc --acct bus=0.5,fpu=0.9977,rob=0.5351
+streamcluster acclo --acct bus=0.175,fpu=0.9977,rob=0.5351
+swaptions base
+swaptions acc --acct bus=0.5,fpu=0.8752,rob=0.5508
+swaptions acclo --acct bus=0.175,fpu=0.8752,rob=0.5508

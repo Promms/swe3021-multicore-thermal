@@ -1,0 +1,16 @@
+canneal fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json
+canneal acc_fpgate --acct bus=0.5,fpu=0.5227,rob=0.4013 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/canneal.json
+blackscholes fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json
+blackscholes acc_fpgate --acct bus=0.5,fpu=0.7995,rob=0.5388 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/blackscholes.json
+bodytrack fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json
+bodytrack acc_fpgate --acct bus=0.5,fpu=0.9138,rob=0.5515 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/bodytrack.json
+dedup fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json
+dedup acc_fpgate --acct bus=0.5,fpu=0.5712,rob=0.5425 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/dedup.json
+fluidanimate fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json
+fluidanimate acc_fpgate --acct bus=0.5,fpu=0.9968,rob=0.5354 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/fluidanimate.json
+freqmine fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json
+freqmine acc_fpgate --acct bus=0.5,fpu=1.0000,rob=0.5485 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/freqmine.json
+streamcluster fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json
+streamcluster acc_fpgate --acct bus=0.5,fpu=0.9977,rob=0.5351 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/streamcluster.json
+swaptions fpgate --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json
+swaptions acc_fpgate --acct bus=0.5,fpu=0.8752,rob=0.5508 --ucut-file /home/anzanda/projects/swe3021-toolchain/p2check/exu_bound/fpgate/swaptions.json
