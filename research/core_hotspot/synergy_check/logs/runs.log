@@ -1,0 +1,302 @@
+2026-12-09T15:20:49+09:00 freqmine dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: Command exited with non-zero status 1 0.37 s 43032 KB 
+2026-12-09T15:20:50+09:00 bodytrack dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: Command exited with non-zero status 1 0.44 s 49444 KB 
+2026-12-09T15:20:50+09:00 swaptions dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: Command exited with non-zero status 1 0.49 s 53908 KB 
+2026-12-09T15:20:50+09:00 swaptions_w4 stockw4_model bound_dcl  :: Command exited with non-zero status 2 0.00 s 9096 KB 
+2026-12-09T15:20:50+09:00 streamcluster dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: Command exited with non-zero status 1 0.52 s 55468 KB 
+2026-12-09T15:20:50+09:00 fluidanimate dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: Command exited with non-zero status 1 0.64 s 66608 KB 
+2026-12-09T15:20:50+09:00 bodytrack_w4 stockw4_model bound_dcl  :: Command exited with non-zero status 2 0.00 s 9080 KB 
+2026-12-09T15:20:50+09:00 blackscholes dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: Command exited with non-zero status 1 0.67 s 67960 KB 
+2026-12-09T15:20:50+09:00 dedup dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: Command exited with non-zero status 1 0.76 s 74996 KB 
+2026-12-09T15:20:50+09:00 blackscholes_w4 stockw4_model bound_dcl  :: Command exited with non-zero status 2 0.00 s 9080 KB 
+2026-12-09T15:20:50+09:00 swaptions_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: Command exited with non-zero status 1 0.39 s 54736 KB 
+2026-12-09T15:20:50+09:00 swaptions_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: Command exited with non-zero status 1 0.46 s 54580 KB 
+2026-12-09T15:20:50+09:00 freqmine_w4 stockw4_model bound_dcl  :: Command exited with non-zero status 2 0.00 s 9096 KB 
+2026-12-09T15:20:50+09:00 bodytrack_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: Command exited with non-zero status 1 0.41 s 51396 KB 
+2026-12-09T15:20:50+09:00 bodytrack_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: Command exited with non-zero status 1 0.40 s 51476 KB 
+2026-12-09T15:20:50+09:00 fluidanimate_w4 stockw4_model bound_dcl  :: Command exited with non-zero status 2 0.00 s 9088 KB 
+2026-12-09T15:20:50+09:00 freqmine_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: Command exited with non-zero status 1 0.26 s 44720 KB 
+2026-12-09T15:20:50+09:00 freqmine_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: Command exited with non-zero status 1 0.33 s 44488 KB 
+2026-12-09T15:20:50+09:00 blackscholes_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: Command exited with non-zero status 1 0.58 s 68108 KB 
+2026-12-09T15:20:50+09:00 blackscholes_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: Command exited with non-zero status 1 0.57 s 68236 KB 
+2026-12-09T15:20:50+09:00 fluidanimate_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: Command exited with non-zero status 1 0.43 s 54360 KB 
+2026-12-09T15:20:50+09:00 fluidanimate_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: Command exited with non-zero status 1 0.35 s 54352 KB 
+2026-12-09T15:20:51+09:00 canneal dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: Command exited with non-zero status 1 2.21 s 198376 KB 
+2026-12-09T15:22:30+09:00 bodytrack dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: CONVERGED 7 59.50 s 89064 KB 
+2026-12-09T15:23:16+09:00 blackscholes dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: CONVERGED 7 105.72 s 126572 KB 
+2026-12-09T15:24:19+09:00 dedup dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: CONVERGED 5 109.20 s 141600 KB 
+2026-12-09T15:25:30+09:00 fluidanimate dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: CONVERGED 6 133.81 s 123272 KB 
+2026-12-09T15:25:44+09:00 freqmine dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: CONVERGED 7 84.51 s 74392 KB 
+2026-12-09T15:25:49+09:00 canneal r0e15 bound --cut-ren 0.0 --cut-exu 0.15 :: CONVERGED 5 299.10 s 408812 KB 
+2026-12-09T15:25:50+09:00 canneal r10e15 bound --cut-ren 0.1 --cut-exu 0.15 :: CONVERGED 5 299.01 s 408872 KB 
+2026-12-09T15:25:51+09:00 canneal r10e10 bound --cut-ren 0.1 --cut-exu 0.1 :: CONVERGED 5 300.72 s 408628 KB 
+2026-12-09T15:25:52+09:00 canneal r0e20 bound --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 5 301.95 s 408752 KB 
+2026-12-09T15:25:53+09:00 canneal r0e5 bound --cut-ren 0.0 --cut-exu 0.05 :: CONVERGED 5 303.01 s 408320 KB 
+2026-12-09T15:25:53+09:00 canneal r10e0 bound --cut-ren 0.1 --cut-exu 0.0 :: CONVERGED 5 303.10 s 408876 KB 
+2026-12-09T15:25:54+09:00 canneal r10e5 bound --cut-ren 0.1 --cut-exu 0.05 :: CONVERGED 5 303.38 s 408728 KB 
+2026-12-09T15:25:55+09:00 canneal r0e10 bound --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 5 305.09 s 408400 KB 
+2026-12-09T15:26:59+09:00 canneal dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: CONVERGED 5 328.88 s 409316 KB 
+2026-12-09T15:27:27+09:00 streamcluster dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: CONVERGED 7 116.72 s 101128 KB 
+2026-12-09T15:27:34+09:00 swaptions dcl_base bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 :: CONVERGED 7 110.31 s 96936 KB 
+2026-12-09T15:28:58+09:00 swaptions_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: CONVERGED 7 118.66 s 100832 KB 
+2026-12-09T15:29:09+09:00 swaptions_w4 stockw4_model bound_dcl  :: CONVERGED 6 94.87 s 99220 KB 
+2026-12-09T15:29:20+09:00 swaptions_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: CONVERGED 7 112.94 s 99840 KB 
+2026-12-09T15:30:31+09:00 bodytrack_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: CONVERGED 6 93.22 s 91916 KB 
+2026-12-09T15:30:40+09:00 bodytrack_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: CONVERGED 6 90.48 s 92616 KB 
+2026-12-09T15:31:01+09:00 bodytrack_w4 stockw4_model bound_dcl  :: CONVERGED 7 101.30 s 92560 KB 
+2026-12-09T15:32:21+09:00 canneal r20e5 bound --cut-ren 0.2 --cut-exu 0.05 :: CONVERGED 5 390.26 s 407680 KB 
+2026-12-09T15:32:28+09:00 canneal r20e10 bound --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 5 395.95 s 407688 KB 
+2026-12-09T15:32:30+09:00 canneal r20e15 bound --cut-ren 0.2 --cut-exu 0.15 :: CONVERGED 5 396.84 s 407896 KB 
+2026-12-09T15:32:36+09:00 canneal r20e20 bound --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 5 402.41 s 407648 KB 
+2026-12-09T15:32:38+09:00 canneal r30e0 bound --cut-ren 0.3 --cut-exu 0.0 :: CONVERGED 5 404.31 s 407652 KB 
+2026-12-09T15:32:39+09:00 canneal r30e5 bound --cut-ren 0.3 --cut-exu 0.05 :: CONVERGED 5 403.36 s 407268 KB 
+2026-12-09T15:32:39+09:00 canneal r20e0 bound --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 5 409.12 s 408020 KB 
+2026-12-09T15:32:41+09:00 canneal r10e20 bound --cut-ren 0.1 --cut-exu 0.2 :: CONVERGED 5 412.02 s 407828 KB 
+2026-12-09T15:33:02+09:00 blackscholes_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: CONVERGED 7 150.81 s 127572 KB 
+2026-12-09T15:33:03+09:00 blackscholes_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: CONVERGED 7 143.48 s 128972 KB 
+2026-12-09T15:33:23+09:00 blackscholes_w4 stockw4_model bound_dcl  :: CONVERGED 7 141.65 s 127660 KB 
+2026-12-09T15:34:24+09:00 freqmine_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: CONVERGED 7 80.48 s 77544 KB 
+2026-12-09T15:34:24+09:00 freqmine_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: CONVERGED 7 82.17 s 77296 KB 
+2026-12-09T15:34:43+09:00 freqmine_w4 stockw4_model bound_dcl  :: CONVERGED 7 80.30 s 77620 KB 
+2026-12-09T15:36:16+09:00 fluidanimate_w4 dclw4_gate bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 :: CONVERGED 7 112.38 s 98548 KB 
+2026-12-09T15:36:20+09:00 fluidanimate_w4 dclw4_mcpR bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 4.5 --dyn ren=0.855 :: CONVERGED 7 115.98 s 99120 KB 
+2026-12-09T15:36:33+09:00 fluidanimate_w4 stockw4_model bound_dcl  :: CONVERGED 7 109.44 s 98592 KB 
+2026-12-09T15:38:27+09:00 canneal r30e20 bound --cut-ren 0.3 --cut-exu 0.2 :: CONVERGED 5 357.13 s 407396 KB 
+2026-12-09T15:38:28+09:00 canneal r30e15 bound --cut-ren 0.3 --cut-exu 0.15 :: CONVERGED 5 359.79 s 407460 KB 
+2026-12-09T15:38:29+09:00 canneal r30e10 bound --cut-ren 0.3 --cut-exu 0.1 :: CONVERGED 5 367.85 s 407488 KB 
+2026-12-09T15:38:32+09:00 canneal r40e0 bound --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 5 356.48 s 407744 KB 
+2026-12-09T15:38:33+09:00 canneal r40e15 bound --cut-ren 0.4 --cut-exu 0.15 :: CONVERGED 5 353.50 s 407580 KB 
+2026-12-09T15:38:34+09:00 canneal r40e10 bound --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 5 354.83 s 407984 KB 
+2026-12-09T15:38:34+09:00 canneal r40e5 bound --cut-ren 0.4 --cut-exu 0.05 :: CONVERGED 5 356.19 s 407736 KB 
+2026-12-09T15:38:36+09:00 canneal r40e20 bound --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 5 354.53 s 408092 KB 
+2026-12-09T15:40:24+09:00 blackscholes r0e10 bound --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 7 116.02 s 126856 KB 
+2026-12-09T15:40:25+09:00 blackscholes r0e5 bound --cut-ren 0.0 --cut-exu 0.05 :: CONVERGED 7 117.59 s 127104 KB 
+2026-12-09T15:40:25+09:00 blackscholes r0e15 bound --cut-ren 0.0 --cut-exu 0.15 :: CONVERGED 7 115.38 s 126680 KB 
+2026-12-09T15:40:31+09:00 blackscholes r10e0 bound --cut-ren 0.1 --cut-exu 0.0 :: CONVERGED 7 117.54 s 128372 KB 
+2026-12-09T15:40:31+09:00 blackscholes r10e5 bound --cut-ren 0.1 --cut-exu 0.05 :: CONVERGED 7 117.07 s 127092 KB 
+2026-12-09T15:40:31+09:00 blackscholes r0e20 bound --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 7 118.62 s 128140 KB 
+2026-12-09T15:40:31+09:00 blackscholes r10e10 bound --cut-ren 0.1 --cut-exu 0.1 :: CONVERGED 7 116.86 s 126824 KB 
+2026-12-09T15:40:33+09:00 blackscholes r10e15 bound --cut-ren 0.1 --cut-exu 0.15 :: CONVERGED 7 116.65 s 126956 KB 
+2026-12-09T15:42:21+09:00 blackscholes r20e0 bound --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 7 116.39 s 127000 KB 
+2026-12-09T15:42:21+09:00 blackscholes r20e5 bound --cut-ren 0.2 --cut-exu 0.05 :: CONVERGED 7 116.64 s 127128 KB 
+2026-12-09T15:42:22+09:00 blackscholes r10e20 bound --cut-ren 0.1 --cut-exu 0.2 :: CONVERGED 7 117.30 s 126792 KB 
+2026-12-09T15:42:26+09:00 blackscholes r20e15 bound --cut-ren 0.2 --cut-exu 0.15 :: CONVERGED 7 115.11 s 126968 KB 
+2026-12-09T15:42:26+09:00 blackscholes r20e10 bound --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 7 115.34 s 126688 KB 
+2026-12-09T15:42:27+09:00 blackscholes r30e0 bound --cut-ren 0.3 --cut-exu 0.0 :: CONVERGED 7 115.55 s 126760 KB 
+2026-12-09T15:42:29+09:00 blackscholes r20e20 bound --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 7 117.77 s 126872 KB 
+2026-12-09T15:42:31+09:00 blackscholes r30e5 bound --cut-ren 0.3 --cut-exu 0.05 :: CONVERGED 7 118.68 s 128164 KB 
+2026-12-09T15:44:18+09:00 blackscholes r30e15 bound --cut-ren 0.3 --cut-exu 0.15 :: CONVERGED 7 116.91 s 126600 KB 
+2026-12-09T15:44:19+09:00 blackscholes r30e20 bound --cut-ren 0.3 --cut-exu 0.2 :: CONVERGED 7 117.50 s 126608 KB 
+2026-12-09T15:44:20+09:00 blackscholes r30e10 bound --cut-ren 0.3 --cut-exu 0.1 :: CONVERGED 7 119.21 s 127632 KB 
+2026-12-09T15:44:23+09:00 blackscholes r40e5 bound --cut-ren 0.4 --cut-exu 0.05 :: CONVERGED 7 116.79 s 126940 KB 
+2026-12-09T15:44:26+09:00 blackscholes r40e10 bound --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 7 119.03 s 128128 KB 
+2026-12-09T15:44:27+09:00 blackscholes r40e0 bound --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 7 121.39 s 127400 KB 
+2026-12-09T15:44:28+09:00 blackscholes r40e15 bound --cut-ren 0.4 --cut-exu 0.15 :: CONVERGED 7 118.90 s 126580 KB 
+2026-12-09T15:44:30+09:00 blackscholes r40e20 bound --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 7 118.53 s 126704 KB 
+2026-12-09T15:45:27+09:00 bodytrack r0e20 bound --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 6 63.91 s 87908 KB 
+2026-12-09T15:45:33+09:00 bodytrack r0e5 bound --cut-ren 0.0 --cut-exu 0.05 :: CONVERGED 7 74.96 s 86548 KB 
+2026-12-09T15:45:34+09:00 bodytrack r0e10 bound --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 7 74.63 s 86952 KB 
+2026-12-09T15:45:34+09:00 bodytrack r0e15 bound --cut-ren 0.0 --cut-exu 0.15 :: CONVERGED 7 73.84 s 87556 KB 
+2026-12-09T15:45:36+09:00 bodytrack r10e15 bound --cut-ren 0.1 --cut-exu 0.15 :: CONVERGED 6 65.66 s 86644 KB 
+2026-12-09T15:45:39+09:00 bodytrack r10e5 bound --cut-ren 0.1 --cut-exu 0.05 :: CONVERGED 7 72.11 s 87400 KB 
+2026-12-09T15:45:39+09:00 bodytrack r10e0 bound --cut-ren 0.1 --cut-exu 0.0 :: CONVERGED 7 73.56 s 87352 KB 
+2026-12-09T15:45:40+09:00 bodytrack r10e10 bound --cut-ren 0.1 --cut-exu 0.1 :: CONVERGED 7 71.81 s 87244 KB 
+2026-12-09T15:46:33+09:00 bodytrack r10e20 bound --cut-ren 0.1 --cut-exu 0.2 :: CONVERGED 6 66.07 s 86816 KB 
+2026-12-09T15:46:44+09:00 bodytrack r20e15 bound --cut-ren 0.2 --cut-exu 0.15 :: CONVERGED 6 68.20 s 87828 KB 
+2026-12-09T15:46:46+09:00 bodytrack r20e20 bound --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 6 66.58 s 87180 KB 
+2026-12-09T15:46:48+09:00 bodytrack r20e0 bound --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 7 74.32 s 87080 KB 
+2026-12-09T15:46:48+09:00 bodytrack r20e10 bound --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 7 73.88 s 87192 KB 
+2026-12-09T15:46:48+09:00 bodytrack r20e5 bound --cut-ren 0.2 --cut-exu 0.05 :: CONVERGED 7 74.54 s 87644 KB 
+2026-12-09T15:46:54+09:00 bodytrack r30e0 bound --cut-ren 0.3 --cut-exu 0.0 :: CONVERGED 7 74.83 s 87276 KB 
+2026-12-09T15:46:56+09:00 bodytrack r30e5 bound --cut-ren 0.3 --cut-exu 0.05 :: CONVERGED 7 76.38 s 87216 KB 
+2026-12-09T15:47:41+09:00 bodytrack r30e10 bound --cut-ren 0.3 --cut-exu 0.1 :: CONVERGED 7 68.62 s 86888 KB 
+2026-12-09T15:47:47+09:00 bodytrack r30e15 bound --cut-ren 0.3 --cut-exu 0.15 :: CONVERGED 6 63.66 s 86988 KB 
+2026-12-09T15:47:52+09:00 bodytrack r30e20 bound --cut-ren 0.3 --cut-exu 0.2 :: CONVERGED 6 66.35 s 86780 KB 
+2026-12-09T15:47:53+09:00 bodytrack r40e10 bound --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 6 64.99 s 86580 KB 
+2026-12-09T15:47:58+09:00 bodytrack r40e15 bound --cut-ren 0.4 --cut-exu 0.15 :: CONVERGED 6 63.67 s 87424 KB 
+2026-12-09T15:48:01+09:00 bodytrack r40e20 bound --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 6 65.32 s 86708 KB 
+2026-12-09T15:48:02+09:00 bodytrack r40e5 bound --cut-ren 0.4 --cut-exu 0.05 :: CONVERGED 7 73.90 s 87152 KB 
+2026-12-09T15:48:02+09:00 bodytrack r40e0 bound --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 7 74.55 s 87828 KB 
+2026-12-09T15:49:19+09:00 dedup r0e5 bound --cut-ren 0.0 --cut-exu 0.05 :: CONVERGED 5 97.19 s 140616 KB 
+2026-12-09T15:49:24+09:00 dedup r0e10 bound --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 5 96.08 s 140996 KB 
+2026-12-09T15:49:30+09:00 dedup r0e15 bound --cut-ren 0.0 --cut-exu 0.15 :: CONVERGED 5 98.05 s 140424 KB 
+2026-12-09T15:49:31+09:00 dedup r0e20 bound --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 5 97.24 s 139716 KB 
+2026-12-09T15:49:37+09:00 dedup r10e5 bound --cut-ren 0.1 --cut-exu 0.05 :: CONVERGED 5 95.32 s 139476 KB 
+2026-12-09T15:49:39+09:00 dedup r10e10 bound --cut-ren 0.1 --cut-exu 0.1 :: CONVERGED 5 97.28 s 140428 KB 
+2026-12-09T15:49:40+09:00 dedup r10e15 bound --cut-ren 0.1 --cut-exu 0.15 :: CONVERGED 5 97.45 s 139752 KB 
+2026-12-09T15:49:40+09:00 dedup r10e0 bound --cut-ren 0.1 --cut-exu 0.0 :: CONVERGED 5 101.74 s 140648 KB 
+2026-12-09T15:50:58+09:00 dedup r10e20 bound --cut-ren 0.1 --cut-exu 0.2 :: CONVERGED 5 99.01 s 139984 KB 
+2026-12-09T15:51:01+09:00 dedup r20e0 bound --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 5 97.06 s 140296 KB 
+2026-12-09T15:51:06+09:00 dedup r20e10 bound --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 5 95.71 s 139484 KB 
+2026-12-09T15:51:08+09:00 dedup r20e5 bound --cut-ren 0.2 --cut-exu 0.05 :: CONVERGED 5 97.91 s 139888 KB 
+2026-12-09T15:51:16+09:00 dedup r20e15 bound --cut-ren 0.2 --cut-exu 0.15 :: CONVERGED 5 99.78 s 140500 KB 
+2026-12-09T15:51:17+09:00 dedup r30e0 bound --cut-ren 0.3 --cut-exu 0.0 :: CONVERGED 5 97.51 s 140388 KB 
+2026-12-09T15:51:17+09:00 dedup r30e5 bound --cut-ren 0.3 --cut-exu 0.05 :: CONVERGED 5 97.60 s 139480 KB 
+2026-12-09T15:51:18+09:00 dedup r20e20 bound --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 5 98.39 s 140124 KB 
+2026-12-09T15:52:17+09:00 dedup r30e10 bound --cut-ren 0.3 --cut-exu 0.1 :: CONVERGED 5 79.00 s 139588 KB 
+2026-12-09T15:52:19+09:00 dedup r30e15 bound --cut-ren 0.3 --cut-exu 0.15 :: CONVERGED 5 78.07 s 140152 KB 
+2026-12-09T15:52:22+09:00 dedup r30e20 bound --cut-ren 0.3 --cut-exu 0.2 :: CONVERGED 5 76.16 s 139932 KB 
+2026-12-09T15:52:23+09:00 dedup r40e0 bound --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 5 74.91 s 140504 KB 
+2026-12-09T15:52:28+09:00 dedup r40e10 bound --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 5 70.50 s 140684 KB 
+2026-12-09T15:52:28+09:00 dedup r40e5 bound --cut-ren 0.4 --cut-exu 0.05 :: CONVERGED 5 71.23 s 140388 KB 
+2026-12-09T15:52:28+09:00 dedup r40e20 bound --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 5 70.19 s 140688 KB 
+2026-12-09T15:52:28+09:00 dedup r40e15 bound --cut-ren 0.4 --cut-exu 0.15 :: CONVERGED 5 70.75 s 140940 KB 
+2026-12-09T15:53:14+09:00 fluidanimate r0e10 bound --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 5 55.19 s 123044 KB 
+2026-12-09T15:53:18+09:00 fluidanimate r0e15 bound --cut-ren 0.0 --cut-exu 0.15 :: CONVERGED 5 55.10 s 122544 KB 
+2026-12-09T15:53:19+09:00 fluidanimate r0e20 bound --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 5 55.22 s 122664 KB 
+2026-12-09T15:53:22+09:00 fluidanimate r0e5 bound --cut-ren 0.0 --cut-exu 0.05 :: CONVERGED 6 64.76 s 122616 KB 
+2026-12-09T15:53:24+09:00 fluidanimate r10e10 bound --cut-ren 0.1 --cut-exu 0.1 :: CONVERGED 5 56.00 s 122796 KB 
+2026-12-09T15:53:24+09:00 fluidanimate r10e15 bound --cut-ren 0.1 --cut-exu 0.15 :: CONVERGED 5 55.96 s 122508 KB 
+2026-12-09T15:53:33+09:00 fluidanimate r10e0 bound --cut-ren 0.1 --cut-exu 0.0 :: CONVERGED 6 65.51 s 123168 KB 
+2026-12-09T15:53:33+09:00 fluidanimate r10e5 bound --cut-ren 0.1 --cut-exu 0.05 :: CONVERGED 6 65.57 s 123732 KB 
+2026-12-09T15:54:10+09:00 fluidanimate r10e20 bound --cut-ren 0.1 --cut-exu 0.2 :: CONVERGED 5 55.79 s 122680 KB 
+2026-12-09T15:54:15+09:00 fluidanimate r20e5 bound --cut-ren 0.2 --cut-exu 0.05 :: CONVERGED 5 55.95 s 122448 KB 
+2026-12-09T15:54:18+09:00 fluidanimate r20e10 bound --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 5 56.13 s 122776 KB 
+2026-12-09T15:54:19+09:00 fluidanimate r20e15 bound --cut-ren 0.2 --cut-exu 0.15 :: CONVERGED 5 54.98 s 123040 KB 
+2026-12-09T15:54:19+09:00 fluidanimate r20e20 bound --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 5 55.29 s 122288 KB 
+2026-12-09T15:54:23+09:00 fluidanimate r20e0 bound --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 6 65.54 s 122812 KB 
+2026-12-09T15:54:29+09:00 fluidanimate r30e5 bound --cut-ren 0.3 --cut-exu 0.05 :: CONVERGED 5 55.99 s 122252 KB 
+2026-12-09T15:54:38+09:00 fluidanimate r30e0 bound --cut-ren 0.3 --cut-exu 0.0 :: CONVERGED 6 65.17 s 124252 KB 
+2026-12-09T15:55:06+09:00 fluidanimate r30e10 bound --cut-ren 0.3 --cut-exu 0.1 :: CONVERGED 5 55.75 s 122456 KB 
+2026-12-09T15:55:10+09:00 fluidanimate r30e15 bound --cut-ren 0.3 --cut-exu 0.15 :: CONVERGED 5 55.64 s 122712 KB 
+2026-12-09T15:55:13+09:00 fluidanimate r30e20 bound --cut-ren 0.3 --cut-exu 0.2 :: CONVERGED 5 55.59 s 122764 KB 
+2026-12-09T15:55:15+09:00 fluidanimate r40e5 bound --cut-ren 0.4 --cut-exu 0.05 :: CONVERGED 5 55.80 s 122048 KB 
+2026-12-09T15:55:19+09:00 fluidanimate r40e10 bound --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 5 55.61 s 122628 KB 
+2026-12-09T15:55:24+09:00 fluidanimate r40e0 bound --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 6 65.32 s 123004 KB 
+2026-12-09T15:55:24+09:00 fluidanimate r40e15 bound --cut-ren 0.4 --cut-exu 0.15 :: CONVERGED 5 54.99 s 122692 KB 
+2026-12-09T15:55:33+09:00 freqmine r0e5 bound --cut-ren 0.0 --cut-exu 0.05 :: CONVERGED 5 27.85 s 72532 KB 
+2026-12-09T15:55:33+09:00 fluidanimate r40e20 bound --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 5 55.04 s 122568 KB 
+2026-12-09T15:55:49+09:00 freqmine r0e10 bound --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 7 38.56 s 73832 KB 
+2026-12-09T15:55:52+09:00 freqmine r0e15 bound --cut-ren 0.0 --cut-exu 0.15 :: CONVERGED 7 38.55 s 73552 KB 
+2026-12-09T15:55:54+09:00 freqmine r0e20 bound --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 7 38.49 s 73864 KB 
+2026-12-09T15:55:57+09:00 freqmine r10e0 bound --cut-ren 0.1 --cut-exu 0.0 :: CONVERGED 7 38.59 s 73680 KB 
+2026-12-09T15:55:58+09:00 freqmine r10e5 bound --cut-ren 0.1 --cut-exu 0.05 :: CONVERGED 6 33.50 s 73432 KB 
+2026-12-09T15:56:03+09:00 freqmine r10e10 bound --cut-ren 0.1 --cut-exu 0.1 :: CONVERGED 7 38.40 s 73516 KB 
+2026-12-09T15:56:13+09:00 freqmine r10e15 bound --cut-ren 0.1 --cut-exu 0.15 :: CONVERGED 7 39.36 s 73640 KB 
+2026-12-09T15:56:13+09:00 freqmine r10e20 bound --cut-ren 0.1 --cut-exu 0.2 :: CONVERGED 7 39.43 s 73720 KB 
+2026-12-09T15:56:17+09:00 freqmine r20e0 bound --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 5 28.54 s 72652 KB 
+2026-12-09T15:56:31+09:00 freqmine r20e5 bound --cut-ren 0.2 --cut-exu 0.05 :: CONVERGED 7 38.80 s 73412 KB 
+2026-12-09T15:56:32+09:00 freqmine r30e0 bound --cut-ren 0.3 --cut-exu 0.0 :: CONVERGED 5 28.88 s 72796 KB 
+2026-12-09T15:56:32+09:00 freqmine r20e10 bound --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 7 38.66 s 73984 KB 
+2026-12-09T15:56:36+09:00 freqmine r20e15 bound --cut-ren 0.2 --cut-exu 0.15 :: CONVERGED 7 38.55 s 73544 KB 
+2026-12-09T15:56:36+09:00 freqmine r20e20 bound --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 7 38.45 s 73656 KB 
+2026-12-09T15:56:51+09:00 freqmine r30e5 bound --cut-ren 0.3 --cut-exu 0.05 :: CONVERGED 7 38.52 s 73772 KB 
+2026-12-09T15:56:52+09:00 freqmine r30e10 bound --cut-ren 0.3 --cut-exu 0.1 :: CONVERGED 7 38.62 s 73748 KB 
+2026-12-09T15:56:56+09:00 freqmine r30e15 bound --cut-ren 0.3 --cut-exu 0.15 :: CONVERGED 7 38.57 s 73832 KB 
+2026-12-09T15:57:09+09:00 freqmine r30e20 bound --cut-ren 0.3 --cut-exu 0.2 :: CONVERGED 7 38.80 s 73196 KB 
+2026-12-09T15:57:10+09:00 freqmine r40e0 bound --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 7 38.76 s 73736 KB 
+2026-12-09T15:57:11+09:00 freqmine r40e5 bound --cut-ren 0.4 --cut-exu 0.05 :: CONVERGED 7 38.60 s 73676 KB 
+2026-12-09T15:57:15+09:00 freqmine r40e10 bound --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 7 39.35 s 73944 KB 
+2026-12-09T15:57:16+09:00 freqmine r40e15 bound --cut-ren 0.4 --cut-exu 0.15 :: CONVERGED 7 39.42 s 73784 KB 
+2026-12-09T15:57:30+09:00 freqmine r40e20 bound --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 7 38.57 s 73508 KB 
+2026-12-09T15:57:53+09:00 streamcluster r0e10 bound --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 7 57.60 s 101424 KB 
+2026-12-09T15:57:56+09:00 streamcluster r0e5 bound --cut-ren 0.0 --cut-exu 0.05 :: CONVERGED 8 64.94 s 101440 KB 
+2026-12-09T15:58:07+09:00 streamcluster r0e15 bound --cut-ren 0.0 --cut-exu 0.15 :: CONVERGED 7 57.31 s 101600 KB 
+2026-12-09T15:58:08+09:00 streamcluster r0e20 bound --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 7 57.38 s 101716 KB 
+2026-12-09T15:58:12+09:00 streamcluster r10e5 bound --cut-ren 0.1 --cut-exu 0.05 :: CONVERGED 7 56.74 s 101224 KB 
+2026-12-09T15:58:12+09:00 streamcluster r10e10 bound --cut-ren 0.1 --cut-exu 0.1 :: CONVERGED 7 56.77 s 101092 KB 
+2026-12-09T15:58:16+09:00 streamcluster r10e0 bound --cut-ren 0.1 --cut-exu 0.0 :: CONVERGED 8 64.79 s 101508 KB 
+2026-12-09T15:58:29+09:00 streamcluster r10e15 bound --cut-ren 0.1 --cut-exu 0.15 :: CONVERGED 7 58.99 s 100980 KB 
+2026-12-09T15:58:52+09:00 streamcluster r10e20 bound --cut-ren 0.1 --cut-exu 0.2 :: CONVERGED 7 58.44 s 101316 KB 
+2026-12-09T15:59:03+09:00 streamcluster r20e0 bound --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 8 66.76 s 101532 KB 
+2026-12-09T15:59:06+09:00 streamcluster r20e5 bound --cut-ren 0.2 --cut-exu 0.05 :: CONVERGED 7 58.82 s 101644 KB 
+2026-12-09T15:59:07+09:00 streamcluster r20e10 bound --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 7 58.87 s 101724 KB 
+2026-12-09T15:59:11+09:00 streamcluster r20e15 bound --cut-ren 0.2 --cut-exu 0.15 :: CONVERGED 7 58.94 s 100208 KB 
+2026-12-09T15:59:11+09:00 streamcluster r20e20 bound --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 7 58.81 s 101664 KB 
+2026-12-09T15:59:22+09:00 streamcluster r30e0 bound --cut-ren 0.3 --cut-exu 0.0 :: CONVERGED 8 66.42 s 101372 KB 
+2026-12-09T15:59:26+09:00 streamcluster r30e5 bound --cut-ren 0.3 --cut-exu 0.05 :: CONVERGED 7 56.74 s 101188 KB 
+2026-12-09T15:59:50+09:00 streamcluster r30e10 bound --cut-ren 0.3 --cut-exu 0.1 :: CONVERGED 7 57.85 s 101688 KB 
+2026-12-09T16:00:00+09:00 streamcluster r30e15 bound --cut-ren 0.3 --cut-exu 0.15 :: CONVERGED 7 57.22 s 101552 KB 
+2026-12-09T16:00:04+09:00 streamcluster r30e20 bound --cut-ren 0.3 --cut-exu 0.2 :: CONVERGED 7 58.37 s 101388 KB 
+2026-12-09T16:00:09+09:00 streamcluster r40e5 bound --cut-ren 0.4 --cut-exu 0.05 :: CONVERGED 7 58.35 s 101040 KB 
+2026-12-09T16:00:10+09:00 streamcluster r40e10 bound --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 7 58.43 s 99972 KB 
+2026-12-09T16:00:12+09:00 streamcluster r40e0 bound --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 8 65.74 s 101432 KB 
+2026-12-09T16:00:21+09:00 streamcluster r40e15 bound --cut-ren 0.4 --cut-exu 0.15 :: CONVERGED 7 58.80 s 100880 KB 
+2026-12-09T16:00:24+09:00 streamcluster r40e20 bound --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 7 58.77 s 101388 KB 
+2026-12-09T16:00:39+09:00 swaptions r0e5 bound --cut-ren 0.0 --cut-exu 0.05 :: CONVERGED 6 49.55 s 97612 KB 
+2026-12-09T16:00:51+09:00 swaptions r10e0 bound --cut-ren 0.1 --cut-exu 0.0 :: CONVERGED 5 41.64 s 96200 KB 
+2026-12-09T16:00:57+09:00 swaptions r0e10 bound --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 7 56.18 s 98196 KB 
+2026-12-09T16:01:00+09:00 swaptions r0e15 bound --cut-ren 0.0 --cut-exu 0.15 :: CONVERGED 7 55.54 s 98176 KB 
+2026-12-09T16:01:05+09:00 swaptions r0e20 bound --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 7 55.52 s 97564 KB 
+2026-12-09T16:01:09+09:00 swaptions r10e5 bound --cut-ren 0.1 --cut-exu 0.05 :: CONVERGED 7 56.16 s 98204 KB 
+2026-12-09T16:01:17+09:00 swaptions r10e10 bound --cut-ren 0.1 --cut-exu 0.1 :: CONVERGED 7 55.65 s 98032 KB 
+2026-12-09T16:01:20+09:00 swaptions r10e15 bound --cut-ren 0.1 --cut-exu 0.15 :: CONVERGED 7 55.73 s 97864 KB 
+2026-12-09T16:01:25+09:00 swaptions r20e0 bound --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 4 33.59 s 94376 KB 
+2026-12-09T16:01:34+09:00 swaptions r10e20 bound --cut-ren 0.1 --cut-exu 0.2 :: CONVERGED 7 54.49 s 97424 KB 
+2026-12-09T16:01:52+09:00 swaptions r20e5 bound --cut-ren 0.2 --cut-exu 0.05 :: CONVERGED 7 55.37 s 97680 KB 
+2026-12-09T16:01:55+09:00 swaptions r20e10 bound --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 7 55.44 s 98288 KB 
+2026-12-09T16:02:00+09:00 swaptions r20e15 bound --cut-ren 0.2 --cut-exu 0.15 :: CONVERGED 7 55.30 s 97088 KB 
+2026-12-09T16:02:03+09:00 swaptions r20e20 bound --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 7 54.68 s 97428 KB 
+2026-12-09T16:02:04+09:00 swaptions r30e0 bound --cut-ren 0.3 --cut-exu 0.0 :: CONVERGED 6 47.61 s 97016 KB 
+2026-12-09T16:02:15+09:00 swaptions r30e5 bound --cut-ren 0.3 --cut-exu 0.05 :: CONVERGED 7 55.27 s 97264 KB 
+2026-12-09T16:02:21+09:00 swaptions r30e10 bound --cut-ren 0.3 --cut-exu 0.1 :: CONVERGED 7 55.53 s 97808 KB 
+2026-12-09T16:02:29+09:00 swaptions r30e15 bound --cut-ren 0.3 --cut-exu 0.15 :: CONVERGED 7 55.38 s 97216 KB 
+2026-12-09T16:02:47+09:00 swaptions r30e20 bound --cut-ren 0.3 --cut-exu 0.2 :: CONVERGED 7 55.22 s 97772 KB 
+2026-12-09T16:02:50+09:00 swaptions r40e0 bound --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 7 55.24 s 97724 KB 
+2026-12-09T16:02:55+09:00 swaptions r40e5 bound --cut-ren 0.4 --cut-exu 0.05 :: CONVERGED 7 55.03 s 97208 KB 
+2026-12-09T16:02:58+09:00 swaptions r40e10 bound --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 7 55.09 s 98032 KB 
+2026-12-09T16:02:59+09:00 swaptions r40e15 bound --cut-ren 0.4 --cut-exu 0.15 :: CONVERGED 7 55.12 s 97576 KB 
+2026-12-09T16:03:10+09:00 swaptions r40e20 bound --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 7 54.18 s 97720 KB 
+2026-12-09T16:05:44+09:00 canneal dcl_r0e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 5 203.76 s 409476 KB 
+2026-12-09T16:05:53+09:00 canneal dcl_r0e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 5 204.00 s 409452 KB 
+2026-12-09T16:06:12+09:00 canneal dcl_r20e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 5 204.43 s 409472 KB 
+2026-12-09T16:06:14+09:00 canneal dcl_r20e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 5 204.25 s 409236 KB 
+2026-12-09T16:06:20+09:00 canneal dcl_r20e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 5 204.55 s 409508 KB 
+2026-12-09T16:06:23+09:00 canneal dcl_r40e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 5 204.50 s 409588 KB 
+2026-12-09T16:06:24+09:00 canneal dcl_r40e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 5 204.39 s 409296 KB 
+2026-12-09T16:06:34+09:00 canneal dcl_r40e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 5 204.74 s 409720 KB 
+2026-12-09T16:07:02+09:00 blackscholes dcl_r0e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 7 77.70 s 126980 KB 
+2026-12-09T16:07:12+09:00 blackscholes dcl_r0e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 7 78.46 s 127012 KB 
+2026-12-09T16:07:29+09:00 blackscholes dcl_r20e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 7 77.27 s 127008 KB 
+2026-12-09T16:07:32+09:00 blackscholes dcl_r20e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 7 77.35 s 127160 KB 
+2026-12-09T16:07:37+09:00 blackscholes dcl_r20e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 7 77.23 s 126700 KB 
+2026-12-09T16:07:40+09:00 blackscholes dcl_r40e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 7 77.43 s 127988 KB 
+2026-12-09T16:07:41+09:00 blackscholes dcl_r40e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 7 77.42 s 127148 KB 
+2026-12-09T16:07:45+09:00 bodytrack dcl_r0e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 6 42.91 s 87952 KB 
+2026-12-09T16:07:52+09:00 blackscholes dcl_r40e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 7 77.76 s 127188 KB 
+2026-12-09T16:07:54+09:00 bodytrack dcl_r0e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 6 41.90 s 88100 KB 
+2026-12-09T16:08:14+09:00 bodytrack dcl_r20e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 6 42.09 s 88108 KB 
+2026-12-09T16:08:18+09:00 bodytrack dcl_r20e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 7 48.91 s 89068 KB 
+2026-12-09T16:08:20+09:00 bodytrack dcl_r20e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 6 42.84 s 87924 KB 
+2026-12-09T16:08:24+09:00 bodytrack dcl_r40e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 6 42.61 s 88292 KB 
+2026-12-09T16:08:27+09:00 bodytrack dcl_r40e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 6 42.01 s 88400 KB 
+2026-12-09T16:08:29+09:00 bodytrack dcl_r40e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 7 48.83 s 88872 KB 
+2026-12-09T16:08:57+09:00 dedup dcl_r0e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 5 65.10 s 141716 KB 
+2026-12-09T16:08:59+09:00 dedup dcl_r0e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 5 65.22 s 140728 KB 
+2026-12-09T16:09:19+09:00 dedup dcl_r20e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 5 64.94 s 141812 KB 
+2026-12-09T16:09:23+09:00 dedup dcl_r20e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 5 65.10 s 140804 KB 
+2026-12-09T16:09:25+09:00 dedup dcl_r20e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 5 65.13 s 141456 KB 
+2026-12-09T16:09:29+09:00 dedup dcl_r40e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 5 64.76 s 141628 KB 
+2026-12-09T16:09:32+09:00 dedup dcl_r40e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 5 64.98 s 141708 KB 
+2026-12-09T16:09:34+09:00 dedup dcl_r40e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 5 65.04 s 142160 KB 
+2026-12-09T16:09:52+09:00 fluidanimate dcl_r0e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 5 54.95 s 122904 KB 
+2026-12-09T16:09:54+09:00 fluidanimate dcl_r0e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 5 55.48 s 122900 KB 
+2026-12-09T16:10:14+09:00 fluidanimate dcl_r20e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 5 55.47 s 123596 KB 
+2026-12-09T16:10:18+09:00 fluidanimate dcl_r20e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 5 54.97 s 123016 KB 
+2026-12-09T16:10:20+09:00 fluidanimate dcl_r20e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 5 54.85 s 122808 KB 
+2026-12-09T16:10:24+09:00 fluidanimate dcl_r40e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 5 55.16 s 122820 KB 
+2026-12-09T16:10:27+09:00 fluidanimate dcl_r40e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 5 55.52 s 122900 KB 
+2026-12-09T16:10:30+09:00 fluidanimate dcl_r40e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 5 55.86 s 122928 KB 
+2026-12-09T16:10:31+09:00 freqmine dcl_r0e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 7 39.24 s 74716 KB 
+2026-12-09T16:10:33+09:00 freqmine dcl_r0e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 7 38.71 s 74896 KB 
+2026-12-09T16:10:53+09:00 freqmine dcl_r20e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 7 38.63 s 74920 KB 
+2026-12-09T16:10:57+09:00 freqmine dcl_r20e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 7 38.64 s 74948 KB 
+2026-12-09T16:10:59+09:00 freqmine dcl_r20e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 7 38.71 s 74908 KB 
+2026-12-09T16:11:03+09:00 freqmine dcl_r40e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 7 39.17 s 74776 KB 
+2026-12-09T16:11:06+09:00 freqmine dcl_r40e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 7 38.57 s 74024 KB 
+2026-12-09T16:11:09+09:00 freqmine dcl_r40e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 7 38.53 s 74956 KB 
+2026-12-09T16:11:29+09:00 streamcluster dcl_r0e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 7 57.57 s 102496 KB 
+2026-12-09T16:11:31+09:00 streamcluster dcl_r0e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 7 57.69 s 101884 KB 
+2026-12-09T16:11:51+09:00 streamcluster dcl_r20e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 7 58.36 s 103236 KB 
+2026-12-09T16:11:55+09:00 streamcluster dcl_r20e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 7 58.43 s 101572 KB 
+2026-12-09T16:11:57+09:00 streamcluster dcl_r20e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 7 58.53 s 102740 KB 
+2026-12-09T16:12:01+09:00 streamcluster dcl_r40e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 7 57.58 s 102716 KB 
+2026-12-09T16:12:04+09:00 streamcluster dcl_r40e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 7 57.66 s 101960 KB 
+2026-12-09T16:12:07+09:00 streamcluster dcl_r40e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 7 58.33 s 102696 KB 
+2026-12-09T16:12:25+09:00 swaptions dcl_r0e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.1 :: CONVERGED 7 55.68 s 97312 KB 
+2026-12-09T16:12:27+09:00 swaptions dcl_r0e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.0 --cut-exu 0.2 :: CONVERGED 7 55.83 s 98548 KB 
+2026-12-09T16:12:46+09:00 swaptions dcl_r20e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.0 :: CONVERGED 7 55.05 s 98964 KB 
+2026-12-09T16:12:50+09:00 swaptions dcl_r20e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.1 :: CONVERGED 7 54.88 s 98908 KB 
+2026-12-09T16:12:52+09:00 swaptions dcl_r20e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.2 --cut-exu 0.2 :: CONVERGED 7 54.85 s 98968 KB 
+2026-12-09T16:12:55+09:00 swaptions dcl_r40e0 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.0 :: CONVERGED 7 54.59 s 99016 KB 
+2026-12-09T16:12:58+09:00 swaptions dcl_r40e10 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.1 :: CONVERGED 7 54.20 s 98396 KB 
+2026-12-09T16:13:00+09:00 swaptions dcl_r40e20 bound_dcl --dcl-es 2.7016e-11 --dcl-rint 0.1140 --dcl-rfp 0.1387 --dcl-cpi 10.5 --cut-ren 0.4 --cut-exu 0.2 :: CONVERGED 7 53.39 s 97968 KB 
