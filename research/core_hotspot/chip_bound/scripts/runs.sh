@@ -17,7 +17,7 @@ job() { a=$1; pol=$2; bl=$3; tag=$4; shift 4
   n=$(cat $St/nrecords); W=$D/work/${a}_$pol/$bl/$tag
   [ -f $W/bound_$tag.json ] && return 0
   B=""
-  if [ $bl = corr ]; then f=${ACC[$a]}; B="$DCL --acct bus=0.5,fpu=${f%,*},rob=${f#*,}"; fi
+  if [ $bl = corr ]; then f=${ACC[$a]}; B="$DCL --acct bus=0.5,fpu=${f%,*},rob=${f#*,}"; [ $pol = waffle ] && B="$B --allow-fg-acct"; fi
   mkdir -p $W; ln -sfn $In $W/inputs
   /usr/bin/time -f "%e s %M KB" nice -n ${NICE:-5} python3 $S/bound_chip.py $St $W --dumps 0-$((n - 2)) \
     --energy $R/hf/pw/energy --rconv ${RCONV:-0.14} --tag $tag $B "$@" > $W/run.log 2>&1

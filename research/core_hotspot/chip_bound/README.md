@@ -1,6 +1,6 @@
 # chip_bound: 칩·코어 단위 knob의 온도 상한 (gem5 없음)
 
-owner 연구 노트(팀 보고서 문장 아님). gem5 실행·빌드 없음. HF 팀 run(8앱, 22 nm, base/waffle)의 per-record McPAT 입력, 팀 에너지 모델·누설 표, HotSpot 재실행만 썼다. 열 루프는 `bound_hotspot`·`synergy_check`·`exu_bound`와 같다(r_convec 0.14, records 0..n-2, 자기 전력 정상 상태 + transient, leakage loop를 0.02 K 규칙까지). thermal run 384개 모두 수렴했다(`logs/runs.log`; 그 안의 non-zero 15줄은 아래 C-state 버그 수정 전 시도이고 모두 다시 돌렸다).
+owner 연구 노트(팀 보고서 문장 아님). gem5 실행·빌드 없음. HF 팀 run(8앱, 22 nm, base/waffle)의 per-record McPAT 입력, 팀 에너지 모델·누설 표, HotSpot 재실행만 썼다. 열 루프는 `bound_hotspot`·`synergy_check`·`exu_bound`와 같다(r_convec 0.14, records 0..n-2, 자기 전력 정상 상태 + transient, leakage loop를 0.02 K 규칙까지). thermal run 384개(+ 검증용 10개) 모두 수렴했다(`logs/runs.log`; 그 안의 non-zero 15줄은 아래 C-state 버그 수정 전 시도이고 모두 다시 돌렸다).
 
 **기준선**
 - `stock`: 팀 McPAT 회계 그대로(= `bound_hotspot` base, 예: freqmine 356.696 K 재현).
@@ -57,9 +57,96 @@ owner 연구 노트(팀 보고서 문장 아님). gem5 실행·빌드 없음. HF
 - gem5 구현에 필요한 것: 어떤 기법으로 lsu 이벤트당 에너지를 줄일지 정해야 한다(예: L1D way prediction, LSQ 검색 축소). 이 표는 그 상한일 뿐이다. counter(예측 적중 등)와 McPAT dcache/LSQ 분리가 필요하다. 비용은 기법에 달려 있고 여기서 평가하지 않았다.
 
 **하위권 근거**
-- hottest-k: hot1은 자기 블록에서 −1.14 K가 나지만 peak은 −0.59 K만 준다. 다음 tile이 0.02–0.2 K 차이로 바로 열점이 된다(corr hottest 4 tile이 0.2 K 안에 있다, `table_base.md`). 비용은 그 core의 감속(19–25%)이 barrier로 전체에 걸린다고 두었다. slack을 고려해도 dedup(8.4%)과 canneal·streamcluster(5–9%)를 빼면 20–25%다.
+- hottest-k: hot1은 자기 블록에서 −1.14 K가 나지만 peak은 −0.59 K만 준다. 다음 tile이 0.02–0.2 K 차이로 바로 열점이 된다(corr에서 2위 tile과의 차이 0–0.19 K, `table_base.md`). 비용은 그 core의 감속(19–25%)이 barrier로 전체에 걸린다고 두었다. slack을 고려해도 dedup(8.4%)과 canneal·streamcluster(5–9%)를 빼면 20–25%다.
 - NoC: router 열점 앱만 의미가 있다. canneal(router9) −0.71 / −1.01 K(25/50%, corr), streamcluster(corr에서 router9) −0.47 / −0.70 K. 다른 앱은 ≤ −0.25 K다.
 - mmu: ≤ −1.03 K(stock), corr 평균 −0.21 K.
+
+## 기존 실행 결과로 검증 (gem5 실행 없음)
+
+### V1. 후처리 상한의 신뢰도: static width gem5 run과 대조 (`table_validate_width.md`, `validate/width_check.json`, `scripts/validate_width.py`)
+같은 루프로 두 값을 비교했다. 예측은 폭 8 HF run의 ren/exu 동적 전력에 비율을 곱한 값이다(`issue_width/bound`, cycle·이벤트 변화 없음). 측정은 그 폭으로 돌린 gem5 run을 같은 에너지 모델, 같은 비율 case, 같은 열 루프에 넣은 값이다(`issue_width/summary_runs.json`). 4앱, LP=1, base, stock 회계다.
+
+| config | case | 예측 K | 측정 K | 오차(측정−예측) 평균 (앱 범위) | 측정의 이벤트 변화 몫 | cycles |
+| --- | --- | --- | --- | --- | --- | --- |
+| I4 | McPAT exu ×0.8 | −2.75 | −2.79 | −0.04 (−0.19 ~ +0.05) | −0.06 | +0.36% |
+| I4 | full (+누설·면적) | −2.96 | −3.00 | −0.04 (−0.19 ~ +0.04) | −0.06 | +0.36% |
+| R4 | cons (ren ×0.610) | −2.91 | −4.00 | −1.09 (−2.37 ~ −0.01) | −1.30 | +4.09% |
+| RI4 | McPAT ren ×0.418, exu ×0.8 | −6.65 | −7.43 | −0.78 (−1.62 ~ −0.01) | −1.33 | +4.14% |
+| RI4 | full | −5.36 | −6.22 | −0.87 (−1.82 ~ −0.01) | −1.33 | +4.14% |
+
+- **cycle이 안 바뀌면 오차는 앱별 ±0.2 K(평균 1%)다**(I4).
+- **cycle이 늘면 gem5 쪽이 더 식는다.** 같은 일을 더 긴 시간에 하므로 이벤트 전력이 준다. 후처리는 이 몫을 넣지 않는다. 오차는 cycle 증가에 비례한다: freqmine +7.05% → −2.37 K, bodytrack +6.51% → −1.10 K, swaptions +2.48% → −0.86 K, blackscholes +0.31% → −0.01 K. 대략 −0.3 K / cycle %다.
+- 이벤트 변화 몫을 빼면 남는 차이는 +0.01 ~ +0.48 K다(예측이 약간 큼, 비가산성).
+- **이번 knob에 쓰는 신뢰 범위:**
+  - cycle을 바꾸지 않는 컷(lsu, mmu, NoC, C-state의 전력 부분): ±0.2 K, 그리고 컷 크기의 약 10%(비가산성, 0.5 K 이하).
+  - 감속이 따르는 knob(V/f): 동적 ∝ V²f로 이미 시간 연장을 전력에 넣었다. 그래서 위의 "놓친 이벤트 몫"은 V/f에는 해당하지 않는다. V/f 자체의 오차는 V2의 실제 DVFS 대조(10–28%)로 잡는다.
+  - 비율 기법(ren/exu 회계 같은 것)은 회계 가정 쪽 불확실성이 이 오차보다 크다(exu_bound acc −2.09 K).
+
+### V2. V/f knob과 실제 DVFS 실행 대조
+**찾은 데이터**
+- HF `seunghaLee/swe3021-p2-inputs`(현재 revision 49df514, 2026-12-06)에는 `results/<app>/{base,waffle}`만 있다. GDVFS·GDP 실행은 없다.
+- PC1(`~`, depth 7)에도 GDVFS·GDP 실행 폴더는 없다. 논문 PDF만 있다.
+- 실제 DVFS 결과는 두 가지다.
+  - (a) 저장소 `results/EXPERIMENTS.md` 4절의 GDVFS·GDP1·GDP2 실행(bodytrack, fluidanimate). 2.25 GHz / 0.97 V, 임계 74.5 °C, 1000 기록이다. 이전 구성(TreePLRU, 바닐라 기준)이고, 커밋 93309ba(APIC 타이머 수정) 이전 실행이다. 그 커밋 메시지는 `--gdvfs` 실행을 재실행 대상으로 적었다.
+  - (b) HF waffle 8앱. FG-DVFS 1.2 GHz / 0.76 V이고, 수정된 gem5로 돌았다(HF README 12-04/05).
+- **팀 main의 수정 이후 GDVFS 실행 결과는 찾지 못했다.**
+
+**(a) GDVFS 대조.** 후처리 예측은 이렇게 만들었다. 이 폴더 vf80·vf70의 평균(= 전 core f −25%, 0.97 V)에 실행의 낮은 동작점 비율(bodytrack 53.9%, fluidanimate 9.2%)을 곱했다(선형). 비용은 memory 몫 모델(2절)이다.
+
+| 앱 | 지표 | 후처리 예측 (stock HF 기준) | 실제 GDVFS (EXPERIMENTS 4절, 바닐라 대비) |
+| --- | --- | --- | --- |
+| bodytrack | 칩 전력 | −21.8% | −19.4% |
+| bodytrack | 정상 상태 최고 블록 | −6.33 K (corr −4.78) | −7.07 K |
+| bodytrack | 성능 | 시간 +14.7 ~ +18.0% (처리량 −12.8 ~ −15.3%) | 창 전체 명령어 −5.1%, 병렬 구간 T당 명령어 −17% |
+| fluidanimate | 칩 전력 | −3.5% | −4.3% |
+| fluidanimate | 정상 상태 최고 블록 | −0.95 K (corr −0.71) | −1.32 K |
+| fluidanimate | 성능 | 시간 +2.8 ~ +3.1% | 명령어 −2.6% |
+
+- 전력은 2.4 / 0.8 %p 안에서 맞는다. 온도는 예측이 10% / 28% 작다. GDVFS는 뜨거운 core부터 낮추므로 같은 W에 K가 더 나는 쪽이다. 즉 예측은 보수적이다.
+- 비용은 fluidanimate가 모델 범위 안이고, bodytrack 병렬 구간(−17%)이 모델(−13 ~ −15%)보다 조금 크다.
+- 주의: 구성·시점이 다르다(APIC 수정 전, TreePLRU). 그래서 크기의 대조로만 쓴다.
+
+**(b) WaFFLe FG-DVFS 대조 (HF, 수정 후 gem5).** 낮은 clock 시간 비율(low + ramp, waffle.json)과 실제 기록 수 변화(100k cycle 단위)를 2절 모델과 비교했다(`validate/waffle_fg_share.jsonl`).
+
+| 앱 | 낮은 clock 비율 | way off (뱅크 평균) | 실제 시간 변화 | 모델 lo ~ hi |
+| --- | --- | --- | --- | --- |
+| canneal | 28.0% | 0 | +15.5% | +9.6 ~ +42.0% |
+| streamcluster | 7.2% | 5.9 | +8.5% | +2.9 ~ +10.8% |
+| fluidanimate | 2.5% | 0 | +5.9% | +3.4 ~ +3.8% |
+| dedup | 1.7% | 0 | −2.3% | +2.3 ~ +2.6% |
+| 나머지 4앱 | ≤ 0.7% | 0–6.8 | 0 ~ +0.14% | ≤ +1.1% |
+
+- 순수 FG-DVFS인 canneal은 모델 범위 안이다.
+- fluidanimate(+5.9%)와 dedup(−2.3%)은 모델로 설명되지 않는 ±3–6%의 실행 간 차이(스레드 위상, EXPERIMENTS 5.3절의 위상 차이와 같은 종류)를 보인다. 비용 추정의 바닥 잡음으로 본다.
+- 온도는 waffle run 자체의 후처리 값만 있다(아래 V3). FG 점(f −60%)은 이 폴더 V/f 점 밖이라 예측과 직접 비교하지 않았다.
+
+### V3. cb2l2d, WaFFLe/GDP와 같은 표 (K/%)
+| 기법 | 출처 | Δpeak stock | Δpeak corr | 비용 % | K/% stock | K/% corr |
+| --- | --- | --- | --- | --- | --- | --- |
+| 팀 cb2l2d (fluidanimate) | 팀 실행 | −2.4 | −1.8 ~ −2.4 (추정) | +7.72 cycles | 0.31 | 0.23 ~ 0.31 |
+| WaFFLe (HF 8앱 평균) | HF run, 이 루프 | −1.50 | −1.16 | +3.45 (기록 수) | 0.43 | 0.33 |
+| WaFFLe canneal / streamcluster | 〃 | −1.87 / −4.31 | −1.77 / −3.87 | +15.5 / +8.5 | 0.12 / 0.51 | 0.11 / 0.46 |
+| GDVFS bodytrack | EXPERIMENTS 4절 | −7.07 | ≈ −5.3 (×0.75) | 5.1 (창) / 17 (병렬) | 1.39 / 0.42 | 1.04 / 0.31 |
+| GDVFS / GDP1 / GDP2 fluidanimate | 〃 | −1.32 / −1.21 / −1.36 | ≈ −0.99 / −0.91 / −1.02 | 2.6 / 1.9 / 2.5 | 0.51 / 0.64 / 0.54 | 0.38 / 0.48 / 0.41 |
+| static rename 4 (R4, gate) | width_static gem5 | −4.84 | −0.93 (synergy_check) | +4.09 | 1.18 | 0.23 |
+| **이 폴더: global V/f f−10%** | 후처리 | −5.99 | −4.37 | 8.8 ~ 11.1 | 0.54 ~ 0.68 | 0.39 ~ 0.50 |
+| **이 폴더: C6 규칙 idle gating** | 후처리 | −1.02 | −0.97 | ≤ 0.3 (최대 1.2) | > 3 | > 3 |
+
+- **cb2l2d의 보정 회계 값:**
+  - L2 누설만 줄이는 knob(fluidanimate L2 누설 −50%, `--leak l2=0.5`)은 stock −0.378 K, corr −0.383 K다(비 1.01). 그래서 cb2l2d 이득이 cache 누설에서 온다면 보정 회계에서도 −2.4 K 그대로다.
+  - +7.7% 감속이 이벤트 전력을 줄여서 생긴 몫이라면, V/f의 corr/stock 비(fluidanimate 0.75)를 따라 −1.8 K가 된다. 그래서 범위로 적었다. cb2l2d의 전력 기록이 없어 둘을 나누지 못했다.
+- **WaFFLe corr:** waffle run에 `--acct`를 허용해 돌렸다(`--allow-fg-acct`). FG 낮은 구간의 exu 이벤트 에너지를 1.12 V 값으로 빼는 근사이며, 낮은 비율은 canneal 말고는 ≤ 7%다. fluidanimate corr은 +0.18 K로 이득이 사라진다(열점이 core9_exu, 위상 차이로 그 core 일이 늘었다).
+- GDVFS corr 값은 이 폴더 V/f의 corr/stock 비(bodytrack·fluidanimate 0.75)를 곱한 추정이다.
+- 비용 기준이 기법마다 다르다(cycle, 기록 수, 고정 창 명령어). 그래서 K/%는 크기 비교로만 쓴다.
+
+### V4. 상위 후보 판정
+| 후보 | 판정 | 근거 |
+| --- | --- | --- |
+| global V/f f−10% | **유지** | V2(a): 실제 GDVFS의 칩 전력이 예측과 2.4 %p 안, 온도는 예측보다 10–28% 더 내려간다(예측이 보수적). 비용도 fluidanimate는 범위 안, bodytrack 병렬 구간은 약간 크다. 반증된 가정은 없다. "동적 ∝ V²f"는 R4 run(감속이 이벤트 전력을 줄인다)과 같은 방향이다. 단, 수정 후 gem5의 GDVFS 실행이 없어서 확인은 이전 구성 2앱뿐이다. K/%(corr 0.39–0.50)는 cb2l2d corr(0.23–0.31)와 WaFFLe corr(0.33)보다 높다 |
+| C6 규칙 idle gating | **수정** | "가장 뜨거운 core가 가장 덜 쉰다"(synergy_check 3절: 5앱에서 hottest core idle 0–24%)는 반증되지 않았다. 이 폴더 결과도 효과의 87%가 다른 tile 몫이라 그 사실과 맞다. 그래서 "열점 core를 직접 식힌다"는 근거로는 쓸 수 없다. 칩 W 경로의 작은 이득(평균 −0.97 K, idle 많은 4앱만 −0.5 ~ −2.3 K)으로 범위를 줄인다. 또 V3(b)에서 확인했듯이 DVFS가 있는 run에서는 numCycles 기반 idle이 틀린다(waffle에서 부풀려짐). V/f와 조합하려면 idle을 시간(tick) 기준으로 재야 한다 |
+| lsu 동적 감소 | **수정** | 기존 결과와 모순은 없다(WaFFLe corr에서도 freqmine 열점은 core10_lsu, 전 앱에서 효과가 있다). 하지만 lsu 회계는 감사하지 않았다. exu_bound에서 McPAT bus·FPU·ROB가 과대 회계(acc로 −2.09 K)였던 것처럼 dcache/LSQ 회계에도 같은 위험이 있다. 그래서 상한은 corr 값(−1.45 K @25%)으로만 쓰고, 기법(way prediction 등)과 McPAT lsu 하위 항목 감사가 먼저다 |
+| hottest-k V/f | **탈락** | peak이 다음 tile로 옮겨 간다(corr에서 2위 tile이 0–0.19 K, 4위가 0.05–0.45 K 차이). 실제 GDVFS도 시작 시점에 16 core 중 14개가 임계를 넘었다. 낮은 동작점 54%로 사실상 전 core DVFS처럼 동작했다(EXPERIMENTS 4.4). 기존 결과와 같은 결론이다 |
+| NoC | **탈락 (canneal·streamcluster만 조건부)** | router 열점 앱에서만 −0.7 ~ −1.0 K다. WaFFLe corr에서도 canneal·streamcluster 열점이 router9라 이 판단과 맞다 |
 
 ## 방법
 
@@ -119,6 +206,7 @@ HotSpot이 P에 선형이라 정상 상태 ΔT(hot block) = Σ_j R[hot][j]·ΔP_
 - corr 기준선은 synergy_check·exu_bound의 보정 가정을 그대로 물려받는다.
 
 ## 파일
+- 검증: `table_validate_width.md`, `validate/width_check.json`(V1), `validate/waffle_fg_share.jsonl`(V2b), `validate/waffle_vs_base.json`(V3: waffle stock/corr, L2 누설 knob), `jobs_validate.txt`(waffle corr 8 + L2 누설 2 run), `scripts/validate_width.py`
 - `README.md`, `table_top.md`(knob 요약, waffle 줄), `table_apps.md`(앱×knob Δpeak / ΔW / 새 열점), `table_cost.md`(miss 지연, memory 몫, 비용, idle, wake-up), `table_base.md`(기준선 peak, hottest tile)
 - `summary.json`: knob별 평균. `summary_runs.json`: run별 peak·블록·W와 행(Δ, 비용, 분해).
 - `mem_share.json`, `idle.json`, `hot_tiles.json`

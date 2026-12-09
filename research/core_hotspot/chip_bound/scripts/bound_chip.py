@@ -85,6 +85,7 @@ ap.add_argument('--cut-part', default=''); ap.add_argument('--cut-noc', type=flo
 # chip_bound
 ap.add_argument('--vf-f', type=float, default=1.0); ap.add_argument('--vf-v', type=float, default=None)
 ap.add_argument('--vf-tiles', default=''); ap.add_argument('--cstate', default='')
+ap.add_argument('--allow-fg-acct', action='store_true', help='--acct on a WaFFLe run: exu event energies taken at 1.12 V (approximate for FG-low time)')
 ap.add_argument('--cstate-l2', action='store_true'); ap.add_argument('--noc-leak-cut', type=float, default=0.0)
 a = ap.parse_args()
 dumps, work, energy_work, run_dir = dump_range(a.dumps), a.work, a.energy, a.run_dir
@@ -149,7 +150,7 @@ VDD, SCKT = 1.12, 1.1296   # McPAT 22 nm (debug build print, EXUDBG)
 BASE_W = {u: w * VDD * VDD / 1.44 * SCKT for u, w in {'fpu': 89e-3 * 3, 'ialu': 89e-3, 'mul': 89e-3 * 2}.items()}
 acct, ucut, cut_part = _kv(a.acct), _kv(a.ucut), _kv(a.cut_part)
 T.require(set(acct) <= set(UNIT_EV) and set(ucut) <= set(UNIT_EV), 'unknown exu unit')
-T.require(not fg or not (acct or ucut or a.ucut_file), 'exu_bound options: base policy only (no FG-DVFS scaling)')
+T.require(not fg or a.allow_fg_acct or not (acct or ucut or a.ucut_file), 'exu_bound options: base policy only (no FG-DVFS scaling)')
 T.require(abs(sum(BASE_W.values()) - model['p0']['core0_exu']) < 1e-3, 'FU base != exu P0')
 ufile = json.load(open(a.ucut_file)) if a.ucut_file else None
 ctiles = [int(x) for x in a.cut_tiles.split(',')] if a.cut_tiles else list(range(N))

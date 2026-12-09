@@ -400,3 +400,14 @@ DONE jobs_knob.txt
 2026-12-09T23:43:13+09:00 canneal base corr cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25 :: CONVERGED 5 208.73 s 410352 KB 
 2026-12-09T23:43:46+09:00 canneal base corr cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5 :: CONVERGED 5 208.35 s 409980 KB 
 DONE chain
+2026-12-09T23:51:42+09:00 bodytrack waffle corr base  :: CONVERGED 5 37.17 s 93096 KB 
+2026-12-09T23:51:44+09:00 freqmine waffle corr base  :: CONVERGED 7 39.22 s 78288 KB 
+2026-12-09T23:52:01+09:00 swaptions waffle corr base  :: CONVERGED 7 56.40 s 103284 KB 
+2026-12-09T23:52:01+09:00 streamcluster waffle corr base  :: CONVERGED 6 56.47 s 114408 KB 
+2026-12-09T23:52:14+09:00 blackscholes waffle corr base  :: CONVERGED 6 68.79 s 133640 KB 
+2026-12-09T23:52:42+09:00 fluidanimate waffle corr base  :: CONVERGED 5 60.43 s 137216 KB 
+2026-12-09T23:52:50+09:00 dedup waffle corr base  :: CONVERGED 5 65.45 s 146960 KB 
+2026-12-09T23:52:58+09:00 fluidanimate base stock l2leak50 --leak l2=0.5 :: CONVERGED 5 57.16 s 123808 KB 
+2026-12-09T23:53:09+09:00 fluidanimate base corr l2leak50 --leak l2=0.5 :: CONVERGED 5 55.70 s 123620 KB 
+2026-12-09T23:55:56+09:00 canneal waffle corr base  :: CONVERGED 5 234.69 s 499292 KB 
+DONE validate

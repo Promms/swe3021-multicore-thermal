@@ -1,0 +1,10 @@
+freqmine waffle corr base
+swaptions waffle corr base
+blackscholes waffle corr base
+bodytrack waffle corr base
+streamcluster waffle corr base
+fluidanimate waffle corr base
+dedup waffle corr base
+canneal waffle corr base
+fluidanimate base stock l2leak50 --leak l2=0.5
+fluidanimate base corr l2leak50 --leak l2=0.5
