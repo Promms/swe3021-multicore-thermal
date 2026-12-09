@@ -1,0 +1,64 @@
+freqmine base stock cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+freqmine base stock cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+freqmine base stock cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+freqmine base stock cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+freqmine base corr cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+freqmine base corr cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+freqmine base corr cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+freqmine base corr cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+swaptions base stock cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+swaptions base stock cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+swaptions base stock cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+swaptions base stock cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+swaptions base corr cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+swaptions base corr cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+swaptions base corr cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+swaptions base corr cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+blackscholes base stock cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+blackscholes base stock cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+blackscholes base stock cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+blackscholes base stock cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+blackscholes base corr cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+blackscholes base corr cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+blackscholes base corr cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+blackscholes base corr cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+bodytrack base stock cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+bodytrack base stock cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+bodytrack base stock cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+bodytrack base stock cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+bodytrack base corr cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+bodytrack base corr cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+bodytrack base corr cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+bodytrack base corr cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+streamcluster base stock cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+streamcluster base stock cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+streamcluster base stock cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+streamcluster base stock cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+streamcluster base corr cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+streamcluster base corr cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+streamcluster base corr cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+streamcluster base corr cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+fluidanimate base stock cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+fluidanimate base stock cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+fluidanimate base stock cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+fluidanimate base stock cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+fluidanimate base corr cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+fluidanimate base corr cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+fluidanimate base corr cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+fluidanimate base corr cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+dedup base stock cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+dedup base stock cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+dedup base stock cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+dedup base stock cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+dedup base corr cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+dedup base corr cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+dedup base corr cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+dedup base corr cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+canneal base stock cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+canneal base stock cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+canneal base stock cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+canneal base stock cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5
+canneal base corr cmb_vf90_cs --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2
+canneal base corr cmb_vf80_cs --vf-f 0.8 --vf-v 1.00 --cstate all --cstate-l2
+canneal base corr cmb_vf90_cs_lsu25 --vf-f 0.9 --vf-v 1.06 --cstate all --cstate-l2 --cut-part lsu=0.25
+canneal base corr cmb_cs_lsu25_noc50 --cstate all --cstate-l2 --cut-part lsu=0.25 --cut-noc 0.5 --noc-leak-cut 0.5

@@ -1,0 +1,272 @@
+freqmine base stock base
+freqmine base corr base
+freqmine waffle stock base
+swaptions base stock base
+swaptions base corr base
+swaptions waffle stock base
+blackscholes base stock base
+blackscholes base corr base
+blackscholes waffle stock base
+bodytrack base stock base
+bodytrack base corr base
+bodytrack waffle stock base
+streamcluster base stock base
+streamcluster base corr base
+streamcluster waffle stock base
+fluidanimate base stock base
+fluidanimate base corr base
+fluidanimate waffle stock base
+dedup base stock base
+dedup base corr base
+dedup waffle stock base
+canneal base stock base
+canneal base corr base
+canneal waffle stock base
+freqmine base stock vf90 --vf-f 0.9 --vf-v 1.06
+freqmine base stock vf80 --vf-f 0.8 --vf-v 1.00
+freqmine base stock vf70 --vf-f 0.7 --vf-v 0.94
+freqmine base stock cs_all --cstate all
+freqmine base stock cs_all_l2 --cstate all --cstate-l2
+freqmine base stock cs_res12 --cstate res12
+freqmine base stock cs_res12_l2 --cstate res12 --cstate-l2
+freqmine base stock noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+freqmine base stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+freqmine base stock lsu25 --cut-part lsu=0.25
+freqmine base stock lsu50 --cut-part lsu=0.5
+freqmine base stock mmu25 --cut-part mmu=0.25
+freqmine base stock mmu50 --cut-part mmu=0.5
+freqmine base corr vf90 --vf-f 0.9 --vf-v 1.06
+freqmine base corr vf80 --vf-f 0.8 --vf-v 1.00
+freqmine base corr vf70 --vf-f 0.7 --vf-v 0.94
+freqmine base corr cs_all --cstate all
+freqmine base corr cs_all_l2 --cstate all --cstate-l2
+freqmine base corr cs_res12 --cstate res12
+freqmine base corr cs_res12_l2 --cstate res12 --cstate-l2
+freqmine base corr noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+freqmine base corr noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+freqmine base corr lsu25 --cut-part lsu=0.25
+freqmine base corr lsu50 --cut-part lsu=0.5
+freqmine base corr mmu25 --cut-part mmu=0.25
+freqmine base corr mmu50 --cut-part mmu=0.5
+freqmine waffle stock vf80 --vf-f 0.8 --vf-v 1.00
+freqmine waffle stock cs_all --cstate all
+freqmine waffle stock cs_all_l2 --cstate all --cstate-l2
+freqmine waffle stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+freqmine waffle stock lsu50 --cut-part lsu=0.5
+swaptions base stock vf90 --vf-f 0.9 --vf-v 1.06
+swaptions base stock vf80 --vf-f 0.8 --vf-v 1.00
+swaptions base stock vf70 --vf-f 0.7 --vf-v 0.94
+swaptions base stock cs_all --cstate all
+swaptions base stock cs_all_l2 --cstate all --cstate-l2
+swaptions base stock cs_res12 --cstate res12
+swaptions base stock cs_res12_l2 --cstate res12 --cstate-l2
+swaptions base stock noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+swaptions base stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+swaptions base stock lsu25 --cut-part lsu=0.25
+swaptions base stock lsu50 --cut-part lsu=0.5
+swaptions base stock mmu25 --cut-part mmu=0.25
+swaptions base stock mmu50 --cut-part mmu=0.5
+swaptions base corr vf90 --vf-f 0.9 --vf-v 1.06
+swaptions base corr vf80 --vf-f 0.8 --vf-v 1.00
+swaptions base corr vf70 --vf-f 0.7 --vf-v 0.94
+swaptions base corr cs_all --cstate all
+swaptions base corr cs_all_l2 --cstate all --cstate-l2
+swaptions base corr cs_res12 --cstate res12
+swaptions base corr cs_res12_l2 --cstate res12 --cstate-l2
+swaptions base corr noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+swaptions base corr noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+swaptions base corr lsu25 --cut-part lsu=0.25
+swaptions base corr lsu50 --cut-part lsu=0.5
+swaptions base corr mmu25 --cut-part mmu=0.25
+swaptions base corr mmu50 --cut-part mmu=0.5
+swaptions waffle stock vf80 --vf-f 0.8 --vf-v 1.00
+swaptions waffle stock cs_all --cstate all
+swaptions waffle stock cs_all_l2 --cstate all --cstate-l2
+swaptions waffle stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+swaptions waffle stock lsu50 --cut-part lsu=0.5
+blackscholes base stock vf90 --vf-f 0.9 --vf-v 1.06
+blackscholes base stock vf80 --vf-f 0.8 --vf-v 1.00
+blackscholes base stock vf70 --vf-f 0.7 --vf-v 0.94
+blackscholes base stock cs_all --cstate all
+blackscholes base stock cs_all_l2 --cstate all --cstate-l2
+blackscholes base stock cs_res12 --cstate res12
+blackscholes base stock cs_res12_l2 --cstate res12 --cstate-l2
+blackscholes base stock noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+blackscholes base stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+blackscholes base stock lsu25 --cut-part lsu=0.25
+blackscholes base stock lsu50 --cut-part lsu=0.5
+blackscholes base stock mmu25 --cut-part mmu=0.25
+blackscholes base stock mmu50 --cut-part mmu=0.5
+blackscholes base corr vf90 --vf-f 0.9 --vf-v 1.06
+blackscholes base corr vf80 --vf-f 0.8 --vf-v 1.00
+blackscholes base corr vf70 --vf-f 0.7 --vf-v 0.94
+blackscholes base corr cs_all --cstate all
+blackscholes base corr cs_all_l2 --cstate all --cstate-l2
+blackscholes base corr cs_res12 --cstate res12
+blackscholes base corr cs_res12_l2 --cstate res12 --cstate-l2
+blackscholes base corr noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+blackscholes base corr noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+blackscholes base corr lsu25 --cut-part lsu=0.25
+blackscholes base corr lsu50 --cut-part lsu=0.5
+blackscholes base corr mmu25 --cut-part mmu=0.25
+blackscholes base corr mmu50 --cut-part mmu=0.5
+blackscholes waffle stock vf80 --vf-f 0.8 --vf-v 1.00
+blackscholes waffle stock cs_all --cstate all
+blackscholes waffle stock cs_all_l2 --cstate all --cstate-l2
+blackscholes waffle stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+blackscholes waffle stock lsu50 --cut-part lsu=0.5
+bodytrack base stock vf90 --vf-f 0.9 --vf-v 1.06
+bodytrack base stock vf80 --vf-f 0.8 --vf-v 1.00
+bodytrack base stock vf70 --vf-f 0.7 --vf-v 0.94
+bodytrack base stock cs_all --cstate all
+bodytrack base stock cs_all_l2 --cstate all --cstate-l2
+bodytrack base stock cs_res12 --cstate res12
+bodytrack base stock cs_res12_l2 --cstate res12 --cstate-l2
+bodytrack base stock noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+bodytrack base stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+bodytrack base stock lsu25 --cut-part lsu=0.25
+bodytrack base stock lsu50 --cut-part lsu=0.5
+bodytrack base stock mmu25 --cut-part mmu=0.25
+bodytrack base stock mmu50 --cut-part mmu=0.5
+bodytrack base corr vf90 --vf-f 0.9 --vf-v 1.06
+bodytrack base corr vf80 --vf-f 0.8 --vf-v 1.00
+bodytrack base corr vf70 --vf-f 0.7 --vf-v 0.94
+bodytrack base corr cs_all --cstate all
+bodytrack base corr cs_all_l2 --cstate all --cstate-l2
+bodytrack base corr cs_res12 --cstate res12
+bodytrack base corr cs_res12_l2 --cstate res12 --cstate-l2
+bodytrack base corr noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+bodytrack base corr noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+bodytrack base corr lsu25 --cut-part lsu=0.25
+bodytrack base corr lsu50 --cut-part lsu=0.5
+bodytrack base corr mmu25 --cut-part mmu=0.25
+bodytrack base corr mmu50 --cut-part mmu=0.5
+bodytrack waffle stock vf80 --vf-f 0.8 --vf-v 1.00
+bodytrack waffle stock cs_all --cstate all
+bodytrack waffle stock cs_all_l2 --cstate all --cstate-l2
+bodytrack waffle stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+bodytrack waffle stock lsu50 --cut-part lsu=0.5
+streamcluster base stock vf90 --vf-f 0.9 --vf-v 1.06
+streamcluster base stock vf80 --vf-f 0.8 --vf-v 1.00
+streamcluster base stock vf70 --vf-f 0.7 --vf-v 0.94
+streamcluster base stock cs_all --cstate all
+streamcluster base stock cs_all_l2 --cstate all --cstate-l2
+streamcluster base stock cs_res12 --cstate res12
+streamcluster base stock cs_res12_l2 --cstate res12 --cstate-l2
+streamcluster base stock noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+streamcluster base stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+streamcluster base stock lsu25 --cut-part lsu=0.25
+streamcluster base stock lsu50 --cut-part lsu=0.5
+streamcluster base stock mmu25 --cut-part mmu=0.25
+streamcluster base stock mmu50 --cut-part mmu=0.5
+streamcluster base corr vf90 --vf-f 0.9 --vf-v 1.06
+streamcluster base corr vf80 --vf-f 0.8 --vf-v 1.00
+streamcluster base corr vf70 --vf-f 0.7 --vf-v 0.94
+streamcluster base corr cs_all --cstate all
+streamcluster base corr cs_all_l2 --cstate all --cstate-l2
+streamcluster base corr cs_res12 --cstate res12
+streamcluster base corr cs_res12_l2 --cstate res12 --cstate-l2
+streamcluster base corr noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+streamcluster base corr noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+streamcluster base corr lsu25 --cut-part lsu=0.25
+streamcluster base corr lsu50 --cut-part lsu=0.5
+streamcluster base corr mmu25 --cut-part mmu=0.25
+streamcluster base corr mmu50 --cut-part mmu=0.5
+streamcluster waffle stock vf80 --vf-f 0.8 --vf-v 1.00
+streamcluster waffle stock cs_all --cstate all
+streamcluster waffle stock cs_all_l2 --cstate all --cstate-l2
+streamcluster waffle stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+streamcluster waffle stock lsu50 --cut-part lsu=0.5
+fluidanimate base stock vf90 --vf-f 0.9 --vf-v 1.06
+fluidanimate base stock vf80 --vf-f 0.8 --vf-v 1.00
+fluidanimate base stock vf70 --vf-f 0.7 --vf-v 0.94
+fluidanimate base stock cs_all --cstate all
+fluidanimate base stock cs_all_l2 --cstate all --cstate-l2
+fluidanimate base stock cs_res12 --cstate res12
+fluidanimate base stock cs_res12_l2 --cstate res12 --cstate-l2
+fluidanimate base stock noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+fluidanimate base stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+fluidanimate base stock lsu25 --cut-part lsu=0.25
+fluidanimate base stock lsu50 --cut-part lsu=0.5
+fluidanimate base stock mmu25 --cut-part mmu=0.25
+fluidanimate base stock mmu50 --cut-part mmu=0.5
+fluidanimate base corr vf90 --vf-f 0.9 --vf-v 1.06
+fluidanimate base corr vf80 --vf-f 0.8 --vf-v 1.00
+fluidanimate base corr vf70 --vf-f 0.7 --vf-v 0.94
+fluidanimate base corr cs_all --cstate all
+fluidanimate base corr cs_all_l2 --cstate all --cstate-l2
+fluidanimate base corr cs_res12 --cstate res12
+fluidanimate base corr cs_res12_l2 --cstate res12 --cstate-l2
+fluidanimate base corr noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+fluidanimate base corr noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+fluidanimate base corr lsu25 --cut-part lsu=0.25
+fluidanimate base corr lsu50 --cut-part lsu=0.5
+fluidanimate base corr mmu25 --cut-part mmu=0.25
+fluidanimate base corr mmu50 --cut-part mmu=0.5
+fluidanimate waffle stock vf80 --vf-f 0.8 --vf-v 1.00
+fluidanimate waffle stock cs_all --cstate all
+fluidanimate waffle stock cs_all_l2 --cstate all --cstate-l2
+fluidanimate waffle stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+fluidanimate waffle stock lsu50 --cut-part lsu=0.5
+dedup base stock vf90 --vf-f 0.9 --vf-v 1.06
+dedup base stock vf80 --vf-f 0.8 --vf-v 1.00
+dedup base stock vf70 --vf-f 0.7 --vf-v 0.94
+dedup base stock cs_all --cstate all
+dedup base stock cs_all_l2 --cstate all --cstate-l2
+dedup base stock cs_res12 --cstate res12
+dedup base stock cs_res12_l2 --cstate res12 --cstate-l2
+dedup base stock noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+dedup base stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+dedup base stock lsu25 --cut-part lsu=0.25
+dedup base stock lsu50 --cut-part lsu=0.5
+dedup base stock mmu25 --cut-part mmu=0.25
+dedup base stock mmu50 --cut-part mmu=0.5
+dedup base corr vf90 --vf-f 0.9 --vf-v 1.06
+dedup base corr vf80 --vf-f 0.8 --vf-v 1.00
+dedup base corr vf70 --vf-f 0.7 --vf-v 0.94
+dedup base corr cs_all --cstate all
+dedup base corr cs_all_l2 --cstate all --cstate-l2
+dedup base corr cs_res12 --cstate res12
+dedup base corr cs_res12_l2 --cstate res12 --cstate-l2
+dedup base corr noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+dedup base corr noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+dedup base corr lsu25 --cut-part lsu=0.25
+dedup base corr lsu50 --cut-part lsu=0.5
+dedup base corr mmu25 --cut-part mmu=0.25
+dedup base corr mmu50 --cut-part mmu=0.5
+dedup waffle stock vf80 --vf-f 0.8 --vf-v 1.00
+dedup waffle stock cs_all --cstate all
+dedup waffle stock cs_all_l2 --cstate all --cstate-l2
+dedup waffle stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+dedup waffle stock lsu50 --cut-part lsu=0.5
+canneal base stock vf90 --vf-f 0.9 --vf-v 1.06
+canneal base stock vf80 --vf-f 0.8 --vf-v 1.00
+canneal base stock vf70 --vf-f 0.7 --vf-v 0.94
+canneal base stock cs_all --cstate all
+canneal base stock cs_all_l2 --cstate all --cstate-l2
+canneal base stock cs_res12 --cstate res12
+canneal base stock cs_res12_l2 --cstate res12 --cstate-l2
+canneal base stock noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+canneal base stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+canneal base stock lsu25 --cut-part lsu=0.25
+canneal base stock lsu50 --cut-part lsu=0.5
+canneal base stock mmu25 --cut-part mmu=0.25
+canneal base stock mmu50 --cut-part mmu=0.5
+canneal base corr vf90 --vf-f 0.9 --vf-v 1.06
+canneal base corr vf80 --vf-f 0.8 --vf-v 1.00
+canneal base corr vf70 --vf-f 0.7 --vf-v 0.94
+canneal base corr cs_all --cstate all
+canneal base corr cs_all_l2 --cstate all --cstate-l2
+canneal base corr cs_res12 --cstate res12
+canneal base corr cs_res12_l2 --cstate res12 --cstate-l2
+canneal base corr noc25 --cut-noc 0.25 --noc-leak-cut 0.25
+canneal base corr noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+canneal base corr lsu25 --cut-part lsu=0.25
+canneal base corr lsu50 --cut-part lsu=0.5
+canneal base corr mmu25 --cut-part mmu=0.25
+canneal base corr mmu50 --cut-part mmu=0.5
+canneal waffle stock vf80 --vf-f 0.8 --vf-v 1.00
+canneal waffle stock cs_all --cstate all
+canneal waffle stock cs_all_l2 --cstate all --cstate-l2
+canneal waffle stock noc50 --cut-noc 0.5 --noc-leak-cut 0.5
+canneal waffle stock lsu50 --cut-part lsu=0.5

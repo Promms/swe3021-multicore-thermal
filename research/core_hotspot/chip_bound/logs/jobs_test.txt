@@ -1,0 +1,4 @@
+freqmine base stock base
+freqmine waffle stock base
+freqmine base stock vf80 --vf-f 0.8 --vf-v 1.00
+freqmine base stock cs_all --cstate all
