@@ -1,0 +1,16 @@
+blackscholes base base
+blackscholes waffle base
+bodytrack base base
+bodytrack waffle base
+canneal base base
+canneal waffle base
+dedup base base
+dedup waffle base
+fluidanimate base base
+fluidanimate waffle base
+freqmine base base
+freqmine waffle base
+streamcluster base base
+streamcluster waffle base
+swaptions base base
+swaptions waffle base

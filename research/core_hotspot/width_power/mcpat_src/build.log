@@ -1,0 +1,56 @@
+mkdir obj_opt
+make[1]: Entering directory '/home/anzanda/projects/swe3021-toolchain/p2check/width_power/mcpat_src'
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/Ucache.cc -o obj_opt/Ucache.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c XML_Parse.cc -o obj_opt/XML_Parse.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/arbiter.cc -o obj_opt/arbiter.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/area.cc -o obj_opt/area.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c array.cc -o obj_opt/array.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/bank.cc -o obj_opt/bank.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/basic_circuit.cc -o obj_opt/basic_circuit.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c basic_components.cc -o obj_opt/basic_components.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/cacti_interface.cc -o obj_opt/cacti_interface.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/component.cc -o obj_opt/component.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c core.cc -o obj_opt/core.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/crossbar.cc -o obj_opt/crossbar.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/decoder.cc -o obj_opt/decoder.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/htree2.cc -o obj_opt/htree2.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c interconnect.cc -o obj_opt/interconnect.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/io.cc -o obj_opt/io.o
+interconnect.cc: In constructor ‘interconnect::interconnect(std::string, Device_ty, double, double, int, double, const InputParameter*, int, bool, double, bool, Core_type, Wire_type, double, double, TechnologyParameter::DeviceType*)’:
+interconnect.cc:178:14: warning: empty parentheses were disambiguated as a function declaration [-Wvexing-parse]
+  178 |   Wire wreset();
+      |              ^~
+interconnect.cc:178:14: note: remove parentheses to default-initialize a variable
+  178 |   Wire wreset();
+      |              ^~
+      |              --
+interconnect.cc:178:14: note: or replace parentheses with braces to value-initialize a variable
+cacti/crossbar.cc: In member function ‘void Crossbar::compute_power()’:
+cacti/crossbar.cc:146:14: warning: empty parentheses were disambiguated as a function declaration [-Wvexing-parse]
+  146 |   Wire wreset();
+      |              ^~
+cacti/crossbar.cc:146:14: note: remove parentheses to default-initialize a variable
+  146 |   Wire wreset();
+      |              ^~
+      |              --
+cacti/crossbar.cc:146:14: note: or replace parentheses with braces to value-initialize a variable
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c iocontrollers.cc -o obj_opt/iocontrollers.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c logic.cc -o obj_opt/logic.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c main.cc -o obj_opt/main.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/mat.cc -o obj_opt/mat.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c memoryctrl.cc -o obj_opt/memoryctrl.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c noc.cc -o obj_opt/noc.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/nuca.cc -o obj_opt/nuca.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/parameter.cc -o obj_opt/parameter.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c processor.cc -o obj_opt/processor.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/router.cc -o obj_opt/router.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c sharedcache.cc -o obj_opt/sharedcache.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/subarray.cc -o obj_opt/subarray.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/technology.cc -o obj_opt/technology.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/uca.cc -o obj_opt/uca.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/wire.cc -o obj_opt/wire.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c xmlParser.cc -o obj_opt/xmlParser.o
+g++ -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti  -c cacti/powergating.cc -o obj_opt/powergating.o
+g++ obj_opt/Ucache.o obj_opt/XML_Parse.o obj_opt/arbiter.o obj_opt/area.o obj_opt/array.o obj_opt/bank.o obj_opt/basic_circuit.o obj_opt/basic_components.o obj_opt/cacti_interface.o obj_opt/component.o obj_opt/core.o obj_opt/crossbar.o obj_opt/decoder.o obj_opt/htree2.o obj_opt/interconnect.o obj_opt/io.o obj_opt/iocontrollers.o obj_opt/logic.o obj_opt/main.o obj_opt/mat.o obj_opt/memoryctrl.o obj_opt/noc.o obj_opt/nuca.o obj_opt/parameter.o obj_opt/processor.o obj_opt/router.o obj_opt/sharedcache.o obj_opt/subarray.o obj_opt/technology.o obj_opt/uca.o obj_opt/wire.o obj_opt/xmlParser.o obj_opt/powergating.o -o obj_opt/mcpat -lm -Wno-unknown-pragmas  -O3 -msse2 -mfpmath=sse -DNTHREADS=4 -Icacti   -pthread
+cp -f obj_opt/mcpat mcpat
+make[1]: Leaving directory '/home/anzanda/projects/swe3021-toolchain/p2check/width_power/mcpat_src'

@@ -1,0 +1,145 @@
+2026-12-08T23:34:36+09:00 bodytrack base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189 :: CONVERGED 6 68.07 s 87816 KB 
+2026-12-08T23:34:36+09:00 bodytrack base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192 :: CONVERGED 6 68.39 s 87584 KB 
+2026-12-08T23:34:37+09:00 bodytrack base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 :: CONVERGED 6 69.25 s 87696 KB 
+2026-12-08T23:34:38+09:00 bodytrack base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852 :: CONVERGED 6 69.66 s 88448 KB 
+2026-12-08T23:34:38+09:00 bodytrack base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 :: CONVERGED 6 70.50 s 87248 KB 
+2026-12-08T23:34:43+09:00 bodytrack base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 :: CONVERGED 7 75.45 s 88204 KB 
+2026-12-08T23:35:12+09:00 blackscholes base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847 :: CONVERGED 6 103.90 s 125860 KB 
+2026-12-08T23:35:26+09:00 blackscholes base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189 :: CONVERGED 7 117.85 s 127436 KB 
+2026-12-08T23:35:27+09:00 blackscholes base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 :: CONVERGED 7 118.85 s 127672 KB 
+2026-12-08T23:35:27+09:00 blackscholes base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 :: CONVERGED 7 119.28 s 127736 KB 
+2026-12-08T23:35:28+09:00 blackscholes base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 :: CONVERGED 7 119.93 s 127116 KB 
+2026-12-08T23:35:28+09:00 blackscholes base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852 :: CONVERGED 7 119.97 s 128556 KB 
+2026-12-08T23:35:28+09:00 blackscholes base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 :: CONVERGED 7 120.29 s 126868 KB 
+2026-12-08T23:35:29+09:00 blackscholes base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192 :: CONVERGED 7 120.70 s 127592 KB 
+2026-12-08T23:35:33+09:00 bodytrack base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847 :: CONVERGED 6 57.11 s 88000 KB 
+2026-12-08T23:35:35+09:00 bodytrack base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 :: CONVERGED 6 58.50 s 87832 KB 
+2026-12-08T23:37:07+09:00 dedup base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 :: CONVERGED 5 99.46 s 141104 KB 
+2026-12-08T23:37:08+09:00 dedup base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192 :: CONVERGED 5 100.10 s 140452 KB 
+2026-12-08T23:37:10+09:00 dedup base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 :: CONVERGED 5 101.30 s 141240 KB 
+2026-12-08T23:37:10+09:00 dedup base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852 :: CONVERGED 5 101.42 s 140420 KB 
+2026-12-08T23:37:15+09:00 dedup base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 :: CONVERGED 5 101.20 s 141388 KB 
+2026-12-08T23:37:15+09:00 dedup base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189 :: CONVERGED 5 100.44 s 140336 KB 
+2026-12-08T23:38:42+09:00 fluidanimate base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192 :: CONVERGED 5 92.20 s 122240 KB 
+2026-12-08T23:38:43+09:00 fluidanimate base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 :: CONVERGED 5 93.02 s 122076 KB 
+2026-12-08T23:38:47+09:00 fluidanimate base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852 :: CONVERGED 5 91.81 s 122352 KB 
+2026-12-08T23:38:47+09:00 fluidanimate base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 :: CONVERGED 5 92.36 s 122488 KB 
+2026-12-08T23:38:54+09:00 dedup base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 :: CONVERGED 5 106.15 s 140292 KB 
+2026-12-08T23:38:54+09:00 dedup base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847 :: CONVERGED 5 105.62 s 141504 KB 
+2026-12-08T23:39:55+09:00 canneal base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 :: CONVERGED 5 316.83 s 405656 KB 
+2026-12-08T23:39:56+09:00 canneal base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192 :: CONVERGED 5 318.33 s 408716 KB 
+2026-12-08T23:39:58+09:00 freqmine base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 :: CONVERGED 7 64.38 s 73924 KB 
+2026-12-08T23:39:58+09:00 freqmine base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192 :: CONVERGED 7 64.47 s 73992 KB 
+2026-12-08T23:39:59+09:00 canneal base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 :: CONVERGED 5 321.40 s 409052 KB 
+2026-12-08T23:39:59+09:00 canneal base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852 :: CONVERGED 5 315.41 s 409004 KB 
+2026-12-08T23:40:14+09:00 fluidanimate base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 :: CONVERGED 5 91.28 s 122548 KB 
+2026-12-08T23:40:14+09:00 fluidanimate base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189 :: CONVERGED 5 91.01 s 122396 KB 
+2026-12-08T23:40:16+09:00 fluidanimate base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847 :: CONVERGED 5 88.50 s 122540 KB 
+2026-12-08T23:40:16+09:00 fluidanimate base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 :: CONVERGED 5 89.04 s 121768 KB 
+2026-12-08T23:40:29+09:00 canneal base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 :: CONVERGED 5 317.47 s 408924 KB 
+2026-12-08T23:40:49+09:00 canneal base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189 :: CONVERGED 5 322.96 s 409452 KB 
+2026-12-08T23:40:51+09:00 canneal base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847 :: CONVERGED 5 323.39 s 409152 KB 
+2026-12-08T23:40:52+09:00 canneal base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 :: CONVERGED 5 325.09 s 408968 KB 
+2026-12-08T23:40:55+09:00 freqmine base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852 :: CONVERGED 7 59.41 s 74184 KB 
+2026-12-08T23:40:56+09:00 freqmine base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 :: CONVERGED 7 60.80 s 73936 KB 
+2026-12-08T23:40:57+09:00 freqmine base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 :: CONVERGED 7 59.58 s 74008 KB 
+2026-12-08T23:40:59+09:00 freqmine base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847 :: CONVERGED 7 60.01 s 73752 KB 
+2026-12-08T23:40:59+09:00 freqmine base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189 :: CONVERGED 7 60.74 s 73772 KB 
+2026-12-08T23:41:00+09:00 freqmine base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 :: CONVERGED 7 61.39 s 73976 KB 
+2026-12-08T23:41:44+09:00 streamcluster base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 :: CONVERGED 7 88.50 s 101332 KB 
+2026-12-08T23:41:44+09:00 streamcluster base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 :: CONVERGED 7 90.82 s 101444 KB 
+2026-12-08T23:41:46+09:00 streamcluster base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852 :: CONVERGED 7 90.42 s 100828 KB 
+2026-12-08T23:41:47+09:00 streamcluster base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192 :: CONVERGED 7 92.90 s 101664 KB 
+2026-12-08T23:41:58+09:00 streamcluster base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 :: CONVERGED 7 89.15 s 101528 KB 
+2026-12-08T23:42:17+09:00 streamcluster base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189 :: CONVERGED 7 88.43 s 101332 KB 
+2026-12-08T23:42:21+09:00 streamcluster base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 :: CONVERGED 7 90.41 s 100452 KB 
+2026-12-08T23:42:21+09:00 streamcluster base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847 :: CONVERGED 7 89.20 s 101768 KB 
+2026-12-08T23:42:23+09:00 swaptions base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 :: CONVERGED 7 87.89 s 97636 KB 
+2026-12-08T23:42:24+09:00 swaptions base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192 :: CONVERGED 7 88.27 s 97296 KB 
+2026-12-08T23:42:26+09:00 swaptions base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 :: CONVERGED 7 88.00 s 97428 KB 
+2026-12-08T23:42:26+09:00 swaptions base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852 :: CONVERGED 7 87.14 s 97392 KB 
+2026-12-08T23:42:26+09:00 swaptions base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 :: CONVERGED 7 87.37 s 97456 KB 
+2026-12-08T23:42:28+09:00 swaptions base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189 :: CONVERGED 7 88.31 s 97456 KB 
+2026-12-08T23:43:10+09:00 swaptions base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 :: CONVERGED 7 86.27 s 97404 KB 
+2026-12-08T23:43:10+09:00 swaptions base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847 :: CONVERGED 7 85.96 s 97232 KB 
+2026-12-08T23:43:43+09:00 bodytrack base exuI6dyn --dyn exu=0.9005 :: CONVERGED 7 76.50 s 88376 KB 
+2026-12-08T23:43:47+09:00 blackscholes base exuI6dyn --dyn exu=0.9005 :: CONVERGED 7 120.70 s 127368 KB 
+2026-12-08T23:43:47+09:00 bodytrack base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192 :: CONVERGED 7 78.95 s 88100 KB 
+2026-12-08T23:43:48+09:00 blackscholes base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192 :: CONVERGED 7 121.54 s 127640 KB 
+2026-12-08T23:43:59+09:00 blackscholes base renexuRI6dyn --dyn ren=0.6609,exu=0.9005 :: CONVERGED 7 120.54 s 128668 KB 
+2026-12-08T23:44:16+09:00 bodytrack base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192 :: CONVERGED 6 65.47 s 88444 KB 
+2026-12-08T23:44:20+09:00 blackscholes base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192 :: CONVERGED 7 122.86 s 127640 KB 
+2026-12-08T23:44:23+09:00 blackscholes base exuI4dyn --dyn exu=0.8005 :: CONVERGED 7 121.43 s 127528 KB 
+2026-12-08T23:44:23+09:00 blackscholes base renG6phys --dyn ren=0.8050 :: CONVERGED 7 121.59 s 127608 KB 
+2026-12-08T23:44:26+09:00 blackscholes base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 7 122.48 s 127340 KB 
+2026-12-08T23:44:26+09:00 blackscholes base renexuRI4dyn --dyn ren=0.4184,exu=0.8005 :: CONVERGED 7 121.75 s 127560 KB 
+2026-12-08T23:44:27+09:00 bodytrack base renexuRI6dyn --dyn ren=0.6609,exu=0.9005 :: CONVERGED 7 76.84 s 87980 KB 
+2026-12-08T23:44:27+09:00 blackscholes base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 7 121.91 s 128500 KB 
+2026-12-08T23:44:28+09:00 blackscholes base renG4phys --dyn ren=0.6100 :: CONVERGED 7 121.77 s 127468 KB 
+2026-12-08T23:44:47+09:00 bodytrack base exuI4dyn --dyn exu=0.8005 :: CONVERGED 6 60.23 s 87888 KB 
+2026-12-08T23:44:49+09:00 bodytrack base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 6 61.27 s 87944 KB 
+2026-12-08T23:44:49+09:00 bodytrack base renexuRI4dyn --dyn ren=0.4184,exu=0.8005 :: CONVERGED 6 60.58 s 88032 KB 
+2026-12-08T23:44:51+09:00 bodytrack base renG6phys --dyn ren=0.8050 :: CONVERGED 7 68.39 s 88004 KB 
+2026-12-08T23:44:55+09:00 bodytrack base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 6 55.78 s 88032 KB 
+2026-12-08T23:45:19+09:00 bodytrack base renG4phys --dyn ren=0.6100 :: CONVERGED 7 62.94 s 87960 KB 
+2026-12-08T23:46:31+09:00 dedup base exuI6dyn --dyn exu=0.9005 :: CONVERGED 5 102.75 s 140428 KB 
+2026-12-08T23:46:35+09:00 dedup base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192 :: CONVERGED 5 103.39 s 141364 KB 
+2026-12-08T23:46:38+09:00 dedup base renexuRI6dyn --dyn ren=0.6609,exu=0.9005 :: CONVERGED 5 103.61 s 140368 KB 
+2026-12-08T23:47:06+09:00 dedup base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192 :: CONVERGED 5 107.65 s 141332 KB 
+2026-12-08T23:48:19+09:00 dedup base renG6phys --dyn ren=0.8050 :: CONVERGED 5 107.60 s 141088 KB 
+2026-12-08T23:48:20+09:00 dedup base exuI4dyn --dyn exu=0.8005 :: CONVERGED 5 104.96 s 141076 KB 
+2026-12-08T23:48:25+09:00 dedup base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 5 106.75 s 141128 KB 
+2026-12-08T23:48:52+09:00 dedup base renexuRI4dyn --dyn ren=0.4184,exu=0.8005 :: CONVERGED 5 105.04 s 141360 KB 
+2026-12-08T23:49:35+09:00 canneal base exuI6dyn --dyn exu=0.9005 :: CONVERGED 5 314.86 s 405884 KB 
+2026-12-08T23:49:46+09:00 canneal base renexuRI6dyn --dyn ren=0.6609,exu=0.9005 :: CONVERGED 5 323.46 s 408988 KB 
+2026-12-08T23:49:48+09:00 canneal base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192 :: CONVERGED 5 325.46 s 409128 KB 
+2026-12-08T23:49:49+09:00 canneal base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192 :: CONVERGED 5 322.88 s 409024 KB 
+2026-12-08T23:49:51+09:00 canneal base renexuRI4dyn --dyn ren=0.4184,exu=0.8005 :: CONVERGED 5 323.45 s 409080 KB 
+2026-12-08T23:49:51+09:00 canneal base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 5 323.93 s 409064 KB 
+2026-12-08T23:49:52+09:00 fluidanimate base exuI6dyn --dyn exu=0.9005 :: CONVERGED 5 86.97 s 121808 KB 
+2026-12-08T23:49:53+09:00 canneal base exuI4dyn --dyn exu=0.8005 :: CONVERGED 5 325.89 s 408972 KB 
+2026-12-08T23:49:53+09:00 canneal base renG6phys --dyn ren=0.8050 :: CONVERGED 5 327.28 s 409024 KB 
+2026-12-08T23:50:03+09:00 dedup base renG4phys --dyn ren=0.6100 :: CONVERGED 5 103.58 s 141304 KB 
+2026-12-08T23:50:04+09:00 dedup base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 5 105.04 s 140380 KB 
+2026-12-08T23:50:12+09:00 canneal base renG4phys --dyn ren=0.6100 :: CONVERGED 5 323.87 s 409076 KB 
+2026-12-08T23:50:16+09:00 canneal base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 5 328.26 s 409092 KB 
+2026-12-08T23:50:16+09:00 fluidanimate base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192 :: CONVERGED 5 84.75 s 122516 KB 
+2026-12-08T23:50:56+09:00 freqmine base exuI6dyn --dyn exu=0.9005 :: CONVERGED 7 62.21 s 73804 KB 
+2026-12-08T23:51:01+09:00 freqmine base renG6phys --dyn ren=0.8050 :: CONVERGED 5 45.69 s 73504 KB 
+2026-12-08T23:51:01+09:00 fluidanimate base renexuRI6dyn --dyn ren=0.6609,exu=0.9005 :: CONVERGED 5 86.39 s 122468 KB 
+2026-12-08T23:51:04+09:00 freqmine base renexuRI6dyn --dyn ren=0.6609,exu=0.9005 :: CONVERGED 7 59.86 s 73824 KB 
+2026-12-08T23:51:06+09:00 freqmine base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192 :: CONVERGED 7 63.03 s 73848 KB 
+2026-12-08T23:51:13+09:00 freqmine base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192 :: CONVERGED 7 60.17 s 73580 KB 
+2026-12-08T23:51:13+09:00 fluidanimate base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192 :: CONVERGED 5 87.16 s 122576 KB 
+2026-12-08T23:51:15+09:00 fluidanimate base exuI4dyn --dyn exu=0.8005 :: CONVERGED 5 86.63 s 121760 KB 
+2026-12-08T23:51:17+09:00 fluidanimate base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 5 85.43 s 122480 KB 
+2026-12-08T23:51:17+09:00 freqmine base exuI4dyn --dyn exu=0.8005 :: CONVERGED 7 60.50 s 73856 KB 
+2026-12-08T23:51:18+09:00 fluidanimate base renexuRI4dyn --dyn ren=0.4184,exu=0.8005 :: CONVERGED 5 86.19 s 121684 KB 
+2026-12-08T23:51:18+09:00 fluidanimate base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 5 86.05 s 121732 KB 
+2026-12-08T23:51:31+09:00 fluidanimate base renG6phys --dyn ren=0.8050 :: CONVERGED 6 102.97 s 123872 KB 
+2026-12-08T23:51:35+09:00 fluidanimate base renG4phys --dyn ren=0.6100 :: CONVERGED 6 102.08 s 124052 KB 
+2026-12-08T23:51:54+09:00 freqmine base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 7 58.71 s 74028 KB 
+2026-12-08T23:52:02+09:00 freqmine base renexuRI4dyn --dyn ren=0.4184,exu=0.8005 :: CONVERGED 7 61.07 s 73680 KB 
+2026-12-08T23:52:03+09:00 freqmine base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 7 61.48 s 73748 KB 
+2026-12-08T23:52:05+09:00 freqmine base renG4phys --dyn ren=0.6100 :: CONVERGED 7 60.68 s 73980 KB 
+2026-12-08T23:52:35+09:00 streamcluster base exuI6dyn --dyn exu=0.9005 :: CONVERGED 7 88.66 s 101304 KB 
+2026-12-08T23:52:45+09:00 streamcluster base renexuRI6dyn --dyn ren=0.6609,exu=0.9005 :: CONVERGED 7 91.38 s 102172 KB 
+2026-12-08T23:52:46+09:00 streamcluster base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192 :: CONVERGED 7 90.58 s 101232 KB 
+2026-12-08T23:52:46+09:00 streamcluster base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192 :: CONVERGED 7 93.57 s 101544 KB 
+2026-12-08T23:52:48+09:00 streamcluster base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 7 90.04 s 101344 KB 
+2026-12-08T23:52:50+09:00 streamcluster base exuI4dyn --dyn exu=0.8005 :: CONVERGED 7 93.19 s 101168 KB 
+2026-12-08T23:52:51+09:00 streamcluster base renexuRI4dyn --dyn ren=0.4184,exu=0.8005 :: CONVERGED 7 93.20 s 101316 KB 
+2026-12-08T23:53:01+09:00 streamcluster base renG6phys --dyn ren=0.8050 :: CONVERGED 8 104.09 s 101804 KB 
+2026-12-08T23:53:01+09:00 streamcluster base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 7 90.29 s 100436 KB 
+2026-12-08T23:53:15+09:00 streamcluster base renG4phys --dyn ren=0.6100 :: CONVERGED 8 99.50 s 101752 KB 
+2026-12-08T23:53:17+09:00 swaptions base exuI6dyn --dyn exu=0.9005 :: CONVERGED 7 82.80 s 97760 KB 
+2026-12-08T23:53:19+09:00 swaptions base renG6phys --dyn ren=0.8050 :: CONVERGED 4 43.96 s 96124 KB 
+2026-12-08T23:53:20+09:00 swaptions base renexuRI6dyn --dyn ren=0.6609,exu=0.9005 :: CONVERGED 7 77.52 s 97848 KB 
+2026-12-08T23:53:21+09:00 swaptions base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192 :: CONVERGED 7 78.96 s 97808 KB 
+2026-12-08T23:53:23+09:00 swaptions base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192 :: CONVERGED 7 78.64 s 97948 KB 
+2026-12-08T23:53:46+09:00 swaptions base exuI4dyn --dyn exu=0.8005 :: CONVERGED 7 61.33 s 97844 KB 
+2026-12-08T23:53:47+09:00 swaptions base renexuRI4dyn --dyn ren=0.4184,exu=0.8005 :: CONVERGED 7 60.77 s 97716 KB 
+2026-12-08T23:53:48+09:00 swaptions base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 7 61.70 s 97788 KB 
+2026-12-08T23:53:48+09:00 swaptions base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 7 60.33 s 97168 KB 
+2026-12-08T23:53:50+09:00 swaptions base renG4phys --dyn ren=0.6100 :: CONVERGED 7 59.74 s 98364 KB 
+ALLDONE

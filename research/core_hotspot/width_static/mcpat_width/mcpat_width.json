@@ -1,0 +1,178 @@
+{
+ "0": {
+  "xml": "/home/anzanda/projects/swe3021-toolchain/p2check/rconv_sweep/inputs/fluidanimate_base/dump100/mcpat.xml",
+  "8": {
+   "ren": {
+    "Area": 2.581152,
+    "Leakage": 0.334714576,
+    "Runtime Dynamic": 4.766101157965
+   },
+   "ifu": {
+    "Area": 28.864,
+    "Leakage": 5.42812688,
+    "Runtime Dynamic": 11.426386
+   },
+   "exu": {
+    "Area": 40.18544,
+    "Leakage": 6.510704,
+    "Runtime Dynamic": 37.47162
+   }
+  },
+  "6": {
+   "ren": {
+    "Area": 2.264544,
+    "Leakage": 0.325712192,
+    "Runtime Dynamic": 3.231449148872
+   },
+   "ifu": {
+    "Area": 25.43712,
+    "Leakage": 5.4224664,
+    "Runtime Dynamic": 11.408565
+   },
+   "exu": {
+    "Area": 40.1768,
+    "Leakage": 6.505104,
+    "Runtime Dynamic": 37.45379
+   }
+  },
+  "4": {
+   "ren": {
+    "Area": 2.01232,
+    "Leakage": 0.31638792,
+    "Runtime Dynamic": 2.144408139054
+   },
+   "ifu": {
+    "Area": 22.01008,
+    "Leakage": 5.416789919999999,
+    "Runtime Dynamic": 11.390744
+   },
+   "exu": {
+    "Area": 40.16832,
+    "Leakage": 6.499504,
+    "Runtime Dynamic": 37.43597
+   }
+  },
+  "ratio6": {
+   "ren": {
+    "Area": 0.8773384907204225,
+    "Leakage": 0.9731042964797566,
+    "Runtime Dynamic": 0.678006832371083
+   },
+   "ifu": {
+    "Area": 0.8812749445676274,
+    "Leakage": 0.9989571946041174,
+    "Runtime Dynamic": 0.9984403642586552
+   },
+   "exu": {
+    "Area": 0.9997849967550436,
+    "Leakage": 0.9991398779609703,
+    "Runtime Dynamic": 0.9995241732276319
+   }
+  },
+  "ratio4": {
+   "ren": {
+    "Area": 0.7796208824586851,
+    "Leakage": 0.9452469138959757,
+    "Runtime Dynamic": 0.4499292121549527
+   },
+   "ifu": {
+    "Area": 0.7625443458980043,
+    "Leakage": 0.9979114415984321,
+    "Runtime Dynamic": 0.9968807285173106
+   },
+   "exu": {
+    "Area": 0.9995739750516606,
+    "Leakage": 0.9982797559219403,
+    "Runtime Dynamic": 0.9990486133238967
+   }
+  }
+ },
+ "1": {
+  "xml": "/home/anzanda/projects/swe3021-toolchain/p2check/rconv_sweep/inputs/swaptions_base/dump400/mcpat.xml",
+  "8": {
+   "ren": {
+    "Area": 2.581152,
+    "Leakage": 0.334714576,
+    "Runtime Dynamic": 5.459145157965
+   },
+   "ifu": {
+    "Area": 28.864,
+    "Leakage": 5.42812688,
+    "Runtime Dynamic": 11.940385
+   },
+   "exu": {
+    "Area": 40.18544,
+    "Leakage": 6.510704,
+    "Runtime Dynamic": 38.313340000000004
+   }
+  },
+  "6": {
+   "ren": {
+    "Area": 2.264544,
+    "Leakage": 0.325712192,
+    "Runtime Dynamic": 3.655509148872
+   },
+   "ifu": {
+    "Area": 25.43712,
+    "Leakage": 5.4224664,
+    "Runtime Dynamic": 11.921149
+   },
+   "exu": {
+    "Area": 40.1768,
+    "Leakage": 6.505104,
+    "Runtime Dynamic": 38.29411
+   }
+  },
+  "4": {
+   "ren": {
+    "Area": 2.01232,
+    "Leakage": 0.31638792,
+    "Runtime Dynamic": 2.379736139054
+   },
+   "ifu": {
+    "Area": 22.01008,
+    "Leakage": 5.416789919999999,
+    "Runtime Dynamic": 11.901913
+   },
+   "exu": {
+    "Area": 40.16832,
+    "Leakage": 6.499504,
+    "Runtime Dynamic": 38.27485
+   }
+  },
+  "ratio6": {
+   "ren": {
+    "Area": 0.8773384907204225,
+    "Leakage": 0.9731042964797566,
+    "Runtime Dynamic": 0.6696120075756807
+   },
+   "ifu": {
+    "Area": 0.8812749445676274,
+    "Leakage": 0.9989571946041174,
+    "Runtime Dynamic": 0.9983889966697054
+   },
+   "exu": {
+    "Area": 0.9997849967550436,
+    "Leakage": 0.9991398779609703,
+    "Runtime Dynamic": 0.999498086045226
+   }
+  },
+  "ratio4": {
+   "ren": {
+    "Area": 0.7796208824586851,
+    "Leakage": 0.9452469138959757,
+    "Runtime Dynamic": 0.4359173588894075
+   },
+   "ifu": {
+    "Area": 0.7625443458980043,
+    "Leakage": 0.9979114415984321,
+    "Runtime Dynamic": 0.9967779933394109
+   },
+   "exu": {
+    "Area": 0.9995739750516606,
+    "Leakage": 0.9982797559219403,
+    "Runtime Dynamic": 0.9989953890733618
+   }
+  }
+ }
+}

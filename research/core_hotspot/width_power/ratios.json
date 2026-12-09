@@ -1,0 +1,5867 @@
+{
+ "refs": {
+  "swaptions": "../rconv_sweep/inputs/swaptions_base/dump400/mcpat.xml",
+  "fluidanimate": "../rconv_sweep/inputs/fluidanimate_base/dump100/mcpat.xml",
+  "bodytrack": "../rconv_sweep/inputs/bodytrack_base/dump360/mcpat.xml",
+  "blackscholes": "../rconv_sweep/inputs/blackscholes_base/dump570/mcpat.xml",
+  "freqmine": "../rconv_sweep/inputs/freqmine_base/dump280/mcpat.xml"
+ },
+ "w8": {
+  "Renaming Unit": {
+   "Area": 0.16132200000000002,
+   "Leakage": 0.020919660999999996,
+   "Runtime Dynamic": 0.3262806473728125
+  },
+  "Execution Unit": {
+   "Area": 2.511589999999999,
+   "Leakage": 0.40691900000000003,
+   "Runtime Dynamic": 2.322182875
+  },
+  "Instruction Fetch Unit": {
+   "Area": 1.8039999999999994,
+   "Leakage": 0.3392579299999999,
+   "Runtime Dynamic": 0.6993342750000001
+  },
+  "Load Store Unit": {
+   "Area": 2.12049,
+   "Leakage": 0.30255835,
+   "Runtime Dynamic": 1.4214532500000001
+  },
+  "Memory Management Unit": {
+   "Area": 0.10037999999999997,
+   "Leakage": 0.030328799999999993,
+   "Runtime Dynamic": 0.08804229875
+  },
+  "Core": {
+   "Area": 10.5708,
+   "Leakage": 2.0924849899999995,
+   "Runtime Dynamic": 4.85928525
+  },
+  "Int Front End RAT with 0 internal checkpoints": {
+   "Area": 0.02109110000000001,
+   "Leakage": 0.00039936236,
+   "Runtime Dynamic": 0.14783370890830624
+  },
+  "FP Front End RAT with 0 internal checkpoints": {
+   "Area": 0.02109110000000001,
+   "Leakage": 0.00039936236,
+   "Runtime Dynamic": 0.08661931716488624
+  },
+  "Free List": {
+   "Area": 0.0367999,
+   "Leakage": 0.00067337657,
+   "Runtime Dynamic": 0.0166588162497625
+  },
+  "FP Free List": {
+   "Area": 0.0367999,
+   "Leakage": 0.00067337657,
+   "Runtime Dynamic": 0.0102445647490025
+  },
+  "Int Retire RAT": {
+   "Area": 0.008963229999999999,
+   "Leakage": 0.0002378617649999999,
+   "Runtime Dynamic": 0.0040468499033375
+  },
+  "FP Retire RAT": {
+   "Area": 0.008963229999999999,
+   "Leakage": 0.0002378617649999999,
+   "Runtime Dynamic": 0.0025757654440175
+  },
+  "Register Files": {
+   "Area": 0.703394,
+   "Leakage": 0.0167295811,
+   "Runtime Dynamic": 0.2074999625
+  },
+  "Instruction Scheduler": {
+   "Area": 0.3848060000000001,
+   "Leakage": 0.03458516499999999,
+   "Runtime Dynamic": 0.5590709
+  },
+  "Instruction Window": {
+   "Area": 0.04594169999999999,
+   "Leakage": 0.0051098811,
+   "Runtime Dynamic": 0.09463802
+  },
+  "FP Instruction Window": {
+   "Area": 0.165666,
+   "Leakage": 0.024001325999999993,
+   "Runtime Dynamic": 0.1099515375
+  },
+  "ROB": {
+   "Area": 0.17319800000000005,
+   "Leakage": 0.005473957400000002,
+   "Runtime Dynamic": 0.35448135
+  },
+  "Integer ALUs (Count: 4 )": {
+   "Area": 0.153818,
+   "Leakage": 0.08377385600000002,
+   "Runtime Dynamic": 0.2873509125
+  },
+  "Floating Point Units (FPUs) (Count: 2 )": {
+   "Area": 1.1134400000000002,
+   "Leakage": 0.15160378300000005,
+   "Runtime Dynamic": 0.5035427
+  },
+  "Complex ALUs (Mul/Div) (Count: 1 )": {
+   "Area": 0.11536299999999994,
+   "Leakage": 0.06283046699999997,
+   "Runtime Dynamic": 0.17963847499999996
+  },
+  "Results Broadcast Bus": {
+   "Area": 1.5324218749999996,
+   "Leakage": 0.3525058449999999,
+   "Runtime Dynamic": 0.001876469163125
+  }
+ },
+ "ratio": {
+  "G6": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.6831422195133178,
+     "min": 0.6718906066638223,
+     "max": 0.6927052214256095
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.978651870720895,
+     "min": 0.9748595444767625,
+     "max": 0.9804995384963363
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5582524517244383,
+     "min": 0.5572990391755128,
+     "max": 0.5590568824384443
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.64761480009061,
+     "min": 0.5572926235695989,
+     "max": 1.0
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "G4": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.46377924977685314,
+     "min": 0.44473794973877606,
+     "max": 0.4799627792503095
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9638724553655876,
+     "min": 0.9574544092681375,
+     "max": 0.9669995612085918
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.25242716898385786,
+     "min": 0.25081279507899973,
+     "max": 0.25378868921696335
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.4036558527116561,
+     "min": 0.2508032172356964,
+     "max": 1.0
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "D6": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.8773384907204225,
+     "min": 0.8773384907204225,
+     "max": 0.8773384907204225
+    },
+    "Leakage": {
+     "mean": 0.9731042964797569,
+     "min": 0.9731042964797569,
+     "max": 0.9731042964797569
+    },
+    "Runtime Dynamic": {
+     "mean": 0.6691086506552,
+     "min": 0.6600666196983996,
+     "max": 0.678006832371083
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.999784996755044,
+     "min": 0.999784996755044,
+     "max": 0.999784996755044
+    },
+    "Leakage": {
+     "mean": 0.9991398779609704,
+     "min": 0.9991398779609704,
+     "max": 0.9991398779609704
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9995113006305977,
+     "min": 0.9994182664339734,
+     "max": 0.9995743248984946
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.8812749445676277,
+     "min": 0.8812749445676277,
+     "max": 0.8812749445676277
+    },
+    "Leakage": {
+     "mean": 0.9989571946041177,
+     "min": 0.9989571946041177,
+     "max": 0.9989571946041177
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9983800493128011,
+     "min": 0.9982177867380584,
+     "max": 0.9985008314689701
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9997500577696661,
+     "min": 0.9997500577696661,
+     "max": 0.9997500577696661
+    },
+    "Leakage": {
+     "mean": 0.9988307048871727,
+     "min": 0.9988307048871727,
+     "max": 0.9988307048871727
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9991717465914621,
+     "min": 0.9990392149745817,
+     "max": 0.9994264335310763
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.9946842000398491,
+     "min": 0.9946842000398491,
+     "max": 0.9946842000398491
+    },
+    "Leakage": {
+     "mean": 0.9884565165783025,
+     "min": 0.9884565165783025,
+     "max": 0.9884565165783025
+    },
+    "Runtime Dynamic": {
+     "mean": 0.987141862143457,
+     "min": 0.98606040550364,
+     "max": 0.9881739031085578
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9777121882922766,
+     "min": 0.9777121882922766,
+     "max": 0.9777121882922766
+    },
+    "Leakage": {
+     "mean": 0.9990539621505243,
+     "min": 0.9990539621505243,
+     "max": 0.9990539621505243
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9767896205010022,
+     "min": 0.9729976133791113,
+     "max": 0.9783348498251626
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.5976691590291636,
+     "min": 0.5976691590291636,
+     "max": 0.5976691590291636
+    },
+    "Leakage": {
+     "mean": 0.7577579920150711,
+     "min": 0.7577579920150711,
+     "max": 0.7577579920150711
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5494236826656502,
+     "min": 0.5488569786719335,
+     "max": 0.5499020690706397
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.64761480009061,
+     "min": 0.5572926235695989,
+     "max": 1.0
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 0.7073905092133402,
+     "min": 0.7073905092133402,
+     "max": 0.7073905092133402
+    },
+    "Leakage": {
+     "mean": 0.8336135900897172,
+     "min": 0.8336135900897172,
+     "max": 0.8336135900897172
+    },
+    "Runtime Dynamic": {
+     "mean": 0.870220042412147,
+     "min": 0.870151223583743,
+     "max": 0.8703062110095524
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "D4": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.7796208824586848,
+     "min": 0.7796208824586848,
+     "max": 0.7796208824586848
+    },
+    "Leakage": {
+     "mean": 0.945246913895976,
+     "min": 0.945246913895976,
+     "max": 0.945246913895976
+    },
+    "Runtime Dynamic": {
+     "mean": 0.43509774754821995,
+     "min": 0.4205753538758158,
+     "max": 0.4499292121549526
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.9995739750516609,
+     "min": 0.9995739750516609,
+     "max": 0.9995739750516609
+    },
+    "Leakage": {
+     "mean": 0.9982797559219403,
+     "min": 0.9982797559219403,
+     "max": 0.9982797559219403
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9990229614161634,
+     "min": 0.9988380605296222,
+     "max": 0.9991494390586108
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.7625443458980047,
+     "min": 0.7625443458980047,
+     "max": 0.7625443458980047
+    },
+    "Leakage": {
+     "mean": 0.9979114415984325,
+     "min": 0.9979114415984325,
+     "max": 0.9979114415984325
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9967600584239189,
+     "min": 0.9964354743871995,
+     "max": 0.997001662937941
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9995001155393329,
+     "min": 0.9995001155393329,
+     "max": 0.9995001155393329
+    },
+    "Leakage": {
+     "mean": 0.9976581046267605,
+     "min": 0.9976581046267605,
+     "max": 0.9976581046267605
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9983428210467311,
+     "min": 0.9980789637186223,
+     "max": 0.9988519609539869
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.9893634190077708,
+     "min": 0.9893634190077708,
+     "max": 0.9893634190077708
+    },
+    "Leakage": {
+     "mean": 0.9769097359605393,
+     "min": 0.9769097359605393,
+     "max": 0.9769097359605393
+    },
+    "Runtime Dynamic": {
+     "mean": 0.974283922285583,
+     "min": 0.97212081100728,
+     "max": 0.9763478062171158
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9558122374843911,
+     "min": 0.9558122374843911,
+     "max": 0.9558122374843911
+    },
+    "Leakage": {
+     "mean": 0.998098356729431,
+     "min": 0.998098356729431,
+     "max": 0.998098356729431
+    },
+    "Runtime Dynamic": {
+     "mean": 0.96010712818178,
+     "min": 0.953691075728366,
+     "max": 0.9626088373619881
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.29806932782073936,
+     "min": 0.29806932782073936,
+     "max": 0.29806932782073936
+    },
+    "Leakage": {
+     "mean": 0.44693624356586853,
+     "min": 0.44693624356586853,
+     "max": 0.44693624356586853
+    },
+    "Runtime Dynamic": {
+     "mean": 0.2334109360988486,
+     "min": 0.2326175028572256,
+     "max": 0.23408022843513074
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 0.4036558527116561,
+     "min": 0.2508032172356964,
+     "max": 1.0
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 0.46524039467498535,
+     "min": 0.46524039467498535,
+     "max": 0.46524039467498535
+    },
+    "Leakage": {
+     "mean": 0.6781460929060836,
+     "min": 0.6781460929060836,
+     "max": 0.6781460929060836
+    },
+    "Runtime Dynamic": {
+     "mean": 0.740381685320434,
+     "min": 0.7402460568493492,
+     "max": 0.7405516899106656
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "R6": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.7352066054226951,
+     "min": 0.7352066054226951,
+     "max": 0.7352066054226951
+    },
+    "Leakage": {
+     "mean": 0.9590735241837809,
+     "min": 0.9590735241837809,
+     "max": 0.9590735241837809
+    },
+    "Runtime Dynamic": {
+     "mean": 0.6608716813717948,
+     "min": 0.650464506779538,
+     "max": 0.6692067647607033
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.9718624457017269,
+     "min": 0.9718624457017269,
+     "max": 0.9718624457017269
+    },
+    "Leakage": {
+     "mean": 0.974535472661635,
+     "min": 0.974535472661635,
+     "max": 0.974535472661635
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9897350263324164,
+     "min": 0.9833976186924513,
+     "max": 0.9994182664339734
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.8812749445676277,
+     "min": 0.8812749445676277,
+     "max": 0.8812749445676277
+    },
+    "Leakage": {
+     "mean": 0.9989571946041177,
+     "min": 0.9989571946041177,
+     "max": 0.9989571946041177
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9983800493128011,
+     "min": 0.9982177867380584,
+     "max": 0.9985008314689701
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9997500577696661,
+     "min": 0.9997500577696661,
+     "max": 0.9997500577696661
+    },
+    "Leakage": {
+     "mean": 0.9988307048871727,
+     "min": 0.9988307048871727,
+     "max": 0.9988307048871727
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9991717465914621,
+     "min": 0.9990392149745817,
+     "max": 0.9994264335310763
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.9946842000398491,
+     "min": 0.9946842000398491,
+     "max": 0.9946842000398491
+    },
+    "Leakage": {
+     "mean": 0.9884565165783025,
+     "min": 0.9884565165783025,
+     "max": 0.9884565165783025
+    },
+    "Runtime Dynamic": {
+     "mean": 0.987141862143457,
+     "min": 0.98606040550364,
+     "max": 0.9881739031085578
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.968904907859386,
+     "min": 0.968904907859386,
+     "max": 0.968904907859386
+    },
+    "Leakage": {
+     "mean": 0.9941058549719871,
+     "min": 0.9941058549719871,
+     "max": 0.9941058549719871
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9712469494327152,
+     "min": 0.9659725114646313,
+     "max": 0.9783347327516814
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.5976691590291636,
+     "min": 0.5976691590291636,
+     "max": 0.5976691590291636
+    },
+    "Leakage": {
+     "mean": 0.7577579920150711,
+     "min": 0.7577579920150711,
+     "max": 0.7577579920150711
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5494236826656502,
+     "min": 0.5488569786719335,
+     "max": 0.5499020690706397
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.5976691590291636,
+     "min": 0.5976691590291636,
+     "max": 0.5976691590291636
+    },
+    "Leakage": {
+     "mean": 0.7577579920150711,
+     "min": 0.7577579920150711,
+     "max": 0.7577579920150711
+    },
+    "Runtime Dynamic": {
+     "mean": 0.6047750484206406,
+     "min": 0.5488527817025352,
+     "max": 0.8231696763399295
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 0.7073905092133402,
+     "min": 0.7073905092133402,
+     "max": 0.7073905092133402
+    },
+    "Leakage": {
+     "mean": 0.8336135900897172,
+     "min": 0.8336135900897172,
+     "max": 0.8336135900897172
+    },
+    "Runtime Dynamic": {
+     "mean": 0.870220042412147,
+     "min": 0.870151223583743,
+     "max": 0.8703062110095524
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 0.7073905092133402,
+     "min": 0.7073905092133402,
+     "max": 0.7073905092133402
+    },
+    "Leakage": {
+     "mean": 0.8336135900897172,
+     "min": 0.8336135900897172,
+     "max": 0.8336135900897172
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8705607513730405,
+     "min": 0.8698879059029061,
+     "max": 0.8722728659222623
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 0.5900015954070129,
+     "min": 0.5900015954070129,
+     "max": 0.5900015954070129
+    },
+    "Leakage": {
+     "mean": 0.6438461389538588,
+     "min": 0.6438461389538588,
+     "max": 0.6438461389538588
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7953778703500561,
+     "min": 0.7948937799442413,
+     "max": 0.7973124095931543
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.8177783090700248,
+     "min": 0.8177783090700248,
+     "max": 0.8177783090700248
+    },
+    "Leakage": {
+     "mean": 0.7111146932507049,
+     "min": 0.7111146932507049,
+     "max": 0.7111146932507049
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9595974300605605,
+     "min": 0.9318891271211374,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 0.5767399466396244,
+     "min": 0.5767399466396244,
+     "max": 0.5767399466396244
+    },
+    "Leakage": {
+     "mean": 0.5837252700121652,
+     "min": 0.5837252700121652,
+     "max": 0.5837252700121652
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7925848189262628,
+     "min": 0.791569014587425,
+     "max": 0.7937067918587652
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "R4": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.5262580429203704,
+     "min": 0.5262580429203704,
+     "max": 0.5262580429203704
+    },
+    "Leakage": {
+     "mean": 0.9183652641407529,
+     "min": 0.9183652641407529,
+     "max": 0.9183652641407529
+    },
+    "Runtime Dynamic": {
+     "mean": 0.4184328583480035,
+     "min": 0.4011116489948307,
+     "max": 0.432176331481491
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.9513575065994057,
+     "min": 0.9513575065994057,
+     "max": 0.9513575065994057
+    },
+    "Leakage": {
+     "mean": 0.9556226177691384,
+     "min": 0.9556226177691384,
+     "max": 0.9556226177691384
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9791297320096407,
+     "min": 0.9662177609647513,
+     "max": 0.9988380605296222
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.7625443458980047,
+     "min": 0.7625443458980047,
+     "max": 0.7625443458980047
+    },
+    "Leakage": {
+     "mean": 0.9979114415984325,
+     "min": 0.9979114415984325,
+     "max": 0.9979114415984325
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9967600584239189,
+     "min": 0.9964354743871995,
+     "max": 0.997001662937941
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9995001155393329,
+     "min": 0.9995001155393329,
+     "max": 0.9995001155393329
+    },
+    "Leakage": {
+     "mean": 0.9976581046267605,
+     "min": 0.9976581046267605,
+     "max": 0.9976581046267605
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9983428210467311,
+     "min": 0.9980789637186223,
+     "max": 0.9988519609539869
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.9893634190077708,
+     "min": 0.9893634190077708,
+     "max": 0.9893634190077708
+    },
+    "Leakage": {
+     "mean": 0.9769097359605393,
+     "min": 0.9769097359605393,
+     "max": 0.9769097359605393
+    },
+    "Runtime Dynamic": {
+     "mean": 0.974283922285583,
+     "min": 0.97212081100728,
+     "max": 0.9763478062171158
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9404860559276496,
+     "min": 0.9404860559276496,
+     "max": 0.9404860559276496
+    },
+    "Leakage": {
+     "mean": 0.9894979844037021,
+     "min": 0.9894979844037021,
+     "max": 0.9894979844037021
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9488355022281767,
+     "min": 0.9394033793318471,
+     "max": 0.9626088373619881
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.29806932782073936,
+     "min": 0.29806932782073936,
+     "max": 0.29806932782073936
+    },
+    "Leakage": {
+     "mean": 0.44693624356586853,
+     "min": 0.44693624356586853,
+     "max": 0.44693624356586853
+    },
+    "Runtime Dynamic": {
+     "mean": 0.2334109360988486,
+     "min": 0.2326175028572256,
+     "max": 0.23408022843513074
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.29806932782073936,
+     "min": 0.29806932782073936,
+     "max": 0.29806932782073936
+    },
+    "Leakage": {
+     "mean": 0.44693624356586853,
+     "min": 0.44693624356586853,
+     "max": 0.44693624356586853
+    },
+    "Runtime Dynamic": {
+     "mean": 0.3104504087967883,
+     "min": 0.2326124828014438,
+     "max": 0.6143949513822009
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 0.46524039467498535,
+     "min": 0.46524039467498535,
+     "max": 0.46524039467498535
+    },
+    "Leakage": {
+     "mean": 0.6781460929060836,
+     "min": 0.6781460929060836,
+     "max": 0.6781460929060836
+    },
+    "Runtime Dynamic": {
+     "mean": 0.740381685320434,
+     "min": 0.7402460568493492,
+     "max": 0.7405516899106656
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 0.46524039467498535,
+     "min": 0.46524039467498535,
+     "max": 0.46524039467498535
+    },
+    "Leakage": {
+     "mean": 0.6781460929060836,
+     "min": 0.6781460929060836,
+     "max": 0.6781460929060836
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7410528464676395,
+     "min": 0.7397283291646835,
+     "max": 0.7444232202059191
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 0.28715875861715023,
+     "min": 0.28715875861715023,
+     "max": 0.28715875861715023
+    },
+    "Leakage": {
+     "mean": 0.4756602684756839,
+     "min": 0.4756602684756839,
+     "max": 0.4756602684756839
+    },
+    "Runtime Dynamic": {
+     "mean": 0.614758691204281,
+     "min": 0.6130197473406621,
+     "max": 0.6217134452453598
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.6853765273930237,
+     "min": 0.6853765273930237,
+     "max": 0.6853765273930237
+    },
+    "Leakage": {
+     "mean": 0.49962201134503786,
+     "min": 0.49962201134503786,
+     "max": 0.49962201134503786
+    },
+    "Runtime Dynamic": {
+     "mean": 0.917750561632478,
+     "min": 0.8612835280034384,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 0.26920369900884916,
+     "min": 0.26920369900884916,
+     "max": 0.26920369900884916
+    },
+    "Leakage": {
+     "mean": 0.2789696369275599,
+     "min": 0.2789696369275599,
+     "max": 0.2789696369275599
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5777694242457089,
+     "min": 0.5763638559531187,
+     "max": 0.5795604407961318
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "I6": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.8227768066351768,
+     "min": 0.8227768066351768,
+     "max": 0.8227768066351768
+    },
+    "Leakage": {
+     "mean": 0.8066316179788957,
+     "min": 0.8066316179788957,
+     "max": 0.8066316179788957
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9550275338239504,
+     "min": 0.9495751087084865,
+     "max": 0.9619535080495893
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.8191504186590967,
+     "min": 0.8191504186590967,
+     "max": 0.8191504186590967
+    },
+    "Leakage": {
+     "mean": 0.9370587266753331,
+     "min": 0.9370587266753331,
+     "max": 0.9370587266753331
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9004860808525731,
+     "min": 0.8932308089029679,
+     "max": 0.9066753380210213
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.9952716186252779,
+     "min": 0.9952716186252779,
+     "max": 0.9952716186252779
+    },
+    "Leakage": {
+     "mean": 0.9879232594504131,
+     "min": 0.9879232594504131,
+     "max": 0.9879232594504131
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8976999845216144,
+     "min": 0.8897629852557675,
+     "max": 0.9004160251114179
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9973308056156833,
+     "min": 0.9973308056156833,
+     "max": 0.9973308056156833
+    },
+    "Leakage": {
+     "mean": 0.9875988218470917,
+     "min": 0.9875988218470917,
+     "max": 0.9875988218470917
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9912189094174656,
+     "min": 0.9898220839640709,
+     "max": 0.9939160877390575
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.9436043036461449,
+     "min": 0.9436043036461449,
+     "max": 0.9436043036461449
+    },
+    "Leakage": {
+     "mean": 0.8776212708712514,
+     "min": 0.8776212708712514,
+     "max": 0.8776212708712514
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8637054339162832,
+     "min": 0.8522408718281761,
+     "max": 0.8746433605050071
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9524444696711694,
+     "min": 0.9524444696711694,
+     "max": 0.9524444696711694
+    },
+    "Leakage": {
+     "mean": 0.9802188688579314,
+     "min": 0.9802188688579314,
+     "max": 0.9802188688579314
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9297076370603337,
+     "min": 0.9258718847872653,
+     "max": 0.9372227407276634
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.5976691590291636,
+     "min": 0.5976691590291636,
+     "max": 0.5976691590291636
+    },
+    "Leakage": {
+     "mean": 0.7577579920150711,
+     "min": 0.7577579920150711,
+     "max": 0.7577579920150711
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9571602845342462,
+     "min": 0.8231696763399295,
+     "max": 0.9915609000967103
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 0.7073905092133402,
+     "min": 0.7073905092133402,
+     "max": 0.7073905092133402
+    },
+    "Leakage": {
+     "mean": 0.8336135900897172,
+     "min": 0.8336135900897172,
+     "max": 0.8336135900897172
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8705607513730405,
+     "min": 0.8698879059029061,
+     "max": 0.8722728659222623
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 0.5900015954070129,
+     "min": 0.5900015954070129,
+     "max": 0.5900015954070129
+    },
+    "Leakage": {
+     "mean": 0.6438461389538588,
+     "min": 0.6438461389538588,
+     "max": 0.6438461389538588
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7953778703500561,
+     "min": 0.7948937799442413,
+     "max": 0.7973124095931543
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 0.5925228250454226,
+     "min": 0.5925228250454226,
+     "max": 0.5925228250454226
+    },
+    "Leakage": {
+     "mean": 0.708499007186737,
+     "min": 0.708499007186737,
+     "max": 0.708499007186737
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7846441969179807,
+     "min": 0.78456138110666,
+     "max": 0.784732044557013
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.5824155548510159,
+     "min": 0.5824155548510159,
+     "max": 0.5824155548510159
+    },
+    "Leakage": {
+     "mean": 0.6152224255688822,
+     "min": 0.6152224255688822,
+     "max": 0.6152224255688822
+    },
+    "Runtime Dynamic": {
+     "mean": 0.781604190853168,
+     "min": 0.7801123172898591,
+     "max": 0.7837102134933639
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 0.5907878898691168,
+     "min": 0.5907878898691168,
+     "max": 0.5907878898691168
+    },
+    "Leakage": {
+     "mean": 0.6102941612477051,
+     "min": 0.6102941612477051,
+     "max": 0.6102941612477051
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7765676659148961,
+     "min": 0.774489770060944,
+     "max": 0.7776857170489753
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 0.5767399466396244,
+     "min": 0.5767399466396244,
+     "max": 0.5767399466396244
+    },
+    "Leakage": {
+     "mean": 0.5821884257561435,
+     "min": 0.5821884257561435,
+     "max": 0.5821884257561435
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7714437894808005,
+     "min": 0.7709979100809714,
+     "max": 0.7717425503204767
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 0.5856245453180752,
+     "min": 0.5856245453180752,
+     "max": 0.5856245453180752
+    },
+    "Leakage": {
+     "mean": 0.7646705836621963,
+     "min": 0.7646705836621963,
+     "max": 0.7646705836621963
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7859862067585798,
+     "min": 0.7859821023373881,
+     "max": 0.7859897692150453
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "I4": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.6764483455449352,
+     "min": 0.6764483455449352,
+     "max": 0.6764483455449352
+    },
+    "Leakage": {
+     "mean": 0.6144431307945192,
+     "min": 0.6144431307945192,
+     "max": 0.6144431307945192
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9098642943229734,
+     "min": 0.8987968945899366,
+     "max": 0.9239066383615251
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.6851635816355377,
+     "min": 0.6851635816355377,
+     "max": 0.6851635816355377
+    },
+    "Leakage": {
+     "mean": 0.8839916543587301,
+     "min": 0.8839916543587301,
+     "max": 0.8839916543587301
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8004577795332111,
+     "min": 0.78622574684324,
+     "max": 0.8126416560182119
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.9909035476718411,
+     "min": 0.9909035476718411,
+     "max": 0.9909035476718411
+    },
+    "Leakage": {
+     "mean": 0.9759560520810818,
+     "min": 0.9759560520810818,
+     "max": 0.9759560520810818
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8161447513110175,
+     "min": 0.8017856021029044,
+     "max": 0.8210890192452721
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9946616112313661,
+     "min": 0.9946616112313661,
+     "max": 0.9946616112313661
+    },
+    "Leakage": {
+     "mean": 0.9751976436941835,
+     "min": 0.9751976436941835,
+     "max": 0.9751976436941835
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9824374961528384,
+     "min": 0.9796447016976003,
+     "max": 0.9878309673338944
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.8872036262203629,
+     "min": 0.8872036262203629,
+     "max": 0.8872036262203629
+    },
+    "Leakage": {
+     "mean": 0.7552425417425026,
+     "min": 0.7552425417425026,
+     "max": 0.7552425417425026
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7274111102785443,
+     "min": 0.704481821154946,
+     "max": 0.7492868454670776
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9165635524274416,
+     "min": 0.9165635524274416,
+     "max": 0.9165635524274416
+    },
+    "Leakage": {
+     "mean": 0.9623959739849793,
+     "min": 0.9623959739849793,
+     "max": 0.9623959739849793
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8621251018395575,
+     "min": 0.8544100123783199,
+     "max": 0.8773840258385855
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.29806932782073936,
+     "min": 0.29806932782073936,
+     "max": 0.29806932782073936
+    },
+    "Leakage": {
+     "mean": 0.44693624356586853,
+     "min": 0.44693624356586853,
+     "max": 0.44693624356586853
+    },
+    "Runtime Dynamic": {
+     "mean": 0.906794417361828,
+     "min": 0.6143949513822009,
+     "max": 0.9818085236019739
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 0.46524039467498535,
+     "min": 0.46524039467498535,
+     "max": 0.46524039467498535
+    },
+    "Leakage": {
+     "mean": 0.6781460929060836,
+     "min": 0.6781460929060836,
+     "max": 0.6781460929060836
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7410528464676395,
+     "min": 0.7397283291646835,
+     "max": 0.7444232202059191
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 0.28715875861715023,
+     "min": 0.28715875861715023,
+     "max": 0.28715875861715023
+    },
+    "Leakage": {
+     "mean": 0.4756602684756839,
+     "min": 0.4756602684756839,
+     "max": 0.4756602684756839
+    },
+    "Runtime Dynamic": {
+     "mean": 0.614758691204281,
+     "min": 0.6130197473406621,
+     "max": 0.6217134452453598
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 0.291044563928609,
+     "min": 0.291044563928609,
+     "max": 0.291044563928609
+    },
+    "Leakage": {
+     "mean": 0.4669320381249714,
+     "min": 0.4669320381249714,
+     "max": 0.4669320381249714
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5691435652206073,
+     "min": 0.5689804116504651,
+     "max": 0.5693159306054293
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.276923956487165,
+     "min": 0.276923956487165,
+     "max": 0.276923956487165
+    },
+    "Leakage": {
+     "mean": 0.322930664057841,
+     "min": 0.322930664057841,
+     "max": 0.322930664057841
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5611011398355649,
+     "min": 0.5572074811752153,
+     "max": 0.5665544815428292
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 0.2879040174830276,
+     "min": 0.2879040174830276,
+     "max": 0.2879040174830276
+    },
+    "Leakage": {
+     "mean": 0.3176744484328609,
+     "min": 0.3176744484328609,
+     "max": 0.3176744484328609
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5519481859927355,
+     "min": 0.547896330950063,
+     "max": 0.5541319388075837
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 0.26920369900884916,
+     "min": 0.26920369900884916,
+     "max": 0.26920369900884916
+    },
+    "Leakage": {
+     "mean": 0.2758938651972812,
+     "min": 0.2758938651972812,
+     "max": 0.2758938651972812
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5354871060717808,
+     "min": 0.53522201451391,
+     "max": 0.5356320701675473
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 0.2813975911962031,
+     "min": 0.2813975911962031,
+     "max": 0.2813975911962031
+    },
+    "Leakage": {
+     "mean": 0.5340839901311618,
+     "min": 0.5340839901311618,
+     "max": 0.5340839901311618
+    },
+    "Runtime Dynamic": {
+     "mean": 0.571250959020071,
+     "min": 0.5712377334813132,
+     "max": 0.5712626467280486
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "RI6": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.7001152973555991,
+     "min": 0.7001152973555991,
+     "max": 0.7001152973555991
+    },
+    "Leakage": {
+     "mean": 0.7797359144586523,
+     "min": 0.7797359144586523,
+     "max": 0.7797359144586523
+    },
+    "Runtime Dynamic": {
+     "mean": 0.6241360649416442,
+     "min": 0.6173946435346221,
+     "max": 0.629569964420389
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.8189393969557137,
+     "min": 0.8189393969557137,
+     "max": 0.8189393969557137
+    },
+    "Leakage": {
+     "mean": 0.9361986046363037,
+     "min": 0.9361986046363037,
+     "max": 0.9361986046363037
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8999980122326997,
+     "min": 0.8926509085309517,
+     "max": 0.9062501890939302
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.8765465631929048,
+     "min": 0.8765465631929048,
+     "max": 0.8765465631929048
+    },
+    "Leakage": {
+     "mean": 0.9868804540545308,
+     "min": 0.9868804540545308,
+     "max": 0.9868804540545308
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8960801161733092,
+     "min": 0.8879807719938255,
+     "max": 0.8988383889381492
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9970808633853495,
+     "min": 0.9970808633853495,
+     "max": 0.9970808633853495
+    },
+    "Leakage": {
+     "mean": 0.9864295267342645,
+     "min": 0.9864295267342645,
+     "max": 0.9864295267342645
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9903906176070771,
+     "min": 0.9888623664775699,
+     "max": 0.9933422192340788
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.9382835226140666,
+     "min": 0.9382835226140666,
+     "max": 0.9382835226140666
+    },
+    "Leakage": {
+     "mean": 0.8660777874495528,
+     "min": 0.8660777874495528,
+     "max": 0.8660777874495528
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8508474257234299,
+     "min": 0.8383012773318163,
+     "max": 0.8628171391565008
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9301623339766149,
+     "min": 0.9301623339766149,
+     "max": 0.9301623339766149
+    },
+    "Leakage": {
+     "mean": 0.9792728310084559,
+     "min": 0.9792728310084559,
+     "max": 0.9792728310084559
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9064972548020386,
+     "min": 0.8988692323660771,
+     "max": 0.9155574734793441
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.5976691590291636,
+     "min": 0.5976691590291636,
+     "max": 0.5976691590291636
+    },
+    "Leakage": {
+     "mean": 0.7577579920150711,
+     "min": 0.7577579920150711,
+     "max": 0.7577579920150711
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5494236826656502,
+     "min": 0.5488569786719335,
+     "max": 0.5499020690706397
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.5976691590291636,
+     "min": 0.5976691590291636,
+     "max": 0.5976691590291636
+    },
+    "Leakage": {
+     "mean": 0.7577579920150711,
+     "min": 0.7577579920150711,
+     "max": 0.7577579920150711
+    },
+    "Runtime Dynamic": {
+     "mean": 0.6047750484206406,
+     "min": 0.5488527817025352,
+     "max": 0.8231696763399295
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 0.7073905092133402,
+     "min": 0.7073905092133402,
+     "max": 0.7073905092133402
+    },
+    "Leakage": {
+     "mean": 0.8336135900897172,
+     "min": 0.8336135900897172,
+     "max": 0.8336135900897172
+    },
+    "Runtime Dynamic": {
+     "mean": 0.870220042412147,
+     "min": 0.870151223583743,
+     "max": 0.8703062110095524
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 0.7073905092133402,
+     "min": 0.7073905092133402,
+     "max": 0.7073905092133402
+    },
+    "Leakage": {
+     "mean": 0.8336135900897172,
+     "min": 0.8336135900897172,
+     "max": 0.8336135900897172
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8705607513730405,
+     "min": 0.8698879059029061,
+     "max": 0.8722728659222623
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 0.5900015954070129,
+     "min": 0.5900015954070129,
+     "max": 0.5900015954070129
+    },
+    "Leakage": {
+     "mean": 0.6438461389538588,
+     "min": 0.6438461389538588,
+     "max": 0.6438461389538588
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7953778703500561,
+     "min": 0.7948937799442413,
+     "max": 0.7973124095931543
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 0.5925228250454226,
+     "min": 0.5925228250454226,
+     "max": 0.5925228250454226
+    },
+    "Leakage": {
+     "mean": 0.708499007186737,
+     "min": 0.708499007186737,
+     "max": 0.708499007186737
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7846441969179807,
+     "min": 0.78456138110666,
+     "max": 0.784732044557013
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.5824155548510159,
+     "min": 0.5824155548510159,
+     "max": 0.5824155548510159
+    },
+    "Leakage": {
+     "mean": 0.6152224255688822,
+     "min": 0.6152224255688822,
+     "max": 0.6152224255688822
+    },
+    "Runtime Dynamic": {
+     "mean": 0.781604190853168,
+     "min": 0.7801123172898591,
+     "max": 0.7837102134933639
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 0.5907878898691168,
+     "min": 0.5907878898691168,
+     "max": 0.5907878898691168
+    },
+    "Leakage": {
+     "mean": 0.6102941612477051,
+     "min": 0.6102941612477051,
+     "max": 0.6102941612477051
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7765676659148961,
+     "min": 0.774489770060944,
+     "max": 0.7776857170489753
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 0.5767399466396244,
+     "min": 0.5767399466396244,
+     "max": 0.5767399466396244
+    },
+    "Leakage": {
+     "mean": 0.5821884257561435,
+     "min": 0.5821884257561435,
+     "max": 0.5821884257561435
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7714437894808005,
+     "min": 0.7709979100809714,
+     "max": 0.7717425503204767
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 0.5856245453180752,
+     "min": 0.5856245453180752,
+     "max": 0.5856245453180752
+    },
+    "Leakage": {
+     "mean": 0.7646705836621963,
+     "min": 0.7646705836621963,
+     "max": 0.7646705836621963
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7859862067585798,
+     "min": 0.7859821023373881,
+     "max": 0.7859897692150453
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "RI4": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.4560692280036201,
+     "min": 0.4560692280036201,
+     "max": 0.4560692280036201
+    },
+    "Leakage": {
+     "mean": 0.559685216696389,
+     "min": 0.559685216696389,
+     "max": 0.559685216696389
+    },
+    "Runtime Dynamic": {
+     "mean": 0.3449618027417174,
+     "min": 0.33497209595349253,
+     "max": 0.35290377987637156
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.6847415382287716,
+     "min": 0.6847415382287716,
+     "max": 0.6847415382287716
+    },
+    "Leakage": {
+     "mean": 0.8822714102806701,
+     "min": 0.8822714102806701,
+     "max": 0.8822714102806701
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7994809096323284,
+     "min": 0.785064112905197,
+     "max": 0.8117908319896154
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.7534478935698452,
+     "min": 0.7534478935698452,
+     "max": 0.7534478935698452
+    },
+    "Leakage": {
+     "mean": 0.9738704412893168,
+     "min": 0.9738704412893168,
+     "max": 0.9738704412893168
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8129047489345488,
+     "min": 0.798221076490104,
+     "max": 0.818090524409215
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9941570108795607,
+     "min": 0.9941570108795607,
+     "max": 0.9941570108795607
+    },
+    "Leakage": {
+     "mean": 0.9728590204170532,
+     "min": 0.9728590204170532,
+     "max": 0.9728590204170532
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9807807837728093,
+     "min": 0.9777236654162228,
+     "max": 0.9866832303239365
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.8765620641562071,
+     "min": 0.8765620641562071,
+     "max": 0.8765620641562071
+    },
+    "Leakage": {
+     "mean": 0.7321522777030416,
+     "min": 0.7321522777030416,
+     "max": 0.7321522777030416
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7016951514860907,
+     "min": 0.6766027096608196,
+     "max": 0.7256347139127253
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.872372951905248,
+     "min": 0.872372951905248,
+     "max": 0.872372951905248
+    },
+    "Leakage": {
+     "mean": 0.9604991097212122,
+     "min": 0.9604991097212122,
+     "max": 0.9604991097212122
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8222323538177492,
+     "min": 0.8081009552065358,
+     "max": 0.8399930973475364
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.29806932782073936,
+     "min": 0.29806932782073936,
+     "max": 0.29806932782073936
+    },
+    "Leakage": {
+     "mean": 0.44693624356586853,
+     "min": 0.44693624356586853,
+     "max": 0.44693624356586853
+    },
+    "Runtime Dynamic": {
+     "mean": 0.2334109360988486,
+     "min": 0.2326175028572256,
+     "max": 0.23408022843513074
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.29806932782073936,
+     "min": 0.29806932782073936,
+     "max": 0.29806932782073936
+    },
+    "Leakage": {
+     "mean": 0.44693624356586853,
+     "min": 0.44693624356586853,
+     "max": 0.44693624356586853
+    },
+    "Runtime Dynamic": {
+     "mean": 0.3104504087967883,
+     "min": 0.2326124828014438,
+     "max": 0.6143949513822009
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 0.46524039467498535,
+     "min": 0.46524039467498535,
+     "max": 0.46524039467498535
+    },
+    "Leakage": {
+     "mean": 0.6781460929060836,
+     "min": 0.6781460929060836,
+     "max": 0.6781460929060836
+    },
+    "Runtime Dynamic": {
+     "mean": 0.740381685320434,
+     "min": 0.7402460568493492,
+     "max": 0.7405516899106656
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 0.46524039467498535,
+     "min": 0.46524039467498535,
+     "max": 0.46524039467498535
+    },
+    "Leakage": {
+     "mean": 0.6781460929060836,
+     "min": 0.6781460929060836,
+     "max": 0.6781460929060836
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7410528464676395,
+     "min": 0.7397283291646835,
+     "max": 0.7444232202059191
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 0.28715875861715023,
+     "min": 0.28715875861715023,
+     "max": 0.28715875861715023
+    },
+    "Leakage": {
+     "mean": 0.4756602684756839,
+     "min": 0.4756602684756839,
+     "max": 0.4756602684756839
+    },
+    "Runtime Dynamic": {
+     "mean": 0.614758691204281,
+     "min": 0.6130197473406621,
+     "max": 0.6217134452453598
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 0.291044563928609,
+     "min": 0.291044563928609,
+     "max": 0.291044563928609
+    },
+    "Leakage": {
+     "mean": 0.4669320381249714,
+     "min": 0.4669320381249714,
+     "max": 0.4669320381249714
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5691435652206073,
+     "min": 0.5689804116504651,
+     "max": 0.5693159306054293
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.276923956487165,
+     "min": 0.276923956487165,
+     "max": 0.276923956487165
+    },
+    "Leakage": {
+     "mean": 0.322930664057841,
+     "min": 0.322930664057841,
+     "max": 0.322930664057841
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5611011398355649,
+     "min": 0.5572074811752153,
+     "max": 0.5665544815428292
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 0.2879040174830276,
+     "min": 0.2879040174830276,
+     "max": 0.2879040174830276
+    },
+    "Leakage": {
+     "mean": 0.3176744484328609,
+     "min": 0.3176744484328609,
+     "max": 0.3176744484328609
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5519481859927355,
+     "min": 0.547896330950063,
+     "max": 0.5541319388075837
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 0.26920369900884916,
+     "min": 0.26920369900884916,
+     "max": 0.26920369900884916
+    },
+    "Leakage": {
+     "mean": 0.2758938651972812,
+     "min": 0.2758938651972812,
+     "max": 0.2758938651972812
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5354871060717808,
+     "min": 0.53522201451391,
+     "max": 0.5356320701675473
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 0.2813975911962031,
+     "min": 0.2813975911962031,
+     "max": 0.2813975911962031
+    },
+    "Leakage": {
+     "mean": 0.5340839901311618,
+     "min": 0.5340839901311618,
+     "max": 0.5340839901311618
+    },
+    "Runtime Dynamic": {
+     "mean": 0.571250959020071,
+     "min": 0.5712377334813132,
+     "max": 0.5712626467280486
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "Iiw6": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.9649024931503452,
+     "min": 0.9649024931503452,
+     "max": 0.9649024931503452
+    },
+    "Leakage": {
+     "mean": 0.8206623424729494,
+     "min": 0.8206623424729494,
+     "max": 0.8206623424729494
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9632643999479972,
+     "min": 0.9603634094747874,
+     "max": 0.9669297898580969
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.9405356766032675,
+     "min": 0.9405356766032675,
+     "max": 0.9405356766032675
+    },
+    "Leakage": {
+     "mean": 0.9813230642953513,
+     "min": 0.9813230642953513,
+     "max": 0.9813230642953513
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9821224666047925,
+     "min": 0.9733282189180223,
+     "max": 0.993844745577114
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.9968625277161866,
+     "min": 0.9968625277161866,
+     "max": 0.9968625277161866
+    },
+    "Leakage": {
+     "mean": 0.988940332212721,
+     "min": 0.988940332212721,
+     "max": 0.988940332212721
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9828282937302264,
+     "min": 0.9811078061654311,
+     "max": 0.9841084506908923
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9973308056156833,
+     "min": 0.9973308056156833,
+     "max": 0.9973308056156833
+    },
+    "Leakage": {
+     "mean": 0.9875988218470917,
+     "min": 0.9875988218470917,
+     "max": 0.9875988218470917
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9912189094174656,
+     "min": 0.9898220839640709,
+     "max": 0.9939160877390575
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.9436043036461449,
+     "min": 0.9436043036461449,
+     "max": 0.9436043036461449
+    },
+    "Leakage": {
+     "mean": 0.8776212708712514,
+     "min": 0.8776212708712514,
+     "max": 0.8776212708712514
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8637054339162832,
+     "min": 0.8522408718281761,
+     "max": 0.8746433605050071
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9837287622507283,
+     "min": 0.9837287622507283,
+     "max": 0.9837287622507283
+    },
+    "Leakage": {
+     "mean": 0.9891681564702647,
+     "min": 0.9891681564702647,
+     "max": 0.9891681564702647
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9812164504673486,
+     "min": 0.9764452504032411,
+     "max": 0.9882078906589881
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 0.7962621233618712,
+     "min": 0.7962621233618712,
+     "max": 0.7962621233618712
+    },
+    "Leakage": {
+     "mean": 0.8542465178640961,
+     "min": 0.8542465178640961,
+     "max": 0.8542465178640961
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9182293972632377,
+     "min": 0.8545353312912907,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "Iiw4": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.9298111850832494,
+     "min": 0.9298111850832494,
+     "max": 0.9298111850832494
+    },
+    "Leakage": {
+     "mean": 0.6413247327478203,
+     "min": 0.6413247327478203,
+     "max": 0.6413247327478203
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9265290778051274,
+     "min": 0.9207278680250843,
+     "max": 0.9338602735101685
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.8959185217332449,
+     "min": 0.8959185217332449,
+     "max": 0.8959185217332449
+    },
+    "Leakage": {
+     "mean": 0.9636684450713776,
+     "min": 0.9636684450713776,
+     "max": 0.9636684450713776
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9642398094500697,
+     "min": 0.9466482821326165,
+     "max": 0.9876891856218928
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.9937250554323731,
+     "min": 0.9937250554323731,
+     "max": 0.9937250554323731
+    },
+    "Leakage": {
+     "mean": 0.9778806644254421,
+     "min": 0.9778806644254421,
+     "max": 0.9778806644254421
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9656566306431885,
+     "min": 0.9622153150641115,
+     "max": 0.9682171380427819
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 0.9946616112313661,
+     "min": 0.9946616112313661,
+     "max": 0.9946616112313661
+    },
+    "Leakage": {
+     "mean": 0.9751976436941835,
+     "min": 0.9751976436941835,
+     "max": 0.9751976436941835
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9824374961528384,
+     "min": 0.9796447016976003,
+     "max": 0.9878309673338944
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 0.8872036262203629,
+     "min": 0.8872036262203629,
+     "max": 0.8872036262203629
+    },
+    "Leakage": {
+     "mean": 0.7552425417425026,
+     "min": 0.7552425417425026,
+     "max": 0.7552425417425026
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7274111102785443,
+     "min": 0.704481821154946,
+     "max": 0.7492868454670776
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.970986112687781,
+     "min": 0.970986112687781,
+     "max": 0.970986112687781
+    },
+    "Leakage": {
+     "mean": 0.9785378962264383,
+     "min": 0.9785378962264383,
+     "max": 0.9785378962264383
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9624301665489607,
+     "min": 0.9528856491587796,
+     "max": 0.9764156642444943
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 0.6455215711251444,
+     "min": 0.6455215711251444,
+     "max": 0.6455215711251444
+    },
+    "Leakage": {
+     "mean": 0.7334669126891649,
+     "min": 0.7334669126891649,
+     "max": 0.7334669126891649
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8364048498800875,
+     "min": 0.7089736551526229,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "Ipk6": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.9065372931091463,
+     "min": 0.9065372931091463,
+     "max": 0.9065372931091463
+    },
+    "Leakage": {
+     "mean": 0.9803400676793173,
+     "min": 0.9803400676793173,
+     "max": 0.9803400676793173
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9281401477480938,
+     "min": 0.8993860633258539,
+     "max": 0.9495243514834566
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.9984090909090915,
+     "min": 0.9984090909090915,
+     "max": 0.9984090909090915
+    },
+    "Leakage": {
+     "mean": 0.9989829567137901,
+     "min": 0.9989829567137901,
+     "max": 0.9989829567137901
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9148716995104684,
+     "min": 0.9086554763570871,
+     "max": 0.9174924426641181
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9775229878533319,
+     "min": 0.9775229878533319,
+     "max": 0.9775229878533319
+    },
+    "Leakage": {
+     "mean": 0.9959940357803951,
+     "min": 0.9959940357803951,
+     "max": 0.9959940357803951
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9540337349860555,
+     "min": 0.9490148500686753,
+     "max": 0.9620215790200337
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 0.7962621233618712,
+     "min": 0.7962621233618712,
+     "max": 0.7962621233618712
+    },
+    "Leakage": {
+     "mean": 0.8542465178640961,
+     "min": 0.8542465178640961,
+     "max": 0.8542465178640961
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8664146211748932,
+     "min": 0.7846545728510247,
+     "max": 0.9300888350998461
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.7646346470689125,
+     "min": 0.7646346470689125,
+     "max": 0.7646346470689125
+    },
+    "Leakage": {
+     "mean": 0.9041077294267648,
+     "min": 0.9041077294267648,
+     "max": 0.9041077294267648
+    },
+    "Runtime Dynamic": {
+     "mean": 0.822006692429331,
+     "min": 0.7837102134933639,
+     "max": 0.8482230763997394
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 0.5907878898691168,
+     "min": 0.5907878898691168,
+     "max": 0.5907878898691168
+    },
+    "Leakage": {
+     "mean": 0.6102941612477051,
+     "min": 0.6102941612477051,
+     "max": 0.6102941612477051
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7765676659148961,
+     "min": 0.774489770060944,
+     "max": 0.7776857170489753
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 0.9984631682432878,
+     "min": 0.9984631682432878,
+     "max": 0.9984631682432878
+    },
+    "Runtime Dynamic": {
+     "mean": 0.978858711175595,
+     "min": 0.9780362082536828,
+     "max": 0.9795455334036596
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 0.5856245453180752,
+     "min": 0.5856245453180752,
+     "max": 0.5856245453180752
+    },
+    "Leakage": {
+     "mean": 0.7646705836621963,
+     "min": 0.7646705836621963,
+     "max": 0.7646705836621963
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7859862067585798,
+     "min": 0.7859821023373881,
+     "max": 0.7859897692150453
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "Ipk4": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.8374615283545483,
+     "min": 0.8374615283545483,
+     "max": 0.8374615283545483
+    },
+    "Leakage": {
+     "mean": 0.962977889948614,
+     "min": 0.962977889948614,
+     "max": 0.962977889948614
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8561113550567412,
+     "min": 0.7985347280273366,
+     "max": 0.8989245258050402
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 0.9971840354767185,
+     "min": 0.9971840354767185,
+     "max": 0.9971840354767185
+    },
+    "Leakage": {
+     "mean": 0.9980724695219363,
+     "min": 0.9980724695219363,
+     "max": 0.9980724695219363
+    },
+    "Runtime Dynamic": {
+     "mean": 0.850488103895578,
+     "min": 0.8395700888609589,
+     "max": 0.855091020934417
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.960901729292012,
+     "min": 0.960901729292012,
+     "max": 0.960901729292012
+    },
+    "Leakage": {
+     "mean": 0.9924584548632772,
+     "min": 0.9924584548632772,
+     "max": 0.9924584548632772
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9109662967226075,
+     "min": 0.9009681274471284,
+     "max": 0.9267509319322144
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 0.6455215711251444,
+     "min": 0.6455215711251444,
+     "max": 0.6455215711251444
+    },
+    "Leakage": {
+     "mean": 0.7334669126891649,
+     "min": 0.7334669126891649,
+     "max": 0.7334669126891649
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7327388974886291,
+     "min": 0.5691647802642469,
+     "max": 0.8601302582082011
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.5915448303820625,
+     "min": 0.5915448303820625,
+     "max": 0.5915448303820625
+    },
+    "Leakage": {
+     "mean": 0.8233086642784565,
+     "min": 0.8233086642784565,
+     "max": 0.8233086642784565
+    },
+    "Runtime Dynamic": {
+     "mean": 0.6433504047325576,
+     "min": 0.5665544815428292,
+     "max": 0.6959239531717768
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 0.2879040174830276,
+     "min": 0.2879040174830276,
+     "max": 0.2879040174830276
+    },
+    "Leakage": {
+     "mean": 0.3176744484328609,
+     "min": 0.3176744484328609,
+     "max": 0.3176744484328609
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5519481859927355,
+     "min": 0.547896330950063,
+     "max": 0.5541319388075837
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 0.9969221700501053,
+     "min": 0.9969221700501053,
+     "max": 0.9969221700501053
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9577172813265087,
+     "min": 0.9560712358034407,
+     "max": 0.9590915174256356
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 0.2813975911962031,
+     "min": 0.2813975911962031,
+     "max": 0.2813975911962031
+    },
+    "Leakage": {
+     "mean": 0.5340839901311618,
+     "min": 0.5340839901311618,
+     "max": 0.5340839901311618
+    },
+    "Runtime Dynamic": {
+     "mean": 0.571250959020071,
+     "min": 0.5712377334813132,
+     "max": 0.5712626467280486
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "Ifp6": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.8578681147022723,
+     "min": 0.8578681147022723,
+     "max": 0.8578681147022723
+    },
+    "Leakage": {
+     "mean": 0.9859740556981301,
+     "min": 0.9859740556981301,
+     "max": 0.9859740556981301
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9917626910995087,
+     "min": 0.9851492311114828,
+     "max": 1.0
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.9720734674051105,
+     "min": 0.9720734674051105,
+     "max": 0.9720734674051105
+    },
+    "Leakage": {
+     "mean": 0.975398052192205,
+     "min": 0.975398052192205,
+     "max": 0.975398052192205
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9902236739134109,
+     "min": 0.9838227676195422,
+     "max": 1.0
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9911927195671094,
+     "min": 0.9911927195671094,
+     "max": 0.9911927195671094
+    },
+    "Leakage": {
+     "mean": 0.99505189760047,
+     "min": 0.99505189760047,
+     "max": 0.99505189760047
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9944574618180891,
+     "min": 0.9904846712883926,
+     "max": 1.0
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.5976691590291636,
+     "min": 0.5976691590291636,
+     "max": 0.5976691590291636
+    },
+    "Leakage": {
+     "mean": 0.7577579920150711,
+     "min": 0.7577579920150711,
+     "max": 0.7577579920150711
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9571602845342462,
+     "min": 0.8231696763399295,
+     "max": 0.9915609000967103
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 0.7073905092133402,
+     "min": 0.7073905092133402,
+     "max": 0.7073905092133402
+    },
+    "Leakage": {
+     "mean": 0.8336135900897172,
+     "min": 0.8336135900897172,
+     "max": 0.8336135900897172
+    },
+    "Runtime Dynamic": {
+     "mean": 0.8705607513730405,
+     "min": 0.8698879059029061,
+     "max": 0.8722728659222623
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 0.5900015954070129,
+     "min": 0.5900015954070129,
+     "max": 0.5900015954070129
+    },
+    "Leakage": {
+     "mean": 0.6438461389538588,
+     "min": 0.6438461389538588,
+     "max": 0.6438461389538588
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7953778703500561,
+     "min": 0.7948937799442413,
+     "max": 0.7973124095931543
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.8177783090700248,
+     "min": 0.8177783090700248,
+     "max": 0.8177783090700248
+    },
+    "Leakage": {
+     "mean": 0.7111146932507049,
+     "min": 0.7111146932507049,
+     "max": 0.7111146932507049
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9595974300605605,
+     "min": 0.9318891271211374,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 0.5767399466396244,
+     "min": 0.5767399466396244,
+     "max": 0.5767399466396244
+    },
+    "Leakage": {
+     "mean": 0.5837252700121652,
+     "min": 0.5837252700121652,
+     "max": 0.5837252700121652
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7925848189262628,
+     "min": 0.791569014587425,
+     "max": 0.7937067918587652
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "Ifp4": {
+   "Renaming Unit": {
+    "Area": {
+     "mean": 0.7466371604616853,
+     "min": 0.7466371604616853,
+     "max": 0.7466371604616853
+    },
+    "Leakage": {
+     "mean": 0.9731231782388826,
+     "min": 0.9731231782388826,
+     "max": 0.9731231782388826
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9833350900161544,
+     "min": 0.9699451393959293,
+     "max": 1.0
+    }
+   },
+   "Execution Unit": {
+    "Area": {
+     "mean": 0.9517795500061718,
+     "min": 0.9517795500061718,
+     "max": 0.9517795500061718
+    },
+    "Leakage": {
+     "mean": 0.9573428618471977,
+     "min": 0.9573428618471977,
+     "max": 0.9573428618471977
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9801064045747141,
+     "min": 0.967068584993348,
+     "max": 1.0
+    }
+   },
+   "Instruction Fetch Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Load Store Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Memory Management Unit": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Core": {
+    "Area": {
+     "mean": 0.9846747644454531,
+     "min": 0.9846747644454531,
+     "max": 0.9846747644454531
+    },
+    "Leakage": {
+     "mean": 0.991399627674271,
+     "min": 0.991399627674271,
+     "max": 0.991399627674271
+    },
+    "Runtime Dynamic": {
+     "mean": 0.9887284011037023,
+     "min": 0.9806417870475979,
+     "max": 1.0
+    }
+   },
+   "Int Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Front End RAT with 0 internal checkpoints": {
+    "Area": {
+     "mean": 0.29806932782073936,
+     "min": 0.29806932782073936,
+     "max": 0.29806932782073936
+    },
+    "Leakage": {
+     "mean": 0.44693624356586853,
+     "min": 0.44693624356586853,
+     "max": 0.44693624356586853
+    },
+    "Runtime Dynamic": {
+     "mean": 0.906794417361828,
+     "min": 0.6143949513822009,
+     "max": 0.9818085236019739
+    }
+   },
+   "Free List": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Free List": {
+    "Area": {
+     "mean": 0.46524039467498535,
+     "min": 0.46524039467498535,
+     "max": 0.46524039467498535
+    },
+    "Leakage": {
+     "mean": 0.6781460929060836,
+     "min": 0.6781460929060836,
+     "max": 0.6781460929060836
+    },
+    "Runtime Dynamic": {
+     "mean": 0.7410528464676395,
+     "min": 0.7397283291646835,
+     "max": 0.7444232202059191
+    }
+   },
+   "Int Retire RAT": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Retire RAT": {
+    "Area": {
+     "mean": 0.28715875861715023,
+     "min": 0.28715875861715023,
+     "max": 0.28715875861715023
+    },
+    "Leakage": {
+     "mean": 0.4756602684756839,
+     "min": 0.4756602684756839,
+     "max": 0.4756602684756839
+    },
+    "Runtime Dynamic": {
+     "mean": 0.614758691204281,
+     "min": 0.6130197473406621,
+     "max": 0.6217134452453598
+    }
+   },
+   "Register Files": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Instruction Scheduler": {
+    "Area": {
+     "mean": 0.6853765273930237,
+     "min": 0.6853765273930237,
+     "max": 0.6853765273930237
+    },
+    "Leakage": {
+     "mean": 0.49962201134503786,
+     "min": 0.49962201134503786,
+     "max": 0.49962201134503786
+    },
+    "Runtime Dynamic": {
+     "mean": 0.917750561632478,
+     "min": 0.8612835280034384,
+     "max": 1.0
+    }
+   },
+   "Instruction Window": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "FP Instruction Window": {
+    "Area": {
+     "mean": 0.26920369900884916,
+     "min": 0.26920369900884916,
+     "max": 0.26920369900884916
+    },
+    "Leakage": {
+     "mean": 0.2789696369275599,
+     "min": 0.2789696369275599,
+     "max": 0.2789696369275599
+    },
+    "Runtime Dynamic": {
+     "mean": 0.5777694242457089,
+     "min": 0.5763638559531187,
+     "max": 0.5795604407961318
+    }
+   },
+   "ROB": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Integer ALUs (Count: 4 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Floating Point Units (FPUs) (Count: 2 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Complex ALUs (Mul/Div) (Count: 1 )": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   "Results Broadcast Bus": {
+    "Area": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Leakage": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "Runtime Dynamic": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   }
+  }
+ },
+ "dcl_share_w8": 0.6824629118174694,
+ "gphys": {
+  "6": 0.8050105966235802,
+  "4": 0.6100211932471604
+ }
+}

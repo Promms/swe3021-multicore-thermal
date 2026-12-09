@@ -1,0 +1,41 @@
+2026-12-08T20:32:38+09:00 swaptions w6 full --dyn ren=0.6609 --leak ren=0.9591 --area ren=0.7352 :: CONVERGED 6 60.24 s 97452 KB 
+2026-12-08T20:32:38+09:00 swaptions w6 gphys --dyn ren=0.805 :: CONVERGED 6 60.24 s 97168 KB 
+2026-12-08T20:32:39+09:00 bodytrack w6 gate --dyn ren=0.6831 :: CONVERGED 7 61.39 s 90996 KB 
+2026-12-08T20:32:39+09:00 bodytrack w6 gphys --dyn ren=0.805 :: CONVERGED 7 61.90 s 90636 KB 
+2026-12-08T20:32:39+09:00 bodytrack w6 mcpR --dyn ren=0.6609 :: CONVERGED 7 61.97 s 90188 KB 
+2026-12-08T20:32:39+09:00 bodytrack w6 full --dyn ren=0.6609 --leak ren=0.9591 --area ren=0.7352 :: CONVERGED 7 62.07 s 90788 KB 
+2026-12-08T20:32:45+09:00 swaptions w6 mcpR --dyn ren=0.6609 :: CONVERGED 7 67.28 s 97732 KB 
+2026-12-08T20:32:45+09:00 swaptions w6 gate --dyn ren=0.6831 :: CONVERGED 7 68.00 s 98356 KB 
+2026-12-08T20:33:19+09:00 freqmine w6 gate --dyn ren=0.6831 :: CONVERGED 7 39.70 s 74940 KB 
+2026-12-08T20:33:19+09:00 freqmine w6 gphys --dyn ren=0.805 :: CONVERGED 7 39.89 s 75124 KB 
+2026-12-08T20:33:24+09:00 freqmine w6 mcpR --dyn ren=0.6609 :: CONVERGED 7 39.32 s 75132 KB 
+2026-12-08T20:33:25+09:00 freqmine w6 full --dyn ren=0.6609 --leak ren=0.9591 --area ren=0.7352 :: CONVERGED 7 39.42 s 75064 KB 
+2026-12-08T20:33:55+09:00 blackscholes w6 mcpR --dyn ren=0.6609 :: CONVERGED 7 76.66 s 127568 KB 
+2026-12-08T20:33:55+09:00 blackscholes w6 gphys --dyn ren=0.805 :: CONVERGED 7 77.86 s 127420 KB 
+2026-12-08T20:33:56+09:00 blackscholes w6 gate --dyn ren=0.6831 :: CONVERGED 7 77.88 s 127440 KB 
+2026-12-08T20:33:56+09:00 blackscholes w6 full --dyn ren=0.6609 --leak ren=0.9591 --area ren=0.7352 :: CONVERGED 7 76.69 s 127592 KB 
+2026-12-08T20:34:18+09:00 fluidanimate w6 gphys --dyn ren=0.805 :: CONVERGED 6 58.45 s 112056 KB 
+2026-12-08T20:34:18+09:00 fluidanimate w6 gate --dyn ren=0.6831 :: CONVERGED 6 58.43 s 110984 KB 
+2026-12-08T20:34:22+09:00 fluidanimate w6 mcpR --dyn ren=0.6609 :: CONVERGED 6 57.83 s 112204 KB 
+2026-12-08T20:34:23+09:00 fluidanimate w6 full --dyn ren=0.6609 --leak ren=0.9591 --area ren=0.7352 :: CONVERGED 6 57.78 s 111044 KB 
+2026-12-08T20:34:53+09:00 swaptions w4 gphys --dyn ren=0.61 :: CONVERGED 7 57.69 s 99124 KB 
+2026-12-08T20:34:53+09:00 swaptions w4 gate --dyn ren=0.4638 :: CONVERGED 7 57.67 s 99176 KB 
+2026-12-08T20:34:53+09:00 swaptions w4 mcpR --dyn ren=0.4184 :: CONVERGED 7 57.67 s 99068 KB 
+2026-12-08T20:34:53+09:00 swaptions w4 full --dyn ren=0.4184 --leak ren=0.9184 --area ren=0.5263 :: CONVERGED 7 57.23 s 99072 KB 
+2026-12-08T20:35:03+09:00 bodytrack w4 gate --dyn ren=0.4638 :: CONVERGED 6 44.88 s 91948 KB 
+2026-12-08T20:35:08+09:00 bodytrack w4 mcpR --dyn ren=0.4184 :: CONVERGED 6 45.65 s 92124 KB 
+2026-12-08T20:35:08+09:00 bodytrack w4 full --dyn ren=0.4184 --leak ren=0.9184 --area ren=0.5263 :: CONVERGED 6 45.82 s 92700 KB 
+2026-12-08T20:35:10+09:00 bodytrack w4 gphys --dyn ren=0.61 :: CONVERGED 7 52.65 s 93192 KB 
+2026-12-08T20:35:45+09:00 freqmine w4 gphys --dyn ren=0.61 :: CONVERGED 7 42.50 s 77352 KB 
+2026-12-08T20:35:49+09:00 freqmine w4 gate --dyn ren=0.4638 :: CONVERGED 7 41.07 s 77784 KB 
+2026-12-08T20:35:49+09:00 freqmine w4 mcpR --dyn ren=0.4184 :: CONVERGED 7 40.83 s 77696 KB 
+2026-12-08T20:35:51+09:00 freqmine w4 full --dyn ren=0.4184 --leak ren=0.9184 --area ren=0.5263 :: CONVERGED 7 40.96 s 77448 KB 
+2026-12-08T20:36:11+09:00 blackscholes w4 gphys --dyn ren=0.61 :: CONVERGED 7 77.53 s 126656 KB 
+2026-12-08T20:36:11+09:00 blackscholes w4 mcpR --dyn ren=0.4184 :: CONVERGED 7 77.54 s 127828 KB 
+2026-12-08T20:36:11+09:00 blackscholes w4 full --dyn ren=0.4184 --leak ren=0.9184 --area ren=0.5263 :: CONVERGED 7 77.52 s 127684 KB 
+2026-12-08T20:36:11+09:00 blackscholes w4 gate --dyn ren=0.4638 :: CONVERGED 7 77.57 s 127792 KB 
+2026-12-08T20:36:40+09:00 fluidanimate w4 gphys --dyn ren=0.61 :: CONVERGED 7 54.78 s 98900 KB 
+2026-12-08T20:36:42+09:00 fluidanimate w4 gate --dyn ren=0.4638 :: CONVERGED 7 53.52 s 98920 KB 
+2026-12-08T20:36:43+09:00 fluidanimate w4 mcpR --dyn ren=0.4184 :: CONVERGED 7 53.44 s 98816 KB 
+2026-12-08T20:36:45+09:00 fluidanimate w4 full --dyn ren=0.4184 --leak ren=0.9184 --area ren=0.5263 :: CONVERGED 7 53.25 s 98776 KB 
+apply done 2026-12-08T20:36:45+09:00

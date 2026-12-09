@@ -1,0 +1,5 @@
+2026-12-09T08:35:24+09:00 freqmine RI4 model  :: CONVERGED 7 40.70 s 77732 KB 
+2026-12-09T08:36:05+09:00 freqmine RI4 cons --dyn ren=0.6100 :: CONVERGED 7 40.79 s 77720 KB 
+2026-12-09T08:36:46+09:00 freqmine RI4 gate --dyn ren=0.4638 :: CONVERGED 7 40.94 s 77608 KB 
+2026-12-09T08:37:26+09:00 freqmine RI4 mcpR --dyn ren=0.4184,exu=0.8005 :: CONVERGED 7 40.87 s 77732 KB 
+2026-12-09T08:38:07+09:00 freqmine RI4 full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 7 40.77 s 77716 KB 

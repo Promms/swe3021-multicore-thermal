@@ -1,0 +1,33 @@
+2026-12-09T09:11:56+09:00 freqmine RI4 model  :: CONVERGED 7 42.62 s 77712 KB 
+2026-12-09T09:12:38+09:00 freqmine RI4 cons --dyn ren=0.6100 :: CONVERGED 7 42.41 s 77740 KB 
+2026-12-09T09:13:21+09:00 freqmine RI4 gate --dyn ren=0.4638 :: CONVERGED 7 42.33 s 77552 KB 
+2026-12-09T09:14:03+09:00 freqmine RI4 mcpR --dyn ren=0.4184,exu=0.8005 :: CONVERGED 7 42.58 s 77504 KB 
+2026-12-09T09:14:46+09:00 freqmine RI4 full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 7 42.37 s 77512 KB 
+2026-12-09T09:42:32+09:00 swaptions I4 model  :: CONVERGED 7 55.16 s 97336 KB 
+2026-12-09T09:43:27+09:00 swaptions I4 mcpR --dyn exu=0.8005 :: CONVERGED 7 55.11 s 97176 KB 
+2026-12-09T09:44:22+09:00 swaptions I4 full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 7 55.06 s 97868 KB 
+2026-12-09T09:54:04+09:00 swaptions RI4 model  :: CONVERGED 6 49.60 s 98160 KB 
+2026-12-09T09:55:00+09:00 swaptions RI4 cons --dyn ren=0.6100 :: CONVERGED 7 56.82 s 100188 KB 
+2026-12-09T09:55:57+09:00 swaptions RI4 gate --dyn ren=0.4638 :: CONVERGED 7 56.87 s 99256 KB 
+2026-12-09T09:56:54+09:00 swaptions RI4 mcpR --dyn ren=0.4184,exu=0.8005 :: CONVERGED 7 56.60 s 99212 KB 
+2026-12-09T09:57:51+09:00 swaptions RI4 full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 7 56.68 s 99156 KB 
+2026-12-09T10:58:15+09:00 blackscholes I4 model  :: CONVERGED 7 75.53 s 125824 KB 
+2026-12-09T10:59:30+09:00 blackscholes I4 mcpR --dyn exu=0.8005 :: CONVERGED 7 75.13 s 127508 KB 
+2026-12-09T11:00:45+09:00 blackscholes I4 full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 7 75.31 s 128376 KB 
+2026-12-09T11:05:06+09:00 blackscholes RI4 model  :: CONVERGED 7 74.62 s 128152 KB 
+2026-12-09T11:06:20+09:00 blackscholes RI4 cons --dyn ren=0.6100 :: CONVERGED 7 74.37 s 127836 KB 
+2026-12-09T11:07:35+09:00 blackscholes RI4 gate --dyn ren=0.4638 :: CONVERGED 7 74.38 s 127960 KB 
+2026-12-09T11:08:50+09:00 blackscholes RI4 mcpR --dyn ren=0.4184,exu=0.8005 :: CONVERGED 7 74.77 s 127872 KB 
+2026-12-09T11:10:04+09:00 blackscholes RI4 full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 7 74.40 s 126784 KB 
+2026-12-09T11:49:32+09:00 freqmine I4 model  :: CONVERGED 8 41.36 s 73976 KB 
+2026-12-09T11:50:08+09:00 freqmine I4 mcpR --dyn exu=0.8005 :: CONVERGED 7 36.26 s 73840 KB 
+2026-12-09T11:50:44+09:00 freqmine I4 full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 7 36.40 s 73900 KB 
+2026-12-09T12:47:11+09:00 bodytrack RI4 model  :: CONVERGED 7 48.01 s 93248 KB 
+2026-12-09T12:48:00+09:00 bodytrack RI4 cons --dyn ren=0.6100 :: CONVERGED 7 48.44 s 92772 KB 
+2026-12-09T12:48:42+09:00 bodytrack RI4 gate --dyn ren=0.4638 :: CONVERGED 6 41.95 s 92940 KB 
+2026-12-09T12:49:24+09:00 bodytrack RI4 mcpR --dyn ren=0.4184,exu=0.8005 :: CONVERGED 6 41.84 s 92828 KB 
+2026-12-09T12:50:06+09:00 bodytrack RI4 full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852 :: CONVERGED 6 42.23 s 92860 KB 
+2026-12-09T12:53:30+09:00 bodytrack I4 model  :: CONVERGED 7 45.01 s 89304 KB 
+2026-12-09T12:54:09+09:00 bodytrack I4 mcpR --dyn exu=0.8005 :: CONVERGED 6 38.77 s 88524 KB 
+2026-12-09T12:54:48+09:00 bodytrack I4 full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852 :: CONVERGED 6 38.91 s 89180 KB 
+post done 2026-12-09T12:54:48+09:00

@@ -1,0 +1,107 @@
+diff --git a/cacti/powergating.cc b/cacti/powergating.cc
+index 8141927..051b21c 100644
+--- a/cacti/powergating.cc
++++ b/cacti/powergating.cc
+@@ -143,5 +143,6 @@ double Sleep_tx::compute_penalty()
+ 	So, the sleep time and energy does not matter
+ */
+ 
++	return wakeup_delay;
+ }
+ 
+diff --git a/core.cc b/core.cc
+index 562fd0e..c9c9a27 100644
+--- a/core.cc
++++ b/core.cc
+@@ -752,9 +752,10 @@ LoadStoreU::LoadStoreU(ParseXML* XML_interface, int ithCore_, InputParameter* in
+ 	  interface_ip.obj_func_dyn_power  = 0;
+ 	  interface_ip.obj_func_leak_power = 0;
+ 	  interface_ip.obj_func_cycle_t    = 1;
+-	  interface_ip.num_rw_ports    = debug?1:XML->sys.core[ithCore].memory_ports;//usually In-order has 1 and OOO has 2 at least.
+-	  interface_ip.num_rd_ports    = 0;
+-	  interface_ip.num_wr_ports    = 0;
++	  // P2: 2 read + 1 write ports (two load ports, one store port) instead of memory_ports RW ports.
++	  interface_ip.num_rw_ports    = 0;
++	  interface_ip.num_rd_ports    = 2;
++	  interface_ip.num_wr_ports    = 1;
+ 	  interface_ip.num_se_rd_ports = 0;
+ 	  dcache.caches = new ArrayST(&interface_ip, "dcache", Core_device, coredynp.opt_local, coredynp.core_ty);
+ 	  dcache.area.set_area(dcache.area.get_area()+ dcache.caches->local_result.area);
+@@ -762,6 +763,8 @@ LoadStoreU::LoadStoreU(ParseXML* XML_interface, int ithCore_, InputParameter* in
+ 	  //output_data_csv(dcache.caches.local_result);
+ 
+ 	  //dCache controllers
++	  // P2: the four dcache buffers get 1 RW + 1 search port, as the icache buffers.
++	  interface_ip.num_search_ports    = 1;
+ 	  //miss buffer
+ 	  tag							   = XML->sys.physical_address_width + EXTRA_TAG_BITS;
+ 	  data							   = (XML->sys.physical_address_width) + int(ceil(log2(size/line))) + dcache.caches->l_ip.line_sz*8;
+@@ -779,7 +782,7 @@ LoadStoreU::LoadStoreU(ParseXML* XML_interface, int ithCore_, InputParameter* in
+ 	  interface_ip.obj_func_dyn_power  = 0;
+ 	  interface_ip.obj_func_leak_power = 0;
+ 	  interface_ip.obj_func_cycle_t    = 1;
+-	  interface_ip.num_rw_ports    = debug?1:XML->sys.core[ithCore].memory_ports;;
++	  interface_ip.num_rw_ports    = 1;
+ 	  interface_ip.num_rd_ports    = 0;
+ 	  interface_ip.num_wr_ports    = 0;
+ 	  interface_ip.num_se_rd_ports = 0;
+@@ -805,7 +808,7 @@ LoadStoreU::LoadStoreU(ParseXML* XML_interface, int ithCore_, InputParameter* in
+ 	  interface_ip.obj_func_dyn_power  = 0;
+ 	  interface_ip.obj_func_leak_power = 0;
+ 	  interface_ip.obj_func_cycle_t    = 1;
+-	  interface_ip.num_rw_ports    = debug?1:XML->sys.core[ithCore].memory_ports;;
++	  interface_ip.num_rw_ports    = 1;
+ 	  interface_ip.num_rd_ports    = 0;
+ 	  interface_ip.num_wr_ports    = 0;
+ 	  interface_ip.num_se_rd_ports = 0;
+@@ -831,7 +834,7 @@ LoadStoreU::LoadStoreU(ParseXML* XML_interface, int ithCore_, InputParameter* in
+ 	  interface_ip.obj_func_dyn_power  = 0;
+ 	  interface_ip.obj_func_leak_power = 0;
+ 	  interface_ip.obj_func_cycle_t    = 1;
+-	  interface_ip.num_rw_ports    = debug?1:XML->sys.core[ithCore].memory_ports;;
++	  interface_ip.num_rw_ports    = 1;
+ 	  interface_ip.num_rd_ports    = 0;
+ 	  interface_ip.num_wr_ports    = 0;
+ 	  interface_ip.num_se_rd_ports = 0;
+@@ -860,7 +863,7 @@ LoadStoreU::LoadStoreU(ParseXML* XML_interface, int ithCore_, InputParameter* in
+ 		  interface_ip.obj_func_dyn_power  = 0;
+ 		  interface_ip.obj_func_leak_power = 0;
+ 		  interface_ip.obj_func_cycle_t    = 1;
+-		  interface_ip.num_rw_ports    = XML->sys.core[ithCore].memory_ports;
++		  interface_ip.num_rw_ports    = 1;
+ 		  interface_ip.num_rd_ports    = 0;
+ 		  interface_ip.num_wr_ports    = 0;
+ 		  interface_ip.num_se_rd_ports = 0;
+diff --git a/logic.cc b/logic.cc
+index dc64779..436a65b 100644
+--- a/logic.cc
++++ b/logic.cc
+@@ -30,6 +30,10 @@
+  ***************************************************************************/
+ 
+ #include "logic.h"
++// width_power patch: MCPAT_DCL_W overrides the width of the rename dependency-check
++// logic (comparator count) without changing the RAT / free-list port counts.
++#include <cstdlib>
++static int dcl_w(int w) { const char *e = getenv("MCPAT_DCL_W"); return (e && atoi(e) > 0) ? atoi(e) : w; }
+ 
+ 
+ //selection_logic
+@@ -159,7 +163,7 @@ void dep_resource_conflict_check::conflict_check_power()
+ {
+ 	double Ctotal;
+ 	int num_comparators;
+-	num_comparators = 3*((coredynp.decodeW) * (coredynp.decodeW)-coredynp.decodeW);//2(N*N-N) is used for source to dest comparison, (N*N-N) is used for dest to dest comparision.
++	num_comparators = 3*(dcl_w(coredynp.decodeW) * dcl_w(coredynp.decodeW)-dcl_w(coredynp.decodeW));//2(N*N-N) is used for source to dest comparison, (N*N-N) is used for dest to dest comparision.
+ 	//When decode-width ==1, no dcl logic
+ 
+ 	Ctotal = num_comparators * compare_cap();
+@@ -205,7 +209,7 @@ void dep_resource_conflict_check::leakage_feedback(double temperature)
+   uca_org_t init_result = init_interface(&l_ip); // init_result is dummy
+ 
+   // This is part of conflict_check_power()
+-  int num_comparators = 3*((coredynp.decodeW) * (coredynp.decodeW)-coredynp.decodeW);//2(N*N-N) is used for source to dest comparison, (N*N-N) is used for dest to dest comparision.
++  int num_comparators = 3*(dcl_w(coredynp.decodeW) * dcl_w(coredynp.decodeW)-dcl_w(coredynp.decodeW));//2(N*N-N) is used for source to dest comparison, (N*N-N) is used for dest to dest comparision.
+   power.readOp.leakage=num_comparators*compare_bits*2*simplified_nmos_leakage(Wcompn,  false);
+ 
+   double long_channel_device_reduction = longer_channel_device_reduction(Core_device, coredynp.core_ty);

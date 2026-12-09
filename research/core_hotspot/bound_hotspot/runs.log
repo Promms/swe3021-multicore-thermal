@@ -1,0 +1,380 @@
+2026-12-07T22:18:51+09:00 freqmine base base  :: CONVERGED 8 40.37 s 73520 KB 
+2026-12-07T22:20:02+09:00 freqmine waffle base  :: CONVERGED 7 56.94 s 76916 KB 
+2026-12-07T22:20:08+09:00 bodytrack waffle base  :: CONVERGED 6 62.67 s 91644 KB 
+2026-12-07T22:20:18+09:00 bodytrack base base  :: CONVERGED 7 72.94 s 87632 KB 
+2026-12-07T22:20:26+09:00 swaptions base base  :: CONVERGED 7 80.78 s 96980 KB 
+2026-12-07T22:20:31+09:00 fluidanimate waffle base  :: CONVERGED 5 85.83 s 134532 KB 
+2026-12-07T22:20:36+09:00 streamcluster waffle base  :: CONVERGED 7 90.21 s 114172 KB 
+2026-12-07T22:20:37+09:00 dedup base base  :: CONVERGED 5 91.56 s 140848 KB 
+2026-12-07T22:20:38+09:00 dedup waffle base  :: CONVERGED 5 92.33 s 146004 KB 
+2026-12-07T22:20:38+09:00 streamcluster base base  :: CONVERGED 8 92.45 s 102068 KB 
+2026-12-07T22:20:39+09:00 fluidanimate base base  :: CONVERGED 6 93.04 s 123072 KB 
+2026-12-07T22:20:50+09:00 blackscholes base base  :: CONVERGED 7 104.67 s 127572 KB 
+2026-12-07T22:20:51+09:00 blackscholes waffle base  :: CONVERGED 7 105.47 s 134204 KB 
+2026-12-07T22:21:00+09:00 swaptions waffle base  :: CONVERGED 6 57.06 s 101852 KB 
+2026-12-07T22:22:52+09:00 canneal base base  :: CONVERGED 5 226.18 s 408948 KB 
+2026-12-07T22:23:22+09:00 canneal waffle base  :: CONVERGED 5 256.01 s 497680 KB 
+2026-12-07T22:26:00+09:00 bodytrack waffle map_search --perm 5,7,15,6,11,2,4,3,1,12,0,10,9,13,14,8 :: CONVERGED 6 61.20 s 91768 KB 
+2026-12-07T22:26:00+09:00 bodytrack waffle map_static --perm 4,11,3,9,5,12,1,2,14,13,0,10,7,8,15,6 :: CONVERGED 6 61.96 s 91544 KB 
+2026-12-07T22:26:11+09:00 bodytrack base map_static --perm 8,11,14,5,9,15,12,3,1,0,2,4,7,10,13,6 :: CONVERGED 7 72.59 s 87884 KB 
+2026-12-07T22:26:12+09:00 bodytrack base map_search --perm 5,15,1,6,10,13,0,3,8,12,4,9,11,14,2,7 :: CONVERGED 7 73.65 s 88792 KB 
+2026-12-07T22:26:41+09:00 dedup base map_search --perm 3,5,9,8,11,2,4,14,10,0,6,12,1,15,7,13 :: CONVERGED 5 102.92 s 140900 KB 
+2026-12-07T22:26:42+09:00 dedup base map_static --perm 1,9,5,12,4,15,0,14,10,2,6,3,13,11,8,7 :: CONVERGED 5 103.39 s 140136 KB 
+2026-12-07T22:27:01+09:00 blackscholes base map_static --perm 14,11,6,1,5,2,15,4,10,7,8,0,9,13,12,3 :: CONVERGED 7 122.25 s 128300 KB 
+2026-12-07T22:27:01+09:00 blackscholes waffle map_static --perm 2,7,11,4,9,14,3,13,6,8,15,12,10,1,0,5 :: CONVERGED 7 122.31 s 135260 KB 
+2026-12-07T22:27:01+09:00 blackscholes waffle map_search --perm 13,10,2,4,9,14,8,3,1,7,0,12,6,11,15,5 :: CONVERGED 7 122.79 s 134124 KB 
+2026-12-07T22:27:01+09:00 blackscholes base map_search --perm 14,6,2,0,9,13,8,7,1,4,3,15,5,11,12,10 :: CONVERGED 7 122.88 s 127140 KB 
+2026-12-07T22:27:44+09:00 dedup waffle map_search --perm 14,5,9,4,7,8,13,2,11,15,12,6,10,1,3,0 :: CONVERGED 5 104.13 s 145868 KB 
+2026-12-07T22:27:47+09:00 dedup waffle map_static --perm 14,9,5,0,7,12,11,3,8,1,6,4,10,13,2,15 :: CONVERGED 5 107.31 s 145480 KB 
+2026-12-07T22:27:56+09:00 freqmine waffle map_static --perm 13,2,3,14,7,1,11,9,15,8,0,4,5,6,12,10 :: CONVERGED 6 54.89 s 76876 KB 
+2026-12-07T22:27:57+09:00 freqmine waffle map_search --perm 4,12,7,2,14,15,11,9,1,6,0,8,5,10,3,13 :: CONVERGED 6 55.88 s 76748 KB 
+2026-12-07T22:27:57+09:00 fluidanimate base map_search --perm 9,2,1,15,4,0,13,10,7,3,5,14,11,6,8,12 :: CONVERGED 6 105.42 s 124008 KB 
+2026-12-07T22:27:59+09:00 fluidanimate base map_static --perm 10,0,3,8,11,14,5,4,2,15,7,6,13,1,9,12 :: CONVERGED 6 108.27 s 122588 KB 
+2026-12-07T22:28:11+09:00 freqmine base map_static --perm 13,15,3,14,7,1,11,9,2,8,0,10,5,4,12,6 :: CONVERGED 8 70.66 s 73840 KB 
+2026-12-07T22:28:12+09:00 freqmine base map_search --perm 4,15,7,2,14,12,11,9,1,6,0,10,5,8,3,13 :: CONVERGED 8 70.84 s 73664 KB 
+2026-12-07T22:28:15+09:00 fluidanimate waffle map_static --perm 11,15,3,7,13,14,5,4,2,12,8,10,6,1,9,0 :: CONVERGED 5 93.61 s 134724 KB 
+2026-12-07T22:28:16+09:00 fluidanimate waffle map_search --perm 5,3,1,4,6,0,13,10,7,12,15,14,9,11,8,2 :: CONVERGED 5 94.23 s 135372 KB 
+2026-12-07T22:29:03+09:00 swaptions base map_static --perm 15,6,10,12,13,3,11,5,1,14,4,9,2,8,7,0 :: CONVERGED 6 65.15 s 96856 KB 
+2026-12-07T22:29:04+09:00 swaptions base map_search --perm 7,10,13,3,15,6,8,5,4,2,12,9,1,11,14,0 :: CONVERGED 6 64.86 s 96180 KB 
+2026-12-07T22:29:14+09:00 swaptions waffle map_static --perm 14,6,10,12,15,3,11,5,13,2,4,9,1,8,7,0 :: CONVERGED 6 62.22 s 101984 KB 
+2026-12-07T22:29:14+09:00 streamcluster base map_static --perm 4,1,13,8,2,11,15,10,12,0,14,9,3,6,7,5 :: CONVERGED 8 89.80 s 101388 KB 
+2026-12-07T22:29:14+09:00 swaptions waffle map_search --perm 2,10,4,12,13,1,6,9,14,15,8,5,0,11,7,3 :: CONVERGED 6 62.93 s 101940 KB 
+2026-12-07T22:29:16+09:00 streamcluster base map_search --perm 4,11,8,1,0,2,13,10,12,15,14,9,3,6,7,5 :: CONVERGED 8 88.69 s 101020 KB 
+2026-12-07T22:29:20+09:00 streamcluster waffle map_static --perm 11,3,1,4,7,13,14,10,12,0,2,6,15,9,8,5 :: CONVERGED 7 83.97 s 114708 KB 
+2026-12-07T22:29:20+09:00 streamcluster waffle map_search --perm 14,7,1,4,8,11,0,10,15,3,2,6,12,9,13,5 :: CONVERGED 7 83.31 s 113796 KB 
+2026-12-07T22:29:48+09:00 canneal base map_static --perm 11,13,6,2,10,12,15,8,5,14,0,1,7,4,3,9 :: CONVERGED 5 289.36 s 408632 KB 
+2026-12-07T22:29:48+09:00 canneal base map_search --perm 13,2,9,7,6,3,0,11,5,1,15,14,8,4,12,10 :: CONVERGED 5 289.78 s 408420 KB 
+2026-12-07T22:30:19+09:00 canneal waffle map_static --perm 8,11,6,1,14,12,3,9,10,5,0,15,4,2,13,7 :: CONVERGED 5 321.03 s 497328 KB 
+2026-12-07T22:30:20+09:00 canneal waffle map_search --perm 11,7,9,14,1,3,15,6,5,10,2,0,8,13,12,4 :: CONVERGED 5 321.47 s 497104 KB 
+2026-12-07T22:46:42+09:00 swaptions base map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/swaptions_base_win50.json :: CONVERGED 6 73.39 s 97392 KB 
+2026-12-07T22:46:43+09:00 swaptions waffle map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/swaptions_waffle_win50.json :: CONVERGED 6 74.94 s 102224 KB 
+2026-12-07T22:46:44+09:00 bodytrack base map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/bodytrack_base_win50.json :: CONVERGED 7 75.71 s 88868 KB 
+2026-12-07T22:46:58+09:00 fluidanimate waffle map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/fluidanimate_waffle_win50.json :: CONVERGED 5 89.92 s 136132 KB 
+2026-12-07T22:47:03+09:00 streamcluster waffle map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/streamcluster_waffle_win50.json :: CONVERGED 7 94.43 s 114256 KB 
+2026-12-07T22:47:07+09:00 dedup waffle map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/dedup_waffle_win50.json :: CONVERGED 5 98.45 s 145916 KB 
+2026-12-07T22:47:07+09:00 fluidanimate base map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/fluidanimate_base_win50.json :: CONVERGED 6 98.47 s 122992 KB 
+2026-12-07T22:47:10+09:00 streamcluster base map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/streamcluster_base_win50.json :: CONVERGED 8 101.48 s 101724 KB 
+2026-12-07T22:47:10+09:00 dedup base map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/dedup_base_win50.json :: CONVERGED 5 101.86 s 141228 KB 
+2026-12-07T22:47:24+09:00 blackscholes base map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/blackscholes_base_win50.json :: CONVERGED 7 116.14 s 127776 KB 
+2026-12-07T22:47:26+09:00 blackscholes waffle map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/blackscholes_waffle_win50.json :: CONVERGED 7 118.06 s 134748 KB 
+2026-12-07T22:47:28+09:00 blackscholes base map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/blackscholes_base_win10.json :: CONVERGED 7 119.47 s 127928 KB 
+2026-12-07T22:47:49+09:00 bodytrack waffle map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/bodytrack_waffle_win50.json :: CONVERGED 6 65.86 s 92016 KB 
+2026-12-07T22:48:02+09:00 freqmine waffle map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/freqmine_waffle_win50.json :: CONVERGED 6 52.16 s 76708 KB 
+2026-12-07T22:48:18+09:00 freqmine base map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/freqmine_base_win50.json :: CONVERGED 8 71.52 s 73972 KB 
+2026-12-07T22:48:27+09:00 dedup waffle map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/dedup_waffle_win10.json :: CONVERGED 5 103.46 s 145908 KB 
+2026-12-07T22:48:36+09:00 bodytrack waffle map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/bodytrack_waffle_win10.json :: CONVERGED 6 67.95 s 91856 KB 
+2026-12-07T22:48:38+09:00 fluidanimate waffle map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/fluidanimate_waffle_win10.json :: CONVERGED 5 95.10 s 136304 KB 
+2026-12-07T22:48:43+09:00 blackscholes waffle map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/blackscholes_waffle_win10.json :: CONVERGED 7 121.49 s 134596 KB 
+2026-12-07T22:48:43+09:00 dedup base map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/dedup_base_win10.json :: CONVERGED 5 105.11 s 140556 KB 
+2026-12-07T22:48:45+09:00 bodytrack base map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/bodytrack_base_win10.json :: CONVERGED 7 78.81 s 88872 KB 
+2026-12-07T22:48:48+09:00 streamcluster waffle map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/streamcluster_waffle_win10.json :: CONVERGED 7 98.37 s 114304 KB 
+2026-12-07T22:48:48+09:00 fluidanimate base map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/fluidanimate_base_win10.json :: CONVERGED 6 101.84 s 123000 KB 
+2026-12-07T22:48:58+09:00 swaptions base map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/swaptions_base_win10.json :: CONVERGED 6 69.33 s 97064 KB 
+2026-12-07T22:49:01+09:00 streamcluster base map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/streamcluster_base_win10.json :: CONVERGED 8 96.26 s 101656 KB 
+2026-12-07T22:49:07+09:00 swaptions waffle map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/swaptions_waffle_win10.json :: CONVERGED 6 64.88 s 102844 KB 
+2026-12-07T22:49:08+09:00 freqmine waffle map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/freqmine_waffle_win10.json :: CONVERGED 6 40.39 s 77176 KB 
+2026-12-07T22:49:11+09:00 freqmine base map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/freqmine_base_win10.json :: CONVERGED 8 53.26 s 73884 KB 
+2026-12-07T22:49:59+09:00 canneal base map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/canneal_base_win50.json :: CONVERGED 5 271.34 s 409720 KB 
+2026-12-07T22:50:29+09:00 canneal waffle map_win50 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/canneal_waffle_win50.json :: CONVERGED 5 301.31 s 498616 KB 
+2026-12-07T22:51:36+09:00 freqmine waffle ren50_all --cut-ren 0.5 :: CONVERGED 7 57.93 s 76876 KB 
+2026-12-07T22:51:37+09:00 freqmine base ren50_all --cut-ren 0.5 :: CONVERGED 7 58.41 s 73968 KB 
+2026-12-07T22:51:43+09:00 bodytrack waffle ren50_all --cut-ren 0.5 :: CONVERGED 6 64.07 s 91760 KB 
+2026-12-07T22:51:52+09:00 bodytrack base ren50_all --cut-ren 0.5 :: CONVERGED 7 73.55 s 87816 KB 
+2026-12-07T22:52:08+09:00 fluidanimate waffle ren50_all --cut-ren 0.5 :: CONVERGED 5 89.07 s 135964 KB 
+2026-12-07T22:52:18+09:00 dedup waffle ren50_all --cut-ren 0.5 :: CONVERGED 5 99.08 s 145268 KB 
+2026-12-07T22:52:19+09:00 fluidanimate base ren50_all --cut-ren 0.5 :: CONVERGED 6 100.01 s 122924 KB 
+2026-12-07T22:52:20+09:00 dedup base ren50_all --cut-ren 0.5 :: CONVERGED 5 101.47 s 141164 KB 
+2026-12-07T22:52:32+09:00 blackscholes waffle ren50_all --cut-ren 0.5 :: CONVERGED 7 113.53 s 134468 KB 
+2026-12-07T22:52:33+09:00 blackscholes base ren50_all --cut-ren 0.5 :: CONVERGED 7 114.35 s 128424 KB 
+2026-12-07T22:52:33+09:00 canneal base map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/canneal_base_win10.json :: CONVERGED 5 237.46 s 409540 KB 
+2026-12-07T22:52:52+09:00 swaptions base ren50_all --cut-ren 0.5 :: CONVERGED 7 69.63 s 97712 KB 
+2026-12-07T22:52:53+09:00 streamcluster base ren50_all --cut-ren 0.5 :: CONVERGED 7 76.09 s 101732 KB 
+2026-12-07T22:52:56+09:00 streamcluster waffle ren50_all --cut-ren 0.5 :: CONVERGED 7 79.09 s 114208 KB 
+2026-12-07T22:52:58+09:00 swaptions waffle ren50_all --cut-ren 0.5 :: CONVERGED 7 65.49 s 102788 KB 
+2026-12-07T22:53:06+09:00 canneal waffle map_win10 --perm-file /home/anzanda/projects/swe3021-toolchain/p2check/bound_hotspot/perms/canneal_waffle_win10.json :: CONVERGED 5 268.12 s 498612 KB 
+2026-12-07T22:54:30+09:00 canneal base ren50_all --cut-ren 0.5 :: CONVERGED 5 230.99 s 408980 KB 
+2026-12-07T22:55:00+09:00 canneal waffle ren50_all --cut-ren 0.5 :: CONVERGED 5 261.85 s 497564 KB 
+2026-12-07T22:55:50+09:00 freqmine base ren25_all --cut-ren 0.25 :: CONVERGED 4 31.57 s 72804 KB 
+2026-12-07T22:56:15+09:00 freqmine waffle ren25_all --cut-ren 0.25 :: CONVERGED 7 55.82 s 76772 KB 
+2026-12-07T22:56:19+09:00 bodytrack waffle ren25_all --cut-ren 0.25 :: CONVERGED 6 60.29 s 91888 KB 
+2026-12-07T22:56:28+09:00 bodytrack base ren25_all --cut-ren 0.25 :: CONVERGED 7 69.16 s 88308 KB 
+2026-12-07T22:56:45+09:00 fluidanimate waffle ren25_all --cut-ren 0.25 :: CONVERGED 5 85.72 s 136548 KB 
+2026-12-07T22:56:51+09:00 dedup waffle ren25_all --cut-ren 0.25 :: CONVERGED 5 92.10 s 145164 KB 
+2026-12-07T22:56:52+09:00 fluidanimate base ren25_all --cut-ren 0.25 :: CONVERGED 6 92.87 s 123012 KB 
+2026-12-07T22:56:53+09:00 dedup base ren25_all --cut-ren 0.25 :: CONVERGED 5 93.73 s 140920 KB 
+2026-12-07T22:56:55+09:00 streamcluster base ren25_all --cut-ren 0.25 :: CONVERGED 8 96.30 s 101520 KB 
+2026-12-07T22:57:07+09:00 blackscholes waffle ren25_all --cut-ren 0.25 :: CONVERGED 7 108.31 s 134188 KB 
+2026-12-07T22:57:09+09:00 blackscholes base ren25_all --cut-ren 0.25 :: CONVERGED 7 110.08 s 127400 KB 
+2026-12-07T22:57:11+09:00 swaptions base ren25_all --cut-ren 0.25 :: CONVERGED 5 56.70 s 96180 KB 
+2026-12-07T22:57:18+09:00 streamcluster waffle ren25_all --cut-ren 0.25 :: CONVERGED 7 87.24 s 113044 KB 
+2026-12-07T22:57:33+09:00 swaptions waffle ren25_all --cut-ren 0.25 :: CONVERGED 7 74.23 s 102864 KB 
+2026-12-07T22:57:48+09:00 bodytrack waffle ren10_all --cut-ren 0.1 :: CONVERGED 6 56.34 s 91872 KB 
+2026-12-07T22:57:58+09:00 bodytrack base ren10_all --cut-ren 0.1 :: CONVERGED 7 66.84 s 87924 KB 
+2026-12-07T22:58:15+09:00 blackscholes base ren10_all --cut-ren 0.1 :: CONVERGED 7 107.05 s 127488 KB 
+2026-12-07T22:58:28+09:00 freqmine base ren10_all --cut-ren 0.1 :: CONVERGED 7 54.27 s 73540 KB 
+2026-12-07T22:58:36+09:00 blackscholes waffle ren10_all --cut-ren 0.1 :: CONVERGED 7 111.58 s 134368 KB 
+2026-12-07T22:58:40+09:00 dedup base ren10_all --cut-ren 0.1 :: CONVERGED 5 93.04 s 140940 KB 
+2026-12-07T22:58:41+09:00 dedup waffle ren10_all --cut-ren 0.1 :: CONVERGED 5 92.18 s 145776 KB 
+2026-12-07T22:58:44+09:00 fluidanimate waffle ren10_all --cut-ren 0.1 :: CONVERGED 5 85.83 s 135892 KB 
+2026-12-07T22:58:45+09:00 freqmine waffle ren10_all --cut-ren 0.1 :: CONVERGED 7 56.51 s 77020 KB 
+2026-12-07T22:58:45+09:00 fluidanimate base ren10_all --cut-ren 0.1 :: CONVERGED 6 93.52 s 124128 KB 
+2026-12-07T22:59:26+09:00 swaptions base ren10_all --cut-ren 0.1 :: CONVERGED 5 58.43 s 96024 KB 
+2026-12-07T22:59:29+09:00 streamcluster base ren10_all --cut-ren 0.1 :: CONVERGED 8 91.44 s 102200 KB 
+2026-12-07T22:59:35+09:00 bodytrack base exu50_all --cut-exu 0.5 :: CONVERGED 5 51.16 s 87516 KB 
+2026-12-07T22:59:35+09:00 bodytrack waffle exu50_all --cut-exu 0.5 :: CONVERGED 5 50.47 s 91936 KB 
+2026-12-07T22:59:45+09:00 swaptions waffle ren10_all --cut-ren 0.1 :: CONVERGED 6 68.43 s 101636 KB 
+2026-12-07T22:59:46+09:00 streamcluster waffle ren10_all --cut-ren 0.1 :: CONVERGED 7 90.49 s 113088 KB 
+2026-12-07T23:00:07+09:00 canneal base ren25_all --cut-ren 0.25 :: CONVERGED 5 287.84 s 408988 KB 
+2026-12-07T23:00:16+09:00 blackscholes base exu50_all --cut-exu 0.5 :: CONVERGED 6 95.94 s 126552 KB 
+2026-12-07T23:00:18+09:00 blackscholes waffle exu50_all --cut-exu 0.5 :: CONVERGED 6 96.76 s 134272 KB 
+2026-12-07T23:00:40+09:00 freqmine base exu50_all --cut-exu 0.5 :: CONVERGED 7 54.32 s 73644 KB 
+2026-12-07T23:00:57+09:00 fluidanimate base exu50_all --cut-exu 0.5 :: CONVERGED 5 82.21 s 122776 KB 
+2026-12-07T23:00:58+09:00 canneal waffle ren25_all --cut-ren 0.25 :: CONVERGED 5 338.94 s 497624 KB 
+2026-12-07T23:01:03+09:00 dedup base exu50_all --cut-exu 0.5 :: CONVERGED 5 93.17 s 140224 KB 
+2026-12-07T23:01:03+09:00 freqmine waffle exu50_all --cut-exu 0.5 :: CONVERGED 7 56.20 s 77172 KB 
+2026-12-07T23:01:05+09:00 dedup waffle exu50_all --cut-exu 0.5 :: CONVERGED 5 90.70 s 145928 KB 
+2026-12-07T23:01:07+09:00 fluidanimate waffle exu50_all --cut-exu 0.5 :: CONVERGED 5 82.12 s 136304 KB 
+2026-12-07T23:01:34+09:00 streamcluster waffle exu50_all --cut-exu 0.5 :: CONVERGED 6 76.36 s 113108 KB 
+2026-12-07T23:01:38+09:00 streamcluster base exu50_all --cut-exu 0.5 :: CONVERGED 7 81.35 s 101568 KB 
+2026-12-07T23:01:39+09:00 canneal base ren10_all --cut-ren 0.1 :: CONVERGED 5 286.19 s 409020 KB 
+2026-12-07T23:01:59+09:00 swaptions base exu50_all --cut-exu 0.5 :: CONVERGED 7 78.95 s 97688 KB 
+2026-12-07T23:02:01+09:00 bodytrack base exu25_all --cut-exu 0.25 :: CONVERGED 6 58.43 s 87292 KB 
+2026-12-07T23:02:05+09:00 bodytrack waffle exu25_all --cut-exu 0.25 :: CONVERGED 6 59.58 s 92560 KB 
+2026-12-07T23:02:13+09:00 swaptions waffle exu50_all --cut-exu 0.5 :: CONVERGED 7 76.11 s 102832 KB 
+2026-12-07T23:02:31+09:00 canneal waffle ren10_all --cut-ren 0.1 :: CONVERGED 5 335.97 s 497476 KB 
+2026-12-07T23:02:48+09:00 blackscholes base exu25_all --cut-exu 0.25 :: CONVERGED 7 109.75 s 128520 KB 
+2026-12-07T23:02:52+09:00 blackscholes waffle exu25_all --cut-exu 0.25 :: CONVERGED 7 109.74 s 134292 KB 
+2026-12-07T23:03:00+09:00 freqmine base exu25_all --cut-exu 0.25 :: CONVERGED 7 54.55 s 73792 KB 
+2026-12-07T23:03:10+09:00 freqmine waffle exu25_all --cut-exu 0.25 :: CONVERGED 7 56.16 s 77244 KB 
+2026-12-07T23:03:11+09:00 dedup base exu25_all --cut-exu 0.25 :: CONVERGED 5 92.90 s 140584 KB 
+2026-12-07T23:03:11+09:00 dedup waffle exu25_all --cut-exu 0.25 :: CONVERGED 5 92.31 s 145112 KB 
+2026-12-07T23:03:18+09:00 fluidanimate base exu25_all --cut-exu 0.25 :: CONVERGED 5 78.96 s 122748 KB 
+2026-12-07T23:03:25+09:00 fluidanimate waffle exu25_all --cut-exu 0.25 :: CONVERGED 5 83.80 s 135744 KB 
+2026-12-07T23:03:31+09:00 canneal base exu50_all --cut-exu 0.5 :: CONVERGED 5 285.76 s 409012 KB 
+2026-12-07T23:03:50+09:00 streamcluster base exu25_all --cut-exu 0.25 :: CONVERGED 7 78.93 s 101692 KB 
+2026-12-07T23:04:02+09:00 streamcluster waffle exu25_all --cut-exu 0.25 :: CONVERGED 6 73.96 s 112964 KB 
+2026-12-07T23:04:06+09:00 swaptions base exu25_all --cut-exu 0.25 :: CONVERGED 7 74.08 s 97884 KB 
+2026-12-07T23:04:15+09:00 bodytrack waffle exu10_all --cut-exu 0.1 :: CONVERGED 6 56.91 s 91912 KB 
+2026-12-07T23:04:15+09:00 swaptions waffle exu25_all --cut-exu 0.25 :: CONVERGED 7 75.81 s 103460 KB 
+2026-12-07T23:04:17+09:00 bodytrack base exu10_all --cut-exu 0.1 :: CONVERGED 7 66.03 s 88052 KB 
+2026-12-07T23:04:55+09:00 blackscholes base exu10_all --cut-exu 0.1 :: CONVERGED 7 105.64 s 127456 KB 
+2026-12-07T23:04:58+09:00 blackscholes waffle exu10_all --cut-exu 0.1 :: CONVERGED 7 107.76 s 134328 KB 
+2026-12-07T23:05:03+09:00 canneal waffle exu50_all --cut-exu 0.5 :: CONVERGED 5 336.47 s 497504 KB 
+2026-12-07T23:05:11+09:00 freqmine base exu10_all --cut-exu 0.1 :: CONVERGED 7 55.58 s 73740 KB 
+2026-12-07T23:05:11+09:00 freqmine waffle exu10_all --cut-exu 0.1 :: CONVERGED 7 54.09 s 77196 KB 
+2026-12-07T23:05:22+09:00 dedup base exu10_all --cut-exu 0.1 :: CONVERGED 5 92.32 s 140896 KB 
+2026-12-07T23:05:27+09:00 fluidanimate base exu10_all --cut-exu 0.1 :: CONVERGED 5 80.74 s 122780 KB 
+2026-12-07T23:05:33+09:00 dedup waffle exu10_all --cut-exu 0.1 :: CONVERGED 5 91.50 s 145904 KB 
+2026-12-07T23:05:39+09:00 fluidanimate waffle exu10_all --cut-exu 0.1 :: CONVERGED 5 84.20 s 135964 KB 
+2026-12-07T23:05:49+09:00 canneal base exu25_all --cut-exu 0.25 :: CONVERGED 5 282.40 s 409028 KB 
+2026-12-07T23:06:18+09:00 streamcluster base exu10_all --cut-exu 0.1 :: CONVERGED 7 83.12 s 100152 KB 
+2026-12-07T23:06:21+09:00 swaptions base exu10_all --cut-exu 0.1 :: CONVERGED 7 78.71 s 97460 KB 
+2026-12-07T23:06:27+09:00 streamcluster waffle exu10_all --cut-exu 0.1 :: CONVERGED 7 88.73 s 114176 KB 
+2026-12-07T23:06:30+09:00 swaptions waffle exu10_all --cut-exu 0.1 :: CONVERGED 7 79.40 s 101592 KB 
+2026-12-07T23:06:34+09:00 bodytrack waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 60.56 s 92084 KB 
+2026-12-07T23:06:36+09:00 bodytrack base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 68.95 s 87188 KB 
+2026-12-07T23:07:03+09:00 blackscholes base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 112.16 s 127708 KB 
+2026-12-07T23:07:08+09:00 canneal waffle exu25_all --cut-exu 0.25 :: CONVERGED 5 333.88 s 497496 KB 
+2026-12-07T23:07:12+09:00 blackscholes waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 109.80 s 134240 KB 
+2026-12-07T23:07:31+09:00 freqmine base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 56.81 s 73804 KB 
+2026-12-07T23:07:33+09:00 freqmine waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 56.85 s 77268 KB 
+2026-12-07T23:07:55+09:00 dedup waffle ren50_thr --cut-ren 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 93.55 s 145708 KB 
+2026-12-07T23:07:55+09:00 dedup base ren50_thr --cut-ren 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 96.58 s 141272 KB 
+2026-12-07T23:07:57+09:00 fluidanimate waffle ren50_thr --cut-ren 0.5 --cut-tiles 8,9,10 :: CONVERGED 5 86.01 s 134932 KB 
+2026-12-07T23:08:02+09:00 fluidanimate base ren50_thr --cut-ren 0.5 --cut-tiles 15 :: CONVERGED 6 95.45 s 122520 KB 
+2026-12-07T23:08:16+09:00 canneal base exu10_all --cut-exu 0.1 :: CONVERGED 5 290.58 s 408648 KB 
+2026-12-07T23:08:27+09:00 streamcluster base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 83.18 s 101692 KB 
+2026-12-07T23:08:31+09:00 swaptions base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 7 78.56 s 97844 KB 
+2026-12-07T23:08:37+09:00 streamcluster waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 88.79 s 114308 KB 
+2026-12-07T23:08:50+09:00 swaptions waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 7 79.18 s 102836 KB 
+2026-12-07T23:08:56+09:00 bodytrack waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 59.36 s 92080 KB 
+2026-12-07T23:09:02+09:00 bodytrack base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 67.09 s 87492 KB 
+2026-12-07T23:09:10+09:00 canneal waffle exu10_all --cut-exu 0.1 :: CONVERGED 5 338.88 s 497572 KB 
+2026-12-07T23:09:24+09:00 blackscholes base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 111.17 s 127692 KB 
+2026-12-07T23:09:30+09:00 freqmine base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 4 34.26 s 71688 KB 
+2026-12-07T23:09:47+09:00 blackscholes waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 111.71 s 134348 KB 
+2026-12-07T23:10:00+09:00 freqmine waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 57.56 s 76992 KB 
+2026-12-07T23:10:02+09:00 dedup base ren25_thr --cut-ren 0.25 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 95.32 s 140984 KB 
+2026-12-07T23:10:02+09:00 dedup waffle ren25_thr --cut-ren 0.25 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 91.23 s 146124 KB 
+2026-12-07T23:10:11+09:00 fluidanimate base ren25_thr --cut-ren 0.25 --cut-tiles 15 :: CONVERGED 6 94.45 s 122692 KB 
+2026-12-07T23:10:14+09:00 fluidanimate waffle ren25_thr --cut-ren 0.25 --cut-tiles 8,9,10 :: CONVERGED 5 84.26 s 134876 KB 
+2026-12-07T23:10:30+09:00 swaptions base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 5 60.21 s 96240 KB 
+2026-12-07T23:10:35+09:00 canneal base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 295.91 s 408980 KB 
+2026-12-07T23:10:45+09:00 streamcluster base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 8 94.86 s 101620 KB 
+2026-12-07T23:10:53+09:00 streamcluster waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 88.46 s 114796 KB 
+2026-12-07T23:11:06+09:00 swaptions waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 7 79.21 s 102776 KB 
+2026-12-07T23:11:10+09:00 bodytrack base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 67.42 s 88168 KB 
+2026-12-07T23:11:10+09:00 bodytrack waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 58.67 s 92060 KB 
+2026-12-07T23:11:31+09:00 canneal waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 341.99 s 497556 KB 
+2026-12-07T23:11:48+09:00 blackscholes base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 108.30 s 128668 KB 
+2026-12-07T23:11:51+09:00 blackscholes waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 109.32 s 134348 KB 
+2026-12-07T23:12:05+09:00 freqmine base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 55.05 s 73812 KB 
+2026-12-07T23:12:05+09:00 freqmine waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 54.51 s 77380 KB 
+2026-12-07T23:12:06+09:00 dedup base ren10_thr --cut-ren 0.1 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 90.86 s 140436 KB 
+2026-12-07T23:12:14+09:00 dedup waffle ren10_thr --cut-ren 0.1 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 89.58 s 145968 KB 
+2026-12-07T23:12:24+09:00 fluidanimate base ren10_thr --cut-ren 0.1 --cut-tiles 15 :: CONVERGED 6 91.32 s 123016 KB 
+2026-12-07T23:12:28+09:00 fluidanimate waffle ren10_thr --cut-ren 0.1 --cut-tiles 8,9,10 :: CONVERGED 5 82.39 s 134728 KB 
+2026-12-07T23:12:50+09:00 swaptions base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 5 59.01 s 96204 KB 
+2026-12-07T23:12:53+09:00 canneal base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 290.31 s 409044 KB 
+2026-12-07T23:13:04+09:00 bodytrack base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 49.61 s 87368 KB 
+2026-12-07T23:13:04+09:00 streamcluster base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 8 93.04 s 101532 KB 
+2026-12-07T23:13:12+09:00 swaptions waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 6 67.34 s 102072 KB 
+2026-12-07T23:13:13+09:00 bodytrack waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 48.98 s 92104 KB 
+2026-12-07T23:13:15+09:00 streamcluster waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 86.70 s 114172 KB 
+2026-12-07T23:13:39+09:00 blackscholes base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 94.29 s 126192 KB 
+2026-12-07T23:13:40+09:00 blackscholes waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 94.07 s 133408 KB 
+2026-12-07T23:13:47+09:00 canneal waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 331.18 s 497900 KB 
+2026-12-07T23:14:09+09:00 freqmine base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 56.01 s 74364 KB 
+2026-12-07T23:14:11+09:00 freqmine waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 56.61 s 77268 KB 
+2026-12-07T23:14:23+09:00 dedup base exu50_thr --cut-exu 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 90.45 s 140152 KB 
+2026-12-07T23:14:35+09:00 dedup waffle exu50_thr --cut-exu 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 91.06 s 145804 KB 
+2026-12-07T23:14:37+09:00 fluidanimate base exu50_thr --cut-exu 0.5 --cut-tiles 15 :: CONVERGED 6 92.33 s 122940 KB 
+2026-12-07T23:14:37+09:00 fluidanimate waffle exu50_thr --cut-exu 0.5 --cut-tiles 8,9,10 :: CONVERGED 5 84.94 s 135776 KB 
+2026-12-07T23:14:57+09:00 streamcluster waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 77.26 s 111992 KB 
+2026-12-07T23:15:01+09:00 canneal base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 286.76 s 408884 KB 
+2026-12-07T23:15:03+09:00 streamcluster base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 83.50 s 101532 KB 
+2026-12-07T23:15:05+09:00 swaptions base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 7 77.65 s 97852 KB 
+2026-12-07T23:15:25+09:00 swaptions waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 7 76.51 s 102876 KB 
+2026-12-07T23:15:32+09:00 bodytrack base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 57.06 s 87508 KB 
+2026-12-07T23:15:35+09:00 bodytrack waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 58.81 s 91860 KB 
+2026-12-07T23:15:59+09:00 blackscholes base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 107.93 s 127092 KB 
+2026-12-07T23:16:01+09:00 canneal waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 330.46 s 497508 KB 
+2026-12-07T23:16:13+09:00 blackscholes waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 110.07 s 135448 KB 
+2026-12-07T23:16:29+09:00 freqmine base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 56.99 s 73860 KB 
+2026-12-07T23:16:31+09:00 freqmine waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 55.13 s 76912 KB 
+2026-12-07T23:16:31+09:00 dedup base exu25_thr --cut-exu 0.25 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 90.25 s 140280 KB 
+2026-12-07T23:16:32+09:00 dedup waffle exu25_thr --cut-exu 0.25 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 89.76 s 145848 KB 
+2026-12-07T23:16:35+09:00 fluidanimate base exu25_thr --cut-exu 0.25 --cut-tiles 15 :: CONVERGED 6 90.70 s 124036 KB 
+2026-12-07T23:16:50+09:00 fluidanimate waffle exu25_thr --cut-exu 0.25 --cut-tiles 8,9,10 :: CONVERGED 5 84.04 s 135004 KB 
+2026-12-07T23:17:12+09:00 canneal base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 283.58 s 409040 KB 
+2026-12-07T23:17:21+09:00 streamcluster waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 79.97 s 113204 KB 
+2026-12-07T23:17:22+09:00 streamcluster base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 82.94 s 101664 KB 
+2026-12-07T23:17:30+09:00 swaptions base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 7 76.82 s 97764 KB 
+2026-12-07T23:17:34+09:00 bodytrack waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 6 58.90 s 91896 KB 
+2026-12-07T23:17:40+09:00 bodytrack base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 67.82 s 87372 KB 
+2026-12-07T23:17:44+09:00 swaptions waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 7 75.22 s 102380 KB 
+2026-12-07T23:18:19+09:00 blackscholes waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 108.35 s 133476 KB 
+2026-12-07T23:18:19+09:00 blackscholes base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 108.86 s 127472 KB 
+2026-12-07T23:18:21+09:00 canneal waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 331.03 s 497664 KB 
+2026-12-07T23:18:37+09:00 freqmine base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 57.02 s 73828 KB 
+2026-12-07T23:18:41+09:00 freqmine waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 :: CONVERGED 7 57.03 s 77316 KB 
+2026-12-07T23:18:52+09:00 dedup base exu10_thr --cut-exu 0.1 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 90.73 s 141212 KB 
+2026-12-07T23:18:52+09:00 dedup waffle exu10_thr --cut-exu 0.1 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 90.09 s 146068 KB 
+2026-12-07T23:18:58+09:00 fluidanimate waffle exu10_thr --cut-exu 0.1 --cut-tiles 8,9,10 :: CONVERGED 5 83.23 s 134792 KB 
+2026-12-07T23:19:03+09:00 fluidanimate base exu10_thr --cut-exu 0.1 --cut-tiles 15 :: CONVERGED 6 92.46 s 122960 KB 
+2026-12-07T23:19:22+09:00 canneal base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 284.96 s 408944 KB 
+2026-12-07T23:19:40+09:00 swaptions base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 7 78.37 s 98264 KB 
+2026-12-07T23:19:41+09:00 streamcluster base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 81.64 s 101652 KB 
+2026-12-07T23:19:47+09:00 streamcluster waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 7 87.36 s 114200 KB 
+2026-12-07T23:19:52+09:00 swaptions waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 :: CONVERGED 7 75.04 s 102736 KB 
+2026-12-07T23:19:55+09:00 bodytrack waffle spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 6 57.76 s 92016 KB 
+2026-12-07T23:19:58+09:00 bodytrack base spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 7 65.81 s 87960 KB 
+2026-12-07T23:20:30+09:00 blackscholes base spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 7 108.42 s 127596 KB 
+2026-12-07T23:20:33+09:00 canneal waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 335.49 s 497592 KB 
+2026-12-07T23:20:44+09:00 blackscholes waffle spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 7 112.01 s 136500 KB 
+2026-12-07T23:20:54+09:00 freqmine base spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 7 58.89 s 73828 KB 
+2026-12-07T23:20:57+09:00 freqmine waffle spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 7 58.58 s 76868 KB 
+2026-12-07T23:21:14+09:00 dedup base spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 5 93.88 s 142316 KB 
+2026-12-07T23:21:17+09:00 dedup waffle spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 5 95.45 s 147308 KB 
+2026-12-07T23:21:20+09:00 fluidanimate waffle spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 5 87.77 s 137848 KB 
+2026-12-07T23:21:22+09:00 fluidanimate base spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 6 95.42 s 124044 KB 
+2026-12-07T23:21:38+09:00 canneal base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 288.60 s 408880 KB 
+2026-12-07T23:21:54+09:00 streamcluster base spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 7 84.71 s 101540 KB 
+2026-12-07T23:22:02+09:00 swaptions base spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 7 78.57 s 97136 KB 
+2026-12-07T23:22:03+09:00 streamcluster waffle spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 7 89.76 s 114780 KB 
+2026-12-07T23:22:11+09:00 swaptions waffle spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 7 77.11 s 102400 KB 
+2026-12-07T23:22:18+09:00 bodytrack waffle spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 6 58.07 s 91932 KB 
+2026-12-07T23:22:25+09:00 bodytrack base spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 7 68.33 s 87676 KB 
+2026-12-07T23:22:48+09:00 blackscholes base spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 7 110.97 s 129460 KB 
+2026-12-07T23:22:52+09:00 canneal waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 :: CONVERGED 5 340.50 s 497860 KB 
+2026-12-07T23:22:53+09:00 freqmine base spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 4 34.99 s 72756 KB 
+2026-12-07T23:23:06+09:00 blackscholes waffle spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 7 112.40 s 135380 KB 
+2026-12-07T23:23:23+09:00 freqmine waffle spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 7 57.70 s 77452 KB 
+2026-12-07T23:23:30+09:00 dedup base spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 5 95.37 s 143448 KB 
+2026-12-07T23:23:37+09:00 dedup waffle spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 5 94.37 s 147400 KB 
+2026-12-07T23:23:40+09:00 fluidanimate waffle spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 5 88.14 s 138624 KB 
+2026-12-07T23:23:40+09:00 fluidanimate base spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 6 97.81 s 124840 KB 
+2026-12-07T23:23:54+09:00 swaptions base spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 5 60.58 s 97144 KB 
+2026-12-07T23:23:56+09:00 canneal base spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 5 292.87 s 408984 KB 
+2026-12-07T23:24:22+09:00 streamcluster base spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 8 94.20 s 101576 KB 
+2026-12-07T23:24:23+09:00 streamcluster waffle spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 7 90.16 s 114056 KB 
+2026-12-07T23:24:25+09:00 swaptions waffle spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 7 78.55 s 102532 KB 
+2026-12-07T23:24:37+09:00 bodytrack waffle spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 6 57.05 s 91984 KB 
+2026-12-07T23:24:45+09:00 bodytrack base spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 7 68.33 s 87792 KB 
+2026-12-07T23:25:06+09:00 canneal waffle spread_ren50_all --cut-ren 0.5 --spread :: CONVERGED 5 344.19 s 497432 KB 
+2026-12-07T23:25:13+09:00 blackscholes base spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 7 110.13 s 127444 KB 
+2026-12-07T23:25:36+09:00 blackscholes waffle spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 7 125.73 s 134432 KB 
+2026-12-07T23:26:10+09:00 dedup base spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 5 134.50 s 142488 KB 
+2026-12-07T23:26:31+09:00 freqmine waffle spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 7 106.54 s 76868 KB 
+2026-12-07T23:26:32+09:00 freqmine base spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 7 115.48 s 73424 KB 
+2026-12-07T23:27:14+09:00 fluidanimate waffle spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 5 169.69 s 138632 KB 
+2026-12-07T23:27:41+09:00 dedup waffle spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 5 199.01 s 147124 KB 
+2026-12-07T23:27:46+09:00 freqmine base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 :: CONVERGED 7 155.43 s 73796 KB 
+2026-12-07T23:27:51+09:00 swaptions base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 :: CONVERGED 5 160.69 s 96928 KB 
+2026-12-07T23:28:16+09:00 freqmine waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 :: CONVERGED 7 185.33 s 76568 KB 
+2026-12-07T23:28:20+09:00 bodytrack base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,8,9,10,11 :: CONVERGED 7 189.32 s 87488 KB 
+2026-12-07T23:28:22+09:00 fluidanimate base spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 6 239.64 s 124088 KB 
+2026-12-07T23:28:23+09:00 swaptions base spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 5 167.42 s 96920 KB 
+2026-12-07T23:28:25+09:00 canneal base spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 5 422.87 s 409068 KB 
+2026-12-07T23:28:34+09:00 bodytrack waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,8,9,10,11 :: CONVERGED 6 204.23 s 91580 KB 
+2026-12-07T23:28:59+09:00 streamcluster waffle spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 7 225.99 s 114252 KB 
+2026-12-07T23:29:16+09:00 fluidanimate base ren50_thr05 --cut-ren 0.5 --cut-tiles 15 :: CONVERGED 6 246.13 s 123120 KB 
+2026-12-07T23:29:25+09:00 streamcluster waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,8,9,10 :: CONVERGED 7 254.51 s 113964 KB 
+2026-12-07T23:29:39+09:00 swaptions waffle spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 6 209.39 s 101908 KB 
+2026-12-07T23:29:40+09:00 fluidanimate waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 9 :: CONVERGED 5 269.57 s 135516 KB 
+2026-12-07T23:29:42+09:00 dedup base ren50_thr05 --cut-ren 0.5 --cut-tiles 3,5,6,7,9,11 :: CONVERGED 5 271.67 s 141052 KB 
+2026-12-07T23:29:50+09:00 streamcluster base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,9 :: CONVERGED 8 280.09 s 101328 KB 
+2026-12-07T23:29:52+09:00 dedup waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5 :: CONVERGED 5 281.99 s 145924 KB 
+2026-12-07T23:29:54+09:00 streamcluster base spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 8 287.75 s 101220 KB 
+2026-12-07T23:30:38+09:00 blackscholes base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,9,10,11 :: CONVERGED 7 327.63 s 126788 KB 
+2026-12-07T23:30:40+09:00 blackscholes waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,9,10,11 :: CONVERGED 7 330.25 s 134520 KB 
+2026-12-07T23:30:55+09:00 bodytrack base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 7 220.23 s 87788 KB 
+2026-12-07T23:31:22+09:00 bodytrack waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 6 220.46 s 92252 KB 
+2026-12-07T23:31:40+09:00 bodytrack base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,8,9,10,11 --spread :: CONVERGED 7 200.84 s 87332 KB 
+2026-12-07T23:31:56+09:00 blackscholes waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 7 323.70 s 133092 KB 
+2026-12-07T23:31:58+09:00 canneal waffle spread_ren25_all --cut-ren 0.25 --spread :: CONVERGED 5 619.38 s 497380 KB 
+2026-12-07T23:32:00+09:00 bodytrack waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,8,9,10,11 --spread :: CONVERGED 6 205.82 s 89896 KB 
+2026-12-07T23:32:09+09:00 swaptions waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 :: CONVERGED 6 263.45 s 101784 KB 
+2026-12-07T23:32:20+09:00 blackscholes base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 7 348.61 s 127004 KB 
+2026-12-07T23:33:00+09:00 freqmine waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 --spread :: CONVERGED 7 187.92 s 74788 KB 
+2026-12-07T23:33:03+09:00 dedup base spread_ren50_thr --cut-ren 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 5 277.56 s 139796 KB 
+2026-12-07T23:33:40+09:00 dedup base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 3,5,6,7,9,11 --spread :: CONVERGED 5 263.23 s 138516 KB 
+2026-12-07T23:33:56+09:00 freqmine base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 --spread :: CONVERGED 7 245.89 s 71968 KB 
+2026-12-07T23:33:58+09:00 blackscholes base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,9,10,11 --spread :: CONVERGED 7 367.48 s 126448 KB 
+2026-12-07T23:34:05+09:00 freqmine base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 --spread :: CONVERGED 6 190.69 s 73184 KB 
+2026-12-07T23:34:52+09:00 dedup waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 5 353.50 s 144536 KB 
+2026-12-07T23:34:56+09:00 fluidanimate waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 9 --spread :: CONVERGED 5 314.52 s 134460 KB 
+2026-12-07T23:35:08+09:00 fluidanimate base spread_ren50_thr --cut-ren 0.5 --cut-tiles 15 --spread :: CONVERGED 6 328.02 s 122992 KB 
+2026-12-07T23:35:14+09:00 freqmine waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 --spread :: CONVERGED 7 232.07 s 77100 KB 
+2026-12-07T23:35:26+09:00 fluidanimate base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 15 --spread :: CONVERGED 6 345.84 s 122992 KB 
+2026-12-07T23:35:26+09:00 swaptions base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 --spread :: CONVERGED 5 225.50 s 95192 KB 
+2026-12-07T23:35:28+09:00 blackscholes waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,9,10,11 --spread :: CONVERGED 7 432.27 s 132628 KB 
+2026-12-07T23:35:37+09:00 dedup waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5 --spread :: CONVERGED 5 372.66 s 144372 KB 
+2026-12-07T23:35:46+09:00 fluidanimate waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 8,9,10 --spread :: CONVERGED 5 352.05 s 134484 KB 
+2026-12-07T23:35:59+09:00 streamcluster waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,8,9,10 --spread :: CONVERGED 7 318.91 s 113884 KB 
+2026-12-07T23:36:08+09:00 streamcluster base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,9 --spread :: CONVERGED 8 329.89 s 101672 KB 
+2026-12-07T23:36:13+09:00 swaptions waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 --spread :: CONVERGED 6 252.83 s 102384 KB 
+2026-12-07T23:36:15+09:00 streamcluster base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 7 259.41 s 102208 KB 
+2026-12-07T23:36:39+09:00 swaptions base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 --spread :: CONVERGED 7 258.44 s 98204 KB 
+2026-12-07T23:36:42+09:00 streamcluster waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 7 284.06 s 115164 KB 
+2026-12-07T23:37:01+09:00 canneal base spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 5 800.29 s 408676 KB 
+2026-12-07T23:37:10+09:00 swaptions waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 --spread :: CONVERGED 7 246.70 s 101376 KB 
+2026-12-07T23:37:14+09:00 bodytrack base renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 5 125.99 s 86112 KB 
+2026-12-07T23:37:24+09:00 bodytrack waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 5 130.10 s 90912 KB 
+2026-12-07T23:38:05+09:00 blackscholes base renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 6 239.32 s 125488 KB 
+2026-12-07T23:38:05+09:00 blackscholes waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 5 193.03 s 131496 KB 
+2026-12-07T23:38:39+09:00 canneal waffle spread_ren10_all --cut-ren 0.1 --spread :: CONVERGED 5 885.74 s 489696 KB 
+2026-12-07T23:38:54+09:00 freqmine base renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 7 100.17 s 74020 KB 
+2026-12-07T23:39:03+09:00 freqmine waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 7 98.68 s 76552 KB 
+2026-12-07T23:39:18+09:00 fluidanimate base renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 5 137.68 s 121328 KB 
+2026-12-07T23:39:36+09:00 fluidanimate waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 5 146.65 s 135472 KB 
+2026-12-07T23:39:38+09:00 dedup base renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 5 179.30 s 140624 KB 
+2026-12-07T23:39:40+09:00 dedup waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 5 177.93 s 144408 KB 
+2026-12-07T23:40:01+09:00 streamcluster waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 6 115.50 s 113180 KB 
+2026-12-07T23:40:09+09:00 streamcluster base renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 7 123.76 s 100064 KB 
+2026-12-07T23:40:22+09:00 canneal base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 5 719.37 s 400368 KB 
+2026-12-07T23:40:23+09:00 swaptions base renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 7 103.34 s 97576 KB 
+2026-12-07T23:40:27+09:00 swaptions waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 7 92.89 s 102812 KB 
+2026-12-07T23:40:56+09:00 canneal waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --spread :: CONVERGED 5 753.03 s 487528 KB 
+2026-12-07T23:42:03+09:00 canneal base renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 5 376.77 s 407540 KB 
+2026-12-07T23:42:42+09:00 canneal waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5 :: CONVERGED 5 386.43 s 496716 KB 

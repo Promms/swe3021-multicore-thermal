@@ -1,0 +1,64 @@
+blackscholes base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005
+blackscholes base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192
+blackscholes base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005
+blackscholes base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852
+blackscholes base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000
+blackscholes base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189
+blackscholes base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995
+blackscholes base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847
+bodytrack base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005
+bodytrack base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192
+bodytrack base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005
+bodytrack base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852
+bodytrack base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000
+bodytrack base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189
+bodytrack base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995
+bodytrack base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847
+canneal base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005
+canneal base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192
+canneal base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005
+canneal base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852
+canneal base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000
+canneal base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189
+canneal base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995
+canneal base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847
+dedup base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005
+dedup base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192
+dedup base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005
+dedup base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852
+dedup base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000
+dedup base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189
+dedup base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995
+dedup base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847
+fluidanimate base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005
+fluidanimate base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192
+fluidanimate base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005
+fluidanimate base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852
+fluidanimate base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000
+fluidanimate base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189
+fluidanimate base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995
+fluidanimate base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847
+freqmine base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005
+freqmine base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192
+freqmine base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005
+freqmine base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852
+freqmine base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000
+freqmine base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189
+freqmine base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995
+freqmine base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847
+streamcluster base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005
+streamcluster base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192
+streamcluster base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005
+streamcluster base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852
+streamcluster base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000
+streamcluster base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189
+streamcluster base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995
+streamcluster base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847
+swaptions base mcpI6dyn --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005
+swaptions base mcpI6full --dyn ifu=0.8977,ren=0.9550,lsu=0.9912,mmu=0.8637,exu=0.9005 --leak ifu=0.9879,ren=0.8066,lsu=0.9876,mmu=0.8776,exu=0.9371 --area ifu=0.9953,ren=0.8228,lsu=0.9973,mmu=0.9436,exu=0.8192
+swaptions base mcpI4dyn --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005
+swaptions base mcpI4full --dyn ifu=0.8161,ren=0.9099,lsu=0.9824,mmu=0.7274,exu=0.8005 --leak ifu=0.9760,ren=0.6144,lsu=0.9752,mmu=0.7552,exu=0.8840 --area ifu=0.9909,ren=0.6764,lsu=0.9947,mmu=0.8872,exu=0.6852
+swaptions base mcpRI6dyn --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000
+swaptions base mcpRI6full --dyn ifu=0.8961,ren=0.6241,lsu=0.9904,mmu=0.8508,exu=0.9000 --leak ifu=0.9869,ren=0.7797,lsu=0.9864,mmu=0.8661,exu=0.9362 --area ifu=0.8765,ren=0.7001,lsu=0.9971,mmu=0.9383,exu=0.8189
+swaptions base mcpRI4dyn --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995
+swaptions base mcpRI4full --dyn ifu=0.8129,ren=0.3450,lsu=0.9808,mmu=0.7017,exu=0.7995 --leak ifu=0.9739,ren=0.5597,lsu=0.9729,mmu=0.7322,exu=0.8823 --area ifu=0.7534,ren=0.4561,lsu=0.9942,mmu=0.8766,exu=0.6847

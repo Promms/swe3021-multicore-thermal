@@ -1,0 +1,16 @@
+blackscholes base ren50_all --cut-ren 0.5
+blackscholes waffle ren50_all --cut-ren 0.5
+bodytrack base ren50_all --cut-ren 0.5
+bodytrack waffle ren50_all --cut-ren 0.5
+canneal base ren50_all --cut-ren 0.5
+canneal waffle ren50_all --cut-ren 0.5
+dedup base ren50_all --cut-ren 0.5
+dedup waffle ren50_all --cut-ren 0.5
+fluidanimate base ren50_all --cut-ren 0.5
+fluidanimate waffle ren50_all --cut-ren 0.5
+freqmine base ren50_all --cut-ren 0.5
+freqmine waffle ren50_all --cut-ren 0.5
+streamcluster base ren50_all --cut-ren 0.5
+streamcluster waffle ren50_all --cut-ren 0.5
+swaptions base ren50_all --cut-ren 0.5
+swaptions waffle ren50_all --cut-ren 0.5

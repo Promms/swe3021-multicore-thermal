@@ -1,0 +1,256 @@
+blackscholes base ren25_all --cut-ren 0.25
+blackscholes waffle ren25_all --cut-ren 0.25
+bodytrack base ren25_all --cut-ren 0.25
+bodytrack waffle ren25_all --cut-ren 0.25
+canneal base ren25_all --cut-ren 0.25
+canneal waffle ren25_all --cut-ren 0.25
+dedup base ren25_all --cut-ren 0.25
+dedup waffle ren25_all --cut-ren 0.25
+fluidanimate base ren25_all --cut-ren 0.25
+fluidanimate waffle ren25_all --cut-ren 0.25
+freqmine base ren25_all --cut-ren 0.25
+freqmine waffle ren25_all --cut-ren 0.25
+streamcluster base ren25_all --cut-ren 0.25
+streamcluster waffle ren25_all --cut-ren 0.25
+swaptions base ren25_all --cut-ren 0.25
+swaptions waffle ren25_all --cut-ren 0.25
+blackscholes base ren10_all --cut-ren 0.1
+blackscholes waffle ren10_all --cut-ren 0.1
+bodytrack base ren10_all --cut-ren 0.1
+bodytrack waffle ren10_all --cut-ren 0.1
+canneal base ren10_all --cut-ren 0.1
+canneal waffle ren10_all --cut-ren 0.1
+dedup base ren10_all --cut-ren 0.1
+dedup waffle ren10_all --cut-ren 0.1
+fluidanimate base ren10_all --cut-ren 0.1
+fluidanimate waffle ren10_all --cut-ren 0.1
+freqmine base ren10_all --cut-ren 0.1
+freqmine waffle ren10_all --cut-ren 0.1
+streamcluster base ren10_all --cut-ren 0.1
+streamcluster waffle ren10_all --cut-ren 0.1
+swaptions base ren10_all --cut-ren 0.1
+swaptions waffle ren10_all --cut-ren 0.1
+blackscholes base exu50_all --cut-exu 0.5
+blackscholes waffle exu50_all --cut-exu 0.5
+bodytrack base exu50_all --cut-exu 0.5
+bodytrack waffle exu50_all --cut-exu 0.5
+canneal base exu50_all --cut-exu 0.5
+canneal waffle exu50_all --cut-exu 0.5
+dedup base exu50_all --cut-exu 0.5
+dedup waffle exu50_all --cut-exu 0.5
+fluidanimate base exu50_all --cut-exu 0.5
+fluidanimate waffle exu50_all --cut-exu 0.5
+freqmine base exu50_all --cut-exu 0.5
+freqmine waffle exu50_all --cut-exu 0.5
+streamcluster base exu50_all --cut-exu 0.5
+streamcluster waffle exu50_all --cut-exu 0.5
+swaptions base exu50_all --cut-exu 0.5
+swaptions waffle exu50_all --cut-exu 0.5
+blackscholes base exu25_all --cut-exu 0.25
+blackscholes waffle exu25_all --cut-exu 0.25
+bodytrack base exu25_all --cut-exu 0.25
+bodytrack waffle exu25_all --cut-exu 0.25
+canneal base exu25_all --cut-exu 0.25
+canneal waffle exu25_all --cut-exu 0.25
+dedup base exu25_all --cut-exu 0.25
+dedup waffle exu25_all --cut-exu 0.25
+fluidanimate base exu25_all --cut-exu 0.25
+fluidanimate waffle exu25_all --cut-exu 0.25
+freqmine base exu25_all --cut-exu 0.25
+freqmine waffle exu25_all --cut-exu 0.25
+streamcluster base exu25_all --cut-exu 0.25
+streamcluster waffle exu25_all --cut-exu 0.25
+swaptions base exu25_all --cut-exu 0.25
+swaptions waffle exu25_all --cut-exu 0.25
+blackscholes base exu10_all --cut-exu 0.1
+blackscholes waffle exu10_all --cut-exu 0.1
+bodytrack base exu10_all --cut-exu 0.1
+bodytrack waffle exu10_all --cut-exu 0.1
+canneal base exu10_all --cut-exu 0.1
+canneal waffle exu10_all --cut-exu 0.1
+dedup base exu10_all --cut-exu 0.1
+dedup waffle exu10_all --cut-exu 0.1
+fluidanimate base exu10_all --cut-exu 0.1
+fluidanimate waffle exu10_all --cut-exu 0.1
+freqmine base exu10_all --cut-exu 0.1
+freqmine waffle exu10_all --cut-exu 0.1
+streamcluster base exu10_all --cut-exu 0.1
+streamcluster waffle exu10_all --cut-exu 0.1
+swaptions base exu10_all --cut-exu 0.1
+swaptions waffle exu10_all --cut-exu 0.1
+blackscholes base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+blackscholes waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+bodytrack base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+bodytrack waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+canneal base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+canneal waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup base ren50_thr --cut-ren 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup waffle ren50_thr --cut-ren 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+fluidanimate base ren50_thr --cut-ren 0.5 --cut-tiles 15
+fluidanimate waffle ren50_thr --cut-ren 0.5 --cut-tiles 8,9,10
+freqmine base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+freqmine waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+streamcluster base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+streamcluster waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+swaptions base ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+swaptions waffle ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+blackscholes base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+blackscholes waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+bodytrack base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+bodytrack waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+canneal base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+canneal waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup base ren25_thr --cut-ren 0.25 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup waffle ren25_thr --cut-ren 0.25 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+fluidanimate base ren25_thr --cut-ren 0.25 --cut-tiles 15
+fluidanimate waffle ren25_thr --cut-ren 0.25 --cut-tiles 8,9,10
+freqmine base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+freqmine waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+streamcluster base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+streamcluster waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+swaptions base ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+swaptions waffle ren25_thr --cut-ren 0.25 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+blackscholes base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+blackscholes waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+bodytrack base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+bodytrack waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+canneal base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+canneal waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup base ren10_thr --cut-ren 0.1 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup waffle ren10_thr --cut-ren 0.1 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+fluidanimate base ren10_thr --cut-ren 0.1 --cut-tiles 15
+fluidanimate waffle ren10_thr --cut-ren 0.1 --cut-tiles 8,9,10
+freqmine base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+freqmine waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+streamcluster base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+streamcluster waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+swaptions base ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+swaptions waffle ren10_thr --cut-ren 0.1 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+blackscholes base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+blackscholes waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+bodytrack base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+bodytrack waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+canneal base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+canneal waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup base exu50_thr --cut-exu 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup waffle exu50_thr --cut-exu 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+fluidanimate base exu50_thr --cut-exu 0.5 --cut-tiles 15
+fluidanimate waffle exu50_thr --cut-exu 0.5 --cut-tiles 8,9,10
+freqmine base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+freqmine waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+streamcluster base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+streamcluster waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+swaptions base exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+swaptions waffle exu50_thr --cut-exu 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+blackscholes base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+blackscholes waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+bodytrack base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+bodytrack waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+canneal base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+canneal waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup base exu25_thr --cut-exu 0.25 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup waffle exu25_thr --cut-exu 0.25 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+fluidanimate base exu25_thr --cut-exu 0.25 --cut-tiles 15
+fluidanimate waffle exu25_thr --cut-exu 0.25 --cut-tiles 8,9,10
+freqmine base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+freqmine waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+streamcluster base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+streamcluster waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+swaptions base exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+swaptions waffle exu25_thr --cut-exu 0.25 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+blackscholes base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+blackscholes waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15
+bodytrack base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+bodytrack waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15
+canneal base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+canneal waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup base exu10_thr --cut-exu 0.1 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+dedup waffle exu10_thr --cut-exu 0.1 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15
+fluidanimate base exu10_thr --cut-exu 0.1 --cut-tiles 15
+fluidanimate waffle exu10_thr --cut-exu 0.1 --cut-tiles 8,9,10
+freqmine base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+freqmine waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15
+streamcluster base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+streamcluster waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+swaptions base exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+swaptions waffle exu10_thr --cut-exu 0.1 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15
+blackscholes base spread_ren50_all --cut-ren 0.5 --spread
+blackscholes waffle spread_ren50_all --cut-ren 0.5 --spread
+bodytrack base spread_ren50_all --cut-ren 0.5 --spread
+bodytrack waffle spread_ren50_all --cut-ren 0.5 --spread
+canneal base spread_ren50_all --cut-ren 0.5 --spread
+canneal waffle spread_ren50_all --cut-ren 0.5 --spread
+dedup base spread_ren50_all --cut-ren 0.5 --spread
+dedup waffle spread_ren50_all --cut-ren 0.5 --spread
+fluidanimate base spread_ren50_all --cut-ren 0.5 --spread
+fluidanimate waffle spread_ren50_all --cut-ren 0.5 --spread
+freqmine base spread_ren50_all --cut-ren 0.5 --spread
+freqmine waffle spread_ren50_all --cut-ren 0.5 --spread
+streamcluster base spread_ren50_all --cut-ren 0.5 --spread
+streamcluster waffle spread_ren50_all --cut-ren 0.5 --spread
+swaptions base spread_ren50_all --cut-ren 0.5 --spread
+swaptions waffle spread_ren50_all --cut-ren 0.5 --spread
+blackscholes base spread_ren25_all --cut-ren 0.25 --spread
+blackscholes waffle spread_ren25_all --cut-ren 0.25 --spread
+bodytrack base spread_ren25_all --cut-ren 0.25 --spread
+bodytrack waffle spread_ren25_all --cut-ren 0.25 --spread
+canneal base spread_ren25_all --cut-ren 0.25 --spread
+canneal waffle spread_ren25_all --cut-ren 0.25 --spread
+dedup base spread_ren25_all --cut-ren 0.25 --spread
+dedup waffle spread_ren25_all --cut-ren 0.25 --spread
+fluidanimate base spread_ren25_all --cut-ren 0.25 --spread
+fluidanimate waffle spread_ren25_all --cut-ren 0.25 --spread
+freqmine base spread_ren25_all --cut-ren 0.25 --spread
+freqmine waffle spread_ren25_all --cut-ren 0.25 --spread
+streamcluster base spread_ren25_all --cut-ren 0.25 --spread
+streamcluster waffle spread_ren25_all --cut-ren 0.25 --spread
+swaptions base spread_ren25_all --cut-ren 0.25 --spread
+swaptions waffle spread_ren25_all --cut-ren 0.25 --spread
+blackscholes base spread_ren10_all --cut-ren 0.1 --spread
+blackscholes waffle spread_ren10_all --cut-ren 0.1 --spread
+bodytrack base spread_ren10_all --cut-ren 0.1 --spread
+bodytrack waffle spread_ren10_all --cut-ren 0.1 --spread
+canneal base spread_ren10_all --cut-ren 0.1 --spread
+canneal waffle spread_ren10_all --cut-ren 0.1 --spread
+dedup base spread_ren10_all --cut-ren 0.1 --spread
+dedup waffle spread_ren10_all --cut-ren 0.1 --spread
+fluidanimate base spread_ren10_all --cut-ren 0.1 --spread
+fluidanimate waffle spread_ren10_all --cut-ren 0.1 --spread
+freqmine base spread_ren10_all --cut-ren 0.1 --spread
+freqmine waffle spread_ren10_all --cut-ren 0.1 --spread
+streamcluster base spread_ren10_all --cut-ren 0.1 --spread
+streamcluster waffle spread_ren10_all --cut-ren 0.1 --spread
+swaptions base spread_ren10_all --cut-ren 0.1 --spread
+swaptions waffle spread_ren10_all --cut-ren 0.1 --spread
+blackscholes base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 --spread
+blackscholes waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,5,6,7,8,9,10,11,12,13,14,15 --spread
+bodytrack base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 --spread
+bodytrack waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,5,6,7,8,9,10,11,12,13,14,15 --spread
+canneal base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --spread
+canneal waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --spread
+dedup base spread_ren50_thr --cut-ren 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 --spread
+dedup waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 3,4,5,6,7,8,9,10,11,12,13,14,15 --spread
+fluidanimate base spread_ren50_thr --cut-ren 0.5 --cut-tiles 15 --spread
+fluidanimate waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 8,9,10 --spread
+freqmine base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 --spread
+freqmine waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,13,14,15 --spread
+streamcluster base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --spread
+streamcluster waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --spread
+swaptions base spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 --spread
+swaptions waffle spread_ren50_thr --cut-ren 0.5 --cut-tiles 0,1,2,3,4,5,6,8,9,10,11,12,13,14,15 --spread
+blackscholes base renexu50_all --cut-ren 0.5 --cut-exu 0.5
+blackscholes waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5
+bodytrack base renexu50_all --cut-ren 0.5 --cut-exu 0.5
+bodytrack waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5
+canneal base renexu50_all --cut-ren 0.5 --cut-exu 0.5
+canneal waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5
+dedup base renexu50_all --cut-ren 0.5 --cut-exu 0.5
+dedup waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5
+fluidanimate base renexu50_all --cut-ren 0.5 --cut-exu 0.5
+fluidanimate waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5
+freqmine base renexu50_all --cut-ren 0.5 --cut-exu 0.5
+freqmine waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5
+streamcluster base renexu50_all --cut-ren 0.5 --cut-exu 0.5
+streamcluster waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5
+swaptions base renexu50_all --cut-ren 0.5 --cut-exu 0.5
+swaptions waffle renexu50_all --cut-ren 0.5 --cut-exu 0.5

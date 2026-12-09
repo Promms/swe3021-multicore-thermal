@@ -1,0 +1,28 @@
+blackscholes base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,9,10,11
+blackscholes waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,9,10,11
+bodytrack base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,8,9,10,11
+bodytrack waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,8,9,10,11
+dedup base ren50_thr05 --cut-ren 0.5 --cut-tiles 3,5,6,7,9,11
+dedup waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5
+fluidanimate base ren50_thr05 --cut-ren 0.5 --cut-tiles 15
+fluidanimate waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 9
+freqmine base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10
+freqmine waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10
+streamcluster base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,9
+streamcluster waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,8,9,10
+swaptions base ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10
+swaptions waffle ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10
+blackscholes base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,9,10,11 --spread
+blackscholes waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,9,10,11 --spread
+bodytrack base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,8,9,10,11 --spread
+bodytrack waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,7,8,9,10,11 --spread
+dedup base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 3,5,6,7,9,11 --spread
+dedup waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5 --spread
+fluidanimate base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 15 --spread
+fluidanimate waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 9 --spread
+freqmine base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 --spread
+freqmine waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 --spread
+streamcluster base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,9 --spread
+streamcluster waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,6,8,9,10 --spread
+swaptions base spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 --spread
+swaptions waffle spread_ren50_thr05 --cut-ren 0.5 --cut-tiles 5,9,10 --spread

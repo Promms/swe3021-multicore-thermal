@@ -1,0 +1,80 @@
+blackscholes base exuI6dyn --dyn exu=0.9005
+blackscholes base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192
+blackscholes base renexuRI6dyn --dyn ren=0.6609,exu=0.9005
+blackscholes base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192
+blackscholes base renG6phys --dyn ren=0.8050
+blackscholes base exuI4dyn --dyn exu=0.8005
+blackscholes base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852
+blackscholes base renexuRI4dyn --dyn ren=0.4184,exu=0.8005
+blackscholes base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852
+blackscholes base renG4phys --dyn ren=0.6100
+bodytrack base exuI6dyn --dyn exu=0.9005
+bodytrack base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192
+bodytrack base renexuRI6dyn --dyn ren=0.6609,exu=0.9005
+bodytrack base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192
+bodytrack base renG6phys --dyn ren=0.8050
+bodytrack base exuI4dyn --dyn exu=0.8005
+bodytrack base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852
+bodytrack base renexuRI4dyn --dyn ren=0.4184,exu=0.8005
+bodytrack base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852
+bodytrack base renG4phys --dyn ren=0.6100
+canneal base exuI6dyn --dyn exu=0.9005
+canneal base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192
+canneal base renexuRI6dyn --dyn ren=0.6609,exu=0.9005
+canneal base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192
+canneal base renG6phys --dyn ren=0.8050
+canneal base exuI4dyn --dyn exu=0.8005
+canneal base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852
+canneal base renexuRI4dyn --dyn ren=0.4184,exu=0.8005
+canneal base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852
+canneal base renG4phys --dyn ren=0.6100
+dedup base exuI6dyn --dyn exu=0.9005
+dedup base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192
+dedup base renexuRI6dyn --dyn ren=0.6609,exu=0.9005
+dedup base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192
+dedup base renG6phys --dyn ren=0.8050
+dedup base exuI4dyn --dyn exu=0.8005
+dedup base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852
+dedup base renexuRI4dyn --dyn ren=0.4184,exu=0.8005
+dedup base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852
+dedup base renG4phys --dyn ren=0.6100
+fluidanimate base exuI6dyn --dyn exu=0.9005
+fluidanimate base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192
+fluidanimate base renexuRI6dyn --dyn ren=0.6609,exu=0.9005
+fluidanimate base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192
+fluidanimate base renG6phys --dyn ren=0.8050
+fluidanimate base exuI4dyn --dyn exu=0.8005
+fluidanimate base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852
+fluidanimate base renexuRI4dyn --dyn ren=0.4184,exu=0.8005
+fluidanimate base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852
+fluidanimate base renG4phys --dyn ren=0.6100
+freqmine base exuI6dyn --dyn exu=0.9005
+freqmine base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192
+freqmine base renexuRI6dyn --dyn ren=0.6609,exu=0.9005
+freqmine base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192
+freqmine base renG6phys --dyn ren=0.8050
+freqmine base exuI4dyn --dyn exu=0.8005
+freqmine base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852
+freqmine base renexuRI4dyn --dyn ren=0.4184,exu=0.8005
+freqmine base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852
+freqmine base renG4phys --dyn ren=0.6100
+streamcluster base exuI6dyn --dyn exu=0.9005
+streamcluster base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192
+streamcluster base renexuRI6dyn --dyn ren=0.6609,exu=0.9005
+streamcluster base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192
+streamcluster base renG6phys --dyn ren=0.8050
+streamcluster base exuI4dyn --dyn exu=0.8005
+streamcluster base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852
+streamcluster base renexuRI4dyn --dyn ren=0.4184,exu=0.8005
+streamcluster base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852
+streamcluster base renG4phys --dyn ren=0.6100
+swaptions base exuI6dyn --dyn exu=0.9005
+swaptions base exuI6full --dyn exu=0.9005 --leak exu=0.9371 --area exu=0.8192
+swaptions base renexuRI6dyn --dyn ren=0.6609,exu=0.9005
+swaptions base renexuRI6full --dyn ren=0.6609,exu=0.9005 --leak ren=0.9591,exu=0.9371 --area ren=0.7352,exu=0.8192
+swaptions base renG6phys --dyn ren=0.8050
+swaptions base exuI4dyn --dyn exu=0.8005
+swaptions base exuI4full --dyn exu=0.8005 --leak exu=0.8840 --area exu=0.6852
+swaptions base renexuRI4dyn --dyn ren=0.4184,exu=0.8005
+swaptions base renexuRI4full --dyn ren=0.4184,exu=0.8005 --leak ren=0.9184,exu=0.8840 --area ren=0.5263,exu=0.6852
+swaptions base renG4phys --dyn ren=0.6100
