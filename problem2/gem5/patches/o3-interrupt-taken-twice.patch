@@ -1,0 +1,95 @@
+diff --git a/src/cpu/o3/commit.hh b/src/cpu/o3/commit.hh
+--- a/src/cpu/o3/commit.hh
++++ b/src/cpu/o3/commit.hh
+@@ -455,6 +455,14 @@
+         a possible livelock senario.  */
+     bool avoidQuiesceLiveLock;
+ 
++    /** An interrupt has been handed to the ISA (the thread context holds
++     *  the start of its entry microcode) and no instruction has committed
++     *  since. Until the first microop of that entry commits, a second
++     *  interrupt must not be taken: it would replace the entry that is
++     *  set up, while the interrupt controller has marked both as
++     *  delivered. */
++    bool interruptEntryPending;
++
+     /** Updates commit stats based on this instruction. */
+     void updateComInstStats(const DynInstPtr &inst);
+ 
+@@ -483,6 +491,9 @@
+          * squash.
+          */
+         statistics::Scalar branchMispredicts;
++        /** Cycles an interrupt was held back because the entry of the
++         * interrupt taken before it had not started yet. */
++        statistics::Scalar interruptEntryWaitCycles;
+         /** Distribution of the number of committed instructions each cycle. */
+         statistics::Distribution numCommittedDist;
+ 
+diff --git a/src/cpu/o3/commit.cc b/src/cpu/o3/commit.cc
+--- a/src/cpu/o3/commit.cc
++++ b/src/cpu/o3/commit.cc
+@@ -116,6 +116,7 @@
+       trapLatency(params.trapLatency),
+       canHandleInterrupts(true),
+       avoidQuiesceLiveLock(false),
++      interruptEntryPending(false),
+       stats(_cpu, this)
+ {
+     if (commitWidth > MaxWidth)
+@@ -176,6 +177,9 @@
+                "communicate backwards"),
+       ADD_STAT(branchMispredicts, statistics::units::Count::get(),
+                "The number of times a branch was mispredicted"),
++      ADD_STAT(interruptEntryWaitCycles, statistics::units::Cycle::get(),
++               "Cycles an interrupt was held back because the entry of the "
++               "interrupt taken before it had not started yet"),
+       ADD_STAT(numCommittedDist, statistics::units::Count::get(),
+                "Number of insts commited each cycle"),
+       ADD_STAT(amos, statistics::units::Count::get(),
+@@ -678,6 +682,22 @@
+         return;
+     }
+ 
++    // The interrupt taken last has not started its entry: the trap squash
++    // is over, but fetch has not brought in the entry microcode yet, so
++    // the instruction list is empty and a second interrupt would be taken
++    // now. The ISA would then overwrite the entry that is set up (on x86
++    // the vector in t1) and the guest would see one interrupt, while the
++    // interrupt controller has moved both to "in service"; the guest's
++    // single EOI leaves the other one there for good. Hold this interrupt
++    // as if an instruction were in flight. Fetch brings in the entry
++    // microcode next, and from then on the usual rules (instructions in
++    // flight, delayed commit, masking by the entry) apply.
++    if (interruptEntryPending && canHandleInterrupts &&
++            cpu->instList.empty()) {
++        ++stats.interruptEntryWaitCycles;
++        return;
++    }
++
+     // Wait until all in flight instructions are finished before enterring
+     // the interrupt.
+     if (canHandleInterrupts && cpu->instList.empty()) {
+@@ -700,6 +720,10 @@
+         // interrupt that the interrupt controller thinks is being handled.
+         cpu->processInterrupts(cpu->getInterrupts());
+ 
++        // The entry of this interrupt is set up in the thread context
++        // but none of it has run. See the top of this function.
++        interruptEntryPending = true;
++
+         thread[0]->noSquashFromTC = false;
+ 
+         commitStatus[0] = TrapPending;
+@@ -1012,8 +1036,10 @@
+                 // Set the doneSeqNum to the youngest committed instruction.
+                 toIEW->commitInfo[tid].doneSeqNum = head_inst->seqNum;
+ 
+-                if (tid == 0)
++                if (tid == 0) {
+                     canHandleInterrupts = !head_inst->isDelayedCommit();
++                    interruptEntryPending = false;
++                }
+ 
+                 // at this point store conditionals should either have
+                 // been completed or predicated false
