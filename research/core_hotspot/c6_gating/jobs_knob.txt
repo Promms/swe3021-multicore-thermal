@@ -1,0 +1,486 @@
+canneal base stock 0.14 causal50 gate=causal50
+canneal base stock 0.14 causal100 gate=causal100
+canneal base stock 0.14 causal200 gate=causal200
+canneal base stock 0.14 causal400 gate=causal400
+canneal base stock 0.14 oracle400 gate=oracle400
+canneal base stock 0.14 c1 gate=none --c1
+canneal base stock 0.14 c1_causal50 gate=causal50 --c1
+canneal base stock 0.14 c1_causal100 gate=causal100 --c1
+canneal waffle stock 0.14 causal50 gate=causal50
+canneal waffle stock 0.14 causal100 gate=causal100
+canneal waffle stock 0.14 causal200 gate=causal200
+canneal waffle stock 0.14 causal400 gate=causal400
+dedup base stock 0.14 causal50 gate=causal50
+dedup base stock 0.14 causal100 gate=causal100
+dedup base stock 0.14 causal200 gate=causal200
+dedup base stock 0.14 causal400 gate=causal400
+dedup base stock 0.14 oracle400 gate=oracle400
+dedup base stock 0.14 c1 gate=none --c1
+dedup base stock 0.14 c1_causal50 gate=causal50 --c1
+dedup base stock 0.14 c1_causal100 gate=causal100 --c1
+dedup waffle stock 0.14 causal50 gate=causal50
+dedup waffle stock 0.14 causal100 gate=causal100
+dedup waffle stock 0.14 causal200 gate=causal200
+dedup waffle stock 0.14 causal400 gate=causal400
+fluidanimate base stock 0.14 causal50 gate=causal50
+fluidanimate base stock 0.14 causal100 gate=causal100
+fluidanimate base stock 0.14 causal200 gate=causal200
+fluidanimate base stock 0.14 causal400 gate=causal400
+fluidanimate base stock 0.14 oracle400 gate=oracle400
+fluidanimate base stock 0.14 c1 gate=none --c1
+fluidanimate base stock 0.14 c1_causal50 gate=causal50 --c1
+fluidanimate base stock 0.14 c1_causal100 gate=causal100 --c1
+fluidanimate waffle stock 0.14 causal50 gate=causal50
+fluidanimate waffle stock 0.14 causal100 gate=causal100
+fluidanimate waffle stock 0.14 causal200 gate=causal200
+fluidanimate waffle stock 0.14 causal400 gate=causal400
+blackscholes base stock 0.14 causal50 gate=causal50
+blackscholes base stock 0.14 causal100 gate=causal100
+blackscholes base stock 0.14 causal200 gate=causal200
+blackscholes base stock 0.14 causal400 gate=causal400
+blackscholes base stock 0.14 oracle400 gate=oracle400
+blackscholes base stock 0.14 c1 gate=none --c1
+blackscholes base stock 0.14 c1_causal50 gate=causal50 --c1
+blackscholes base stock 0.14 c1_causal100 gate=causal100 --c1
+blackscholes waffle stock 0.14 causal50 gate=causal50
+blackscholes waffle stock 0.14 causal100 gate=causal100
+blackscholes waffle stock 0.14 causal200 gate=causal200
+blackscholes waffle stock 0.14 causal400 gate=causal400
+swaptions base stock 0.14 causal50 gate=causal50
+swaptions base stock 0.14 causal100 gate=causal100
+swaptions base stock 0.14 causal200 gate=causal200
+swaptions base stock 0.14 causal400 gate=causal400
+swaptions base stock 0.14 oracle400 gate=oracle400
+swaptions base stock 0.14 c1 gate=none --c1
+swaptions base stock 0.14 c1_causal50 gate=causal50 --c1
+swaptions base stock 0.14 c1_causal100 gate=causal100 --c1
+swaptions waffle stock 0.14 causal50 gate=causal50
+swaptions waffle stock 0.14 causal100 gate=causal100
+swaptions waffle stock 0.14 causal200 gate=causal200
+swaptions waffle stock 0.14 causal400 gate=causal400
+bodytrack base stock 0.14 causal50 gate=causal50
+bodytrack base stock 0.14 causal100 gate=causal100
+bodytrack base stock 0.14 causal200 gate=causal200
+bodytrack base stock 0.14 causal400 gate=causal400
+bodytrack base stock 0.14 oracle400 gate=oracle400
+bodytrack base stock 0.14 c1 gate=none --c1
+bodytrack base stock 0.14 c1_causal50 gate=causal50 --c1
+bodytrack base stock 0.14 c1_causal100 gate=causal100 --c1
+bodytrack waffle stock 0.14 causal50 gate=causal50
+bodytrack waffle stock 0.14 causal100 gate=causal100
+bodytrack waffle stock 0.14 causal200 gate=causal200
+bodytrack waffle stock 0.14 causal400 gate=causal400
+streamcluster base stock 0.14 c1 gate=none --c1
+canneal base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+dedup base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+fluidanimate base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+blackscholes base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+streamcluster base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+swaptions base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+bodytrack base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+freqmine base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+canneal base corr 0.14 causal50 gate=causal50
+canneal base corr 0.14 causal100 gate=causal100
+canneal base corr 0.14 causal200 gate=causal200
+canneal base corr 0.14 causal400 gate=causal400
+canneal base corr 0.14 oracle400 gate=oracle400
+canneal base corr 0.14 c1 gate=none --c1
+canneal base corr 0.14 c1_causal50 gate=causal50 --c1
+canneal base corr 0.14 c1_causal100 gate=causal100 --c1
+canneal waffle corr 0.14 causal50 gate=causal50
+canneal waffle corr 0.14 causal100 gate=causal100
+canneal waffle corr 0.14 causal200 gate=causal200
+canneal waffle corr 0.14 causal400 gate=causal400
+dedup base corr 0.14 causal50 gate=causal50
+dedup base corr 0.14 causal100 gate=causal100
+dedup base corr 0.14 causal200 gate=causal200
+dedup base corr 0.14 causal400 gate=causal400
+dedup base corr 0.14 oracle400 gate=oracle400
+dedup base corr 0.14 c1 gate=none --c1
+dedup base corr 0.14 c1_causal50 gate=causal50 --c1
+dedup base corr 0.14 c1_causal100 gate=causal100 --c1
+dedup waffle corr 0.14 causal50 gate=causal50
+dedup waffle corr 0.14 causal100 gate=causal100
+dedup waffle corr 0.14 causal200 gate=causal200
+dedup waffle corr 0.14 causal400 gate=causal400
+fluidanimate base corr 0.14 causal50 gate=causal50
+fluidanimate base corr 0.14 causal100 gate=causal100
+fluidanimate base corr 0.14 causal200 gate=causal200
+fluidanimate base corr 0.14 causal400 gate=causal400
+fluidanimate base corr 0.14 oracle400 gate=oracle400
+fluidanimate base corr 0.14 c1 gate=none --c1
+fluidanimate base corr 0.14 c1_causal50 gate=causal50 --c1
+fluidanimate base corr 0.14 c1_causal100 gate=causal100 --c1
+fluidanimate waffle corr 0.14 causal50 gate=causal50
+fluidanimate waffle corr 0.14 causal100 gate=causal100
+fluidanimate waffle corr 0.14 causal200 gate=causal200
+fluidanimate waffle corr 0.14 causal400 gate=causal400
+blackscholes base corr 0.14 causal50 gate=causal50
+blackscholes base corr 0.14 causal100 gate=causal100
+blackscholes base corr 0.14 causal200 gate=causal200
+blackscholes base corr 0.14 causal400 gate=causal400
+blackscholes base corr 0.14 oracle400 gate=oracle400
+blackscholes base corr 0.14 c1 gate=none --c1
+blackscholes base corr 0.14 c1_causal50 gate=causal50 --c1
+blackscholes base corr 0.14 c1_causal100 gate=causal100 --c1
+blackscholes waffle corr 0.14 causal50 gate=causal50
+blackscholes waffle corr 0.14 causal100 gate=causal100
+blackscholes waffle corr 0.14 causal200 gate=causal200
+blackscholes waffle corr 0.14 causal400 gate=causal400
+swaptions base corr 0.14 causal50 gate=causal50
+swaptions base corr 0.14 causal100 gate=causal100
+swaptions base corr 0.14 causal200 gate=causal200
+swaptions base corr 0.14 causal400 gate=causal400
+swaptions base corr 0.14 oracle400 gate=oracle400
+swaptions base corr 0.14 c1 gate=none --c1
+swaptions base corr 0.14 c1_causal50 gate=causal50 --c1
+swaptions base corr 0.14 c1_causal100 gate=causal100 --c1
+swaptions waffle corr 0.14 causal50 gate=causal50
+swaptions waffle corr 0.14 causal100 gate=causal100
+swaptions waffle corr 0.14 causal200 gate=causal200
+swaptions waffle corr 0.14 causal400 gate=causal400
+bodytrack base corr 0.14 causal50 gate=causal50
+bodytrack base corr 0.14 causal100 gate=causal100
+bodytrack base corr 0.14 causal200 gate=causal200
+bodytrack base corr 0.14 causal400 gate=causal400
+bodytrack base corr 0.14 oracle400 gate=oracle400
+bodytrack base corr 0.14 c1 gate=none --c1
+bodytrack base corr 0.14 c1_causal50 gate=causal50 --c1
+bodytrack base corr 0.14 c1_causal100 gate=causal100 --c1
+bodytrack waffle corr 0.14 causal50 gate=causal50
+bodytrack waffle corr 0.14 causal100 gate=causal100
+bodytrack waffle corr 0.14 causal200 gate=causal200
+bodytrack waffle corr 0.14 causal400 gate=causal400
+streamcluster base corr 0.14 c1 gate=none --c1
+canneal base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+dedup base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+fluidanimate base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+blackscholes base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+streamcluster base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+swaptions base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+bodytrack base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+freqmine base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06
+canneal base stock 0.10 causal50 gate=causal50
+canneal base stock 0.10 causal100 gate=causal100
+canneal base stock 0.10 causal200 gate=causal200
+canneal base stock 0.10 causal400 gate=causal400
+canneal base stock 0.10 oracle400 gate=oracle400
+canneal base stock 0.10 c1 gate=none --c1
+canneal base stock 0.10 c1_causal50 gate=causal50 --c1
+canneal base stock 0.10 c1_causal100 gate=causal100 --c1
+canneal waffle stock 0.10 causal50 gate=causal50
+canneal waffle stock 0.10 causal100 gate=causal100
+canneal waffle stock 0.10 causal200 gate=causal200
+canneal waffle stock 0.10 causal400 gate=causal400
+dedup base stock 0.10 causal50 gate=causal50
+dedup base stock 0.10 causal100 gate=causal100
+dedup base stock 0.10 causal200 gate=causal200
+dedup base stock 0.10 causal400 gate=causal400
+dedup base stock 0.10 oracle400 gate=oracle400
+dedup base stock 0.10 c1 gate=none --c1
+dedup base stock 0.10 c1_causal50 gate=causal50 --c1
+dedup base stock 0.10 c1_causal100 gate=causal100 --c1
+dedup waffle stock 0.10 causal50 gate=causal50
+dedup waffle stock 0.10 causal100 gate=causal100
+dedup waffle stock 0.10 causal200 gate=causal200
+dedup waffle stock 0.10 causal400 gate=causal400
+fluidanimate base stock 0.10 causal50 gate=causal50
+fluidanimate base stock 0.10 causal100 gate=causal100
+fluidanimate base stock 0.10 causal200 gate=causal200
+fluidanimate base stock 0.10 causal400 gate=causal400
+fluidanimate base stock 0.10 oracle400 gate=oracle400
+fluidanimate base stock 0.10 c1 gate=none --c1
+fluidanimate base stock 0.10 c1_causal50 gate=causal50 --c1
+fluidanimate base stock 0.10 c1_causal100 gate=causal100 --c1
+fluidanimate waffle stock 0.10 causal50 gate=causal50
+fluidanimate waffle stock 0.10 causal100 gate=causal100
+fluidanimate waffle stock 0.10 causal200 gate=causal200
+fluidanimate waffle stock 0.10 causal400 gate=causal400
+blackscholes base stock 0.10 causal50 gate=causal50
+blackscholes base stock 0.10 causal100 gate=causal100
+blackscholes base stock 0.10 causal200 gate=causal200
+blackscholes base stock 0.10 causal400 gate=causal400
+blackscholes base stock 0.10 oracle400 gate=oracle400
+blackscholes base stock 0.10 c1 gate=none --c1
+blackscholes base stock 0.10 c1_causal50 gate=causal50 --c1
+blackscholes base stock 0.10 c1_causal100 gate=causal100 --c1
+blackscholes waffle stock 0.10 causal50 gate=causal50
+blackscholes waffle stock 0.10 causal100 gate=causal100
+blackscholes waffle stock 0.10 causal200 gate=causal200
+blackscholes waffle stock 0.10 causal400 gate=causal400
+swaptions base stock 0.10 causal50 gate=causal50
+swaptions base stock 0.10 causal100 gate=causal100
+swaptions base stock 0.10 causal200 gate=causal200
+swaptions base stock 0.10 causal400 gate=causal400
+swaptions base stock 0.10 oracle400 gate=oracle400
+swaptions base stock 0.10 c1 gate=none --c1
+swaptions base stock 0.10 c1_causal50 gate=causal50 --c1
+swaptions base stock 0.10 c1_causal100 gate=causal100 --c1
+swaptions waffle stock 0.10 causal50 gate=causal50
+swaptions waffle stock 0.10 causal100 gate=causal100
+swaptions waffle stock 0.10 causal200 gate=causal200
+swaptions waffle stock 0.10 causal400 gate=causal400
+bodytrack base stock 0.10 causal50 gate=causal50
+bodytrack base stock 0.10 causal100 gate=causal100
+bodytrack base stock 0.10 causal200 gate=causal200
+bodytrack base stock 0.10 causal400 gate=causal400
+bodytrack base stock 0.10 oracle400 gate=oracle400
+bodytrack base stock 0.10 c1 gate=none --c1
+bodytrack base stock 0.10 c1_causal50 gate=causal50 --c1
+bodytrack base stock 0.10 c1_causal100 gate=causal100 --c1
+bodytrack waffle stock 0.10 causal50 gate=causal50
+bodytrack waffle stock 0.10 causal100 gate=causal100
+bodytrack waffle stock 0.10 causal200 gate=causal200
+bodytrack waffle stock 0.10 causal400 gate=causal400
+streamcluster base stock 0.10 c1 gate=none --c1
+canneal base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+dedup base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+fluidanimate base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+blackscholes base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+streamcluster base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+swaptions base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+bodytrack base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+freqmine base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+canneal base corr 0.10 causal50 gate=causal50
+canneal base corr 0.10 causal100 gate=causal100
+canneal base corr 0.10 causal200 gate=causal200
+canneal base corr 0.10 causal400 gate=causal400
+canneal base corr 0.10 oracle400 gate=oracle400
+canneal base corr 0.10 c1 gate=none --c1
+canneal base corr 0.10 c1_causal50 gate=causal50 --c1
+canneal base corr 0.10 c1_causal100 gate=causal100 --c1
+canneal waffle corr 0.10 causal50 gate=causal50
+canneal waffle corr 0.10 causal100 gate=causal100
+canneal waffle corr 0.10 causal200 gate=causal200
+canneal waffle corr 0.10 causal400 gate=causal400
+dedup base corr 0.10 causal50 gate=causal50
+dedup base corr 0.10 causal100 gate=causal100
+dedup base corr 0.10 causal200 gate=causal200
+dedup base corr 0.10 causal400 gate=causal400
+dedup base corr 0.10 oracle400 gate=oracle400
+dedup base corr 0.10 c1 gate=none --c1
+dedup base corr 0.10 c1_causal50 gate=causal50 --c1
+dedup base corr 0.10 c1_causal100 gate=causal100 --c1
+dedup waffle corr 0.10 causal50 gate=causal50
+dedup waffle corr 0.10 causal100 gate=causal100
+dedup waffle corr 0.10 causal200 gate=causal200
+dedup waffle corr 0.10 causal400 gate=causal400
+fluidanimate base corr 0.10 causal50 gate=causal50
+fluidanimate base corr 0.10 causal100 gate=causal100
+fluidanimate base corr 0.10 causal200 gate=causal200
+fluidanimate base corr 0.10 causal400 gate=causal400
+fluidanimate base corr 0.10 oracle400 gate=oracle400
+fluidanimate base corr 0.10 c1 gate=none --c1
+fluidanimate base corr 0.10 c1_causal50 gate=causal50 --c1
+fluidanimate base corr 0.10 c1_causal100 gate=causal100 --c1
+fluidanimate waffle corr 0.10 causal50 gate=causal50
+fluidanimate waffle corr 0.10 causal100 gate=causal100
+fluidanimate waffle corr 0.10 causal200 gate=causal200
+fluidanimate waffle corr 0.10 causal400 gate=causal400
+blackscholes base corr 0.10 causal50 gate=causal50
+blackscholes base corr 0.10 causal100 gate=causal100
+blackscholes base corr 0.10 causal200 gate=causal200
+blackscholes base corr 0.10 causal400 gate=causal400
+blackscholes base corr 0.10 oracle400 gate=oracle400
+blackscholes base corr 0.10 c1 gate=none --c1
+blackscholes base corr 0.10 c1_causal50 gate=causal50 --c1
+blackscholes base corr 0.10 c1_causal100 gate=causal100 --c1
+blackscholes waffle corr 0.10 causal50 gate=causal50
+blackscholes waffle corr 0.10 causal100 gate=causal100
+blackscholes waffle corr 0.10 causal200 gate=causal200
+blackscholes waffle corr 0.10 causal400 gate=causal400
+swaptions base corr 0.10 causal50 gate=causal50
+swaptions base corr 0.10 causal100 gate=causal100
+swaptions base corr 0.10 causal200 gate=causal200
+swaptions base corr 0.10 causal400 gate=causal400
+swaptions base corr 0.10 oracle400 gate=oracle400
+swaptions base corr 0.10 c1 gate=none --c1
+swaptions base corr 0.10 c1_causal50 gate=causal50 --c1
+swaptions base corr 0.10 c1_causal100 gate=causal100 --c1
+swaptions waffle corr 0.10 causal50 gate=causal50
+swaptions waffle corr 0.10 causal100 gate=causal100
+swaptions waffle corr 0.10 causal200 gate=causal200
+swaptions waffle corr 0.10 causal400 gate=causal400
+bodytrack base corr 0.10 causal50 gate=causal50
+bodytrack base corr 0.10 causal100 gate=causal100
+bodytrack base corr 0.10 causal200 gate=causal200
+bodytrack base corr 0.10 causal400 gate=causal400
+bodytrack base corr 0.10 oracle400 gate=oracle400
+bodytrack base corr 0.10 c1 gate=none --c1
+bodytrack base corr 0.10 c1_causal50 gate=causal50 --c1
+bodytrack base corr 0.10 c1_causal100 gate=causal100 --c1
+bodytrack waffle corr 0.10 causal50 gate=causal50
+bodytrack waffle corr 0.10 causal100 gate=causal100
+bodytrack waffle corr 0.10 causal200 gate=causal200
+bodytrack waffle corr 0.10 causal400 gate=causal400
+streamcluster base corr 0.10 c1 gate=none --c1
+canneal base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+dedup base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+fluidanimate base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+blackscholes base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+streamcluster base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+swaptions base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+bodytrack base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+freqmine base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06
+canneal base stock 0.15 causal50 gate=causal50
+canneal base stock 0.15 causal100 gate=causal100
+canneal base stock 0.15 causal200 gate=causal200
+canneal base stock 0.15 causal400 gate=causal400
+canneal base stock 0.15 oracle400 gate=oracle400
+canneal base stock 0.15 c1 gate=none --c1
+canneal base stock 0.15 c1_causal50 gate=causal50 --c1
+canneal base stock 0.15 c1_causal100 gate=causal100 --c1
+canneal waffle stock 0.15 causal50 gate=causal50
+canneal waffle stock 0.15 causal100 gate=causal100
+canneal waffle stock 0.15 causal200 gate=causal200
+canneal waffle stock 0.15 causal400 gate=causal400
+dedup base stock 0.15 causal50 gate=causal50
+dedup base stock 0.15 causal100 gate=causal100
+dedup base stock 0.15 causal200 gate=causal200
+dedup base stock 0.15 causal400 gate=causal400
+dedup base stock 0.15 oracle400 gate=oracle400
+dedup base stock 0.15 c1 gate=none --c1
+dedup base stock 0.15 c1_causal50 gate=causal50 --c1
+dedup base stock 0.15 c1_causal100 gate=causal100 --c1
+dedup waffle stock 0.15 causal50 gate=causal50
+dedup waffle stock 0.15 causal100 gate=causal100
+dedup waffle stock 0.15 causal200 gate=causal200
+dedup waffle stock 0.15 causal400 gate=causal400
+fluidanimate base stock 0.15 causal50 gate=causal50
+fluidanimate base stock 0.15 causal100 gate=causal100
+fluidanimate base stock 0.15 causal200 gate=causal200
+fluidanimate base stock 0.15 causal400 gate=causal400
+fluidanimate base stock 0.15 oracle400 gate=oracle400
+fluidanimate base stock 0.15 c1 gate=none --c1
+fluidanimate base stock 0.15 c1_causal50 gate=causal50 --c1
+fluidanimate base stock 0.15 c1_causal100 gate=causal100 --c1
+fluidanimate waffle stock 0.15 causal50 gate=causal50
+fluidanimate waffle stock 0.15 causal100 gate=causal100
+fluidanimate waffle stock 0.15 causal200 gate=causal200
+fluidanimate waffle stock 0.15 causal400 gate=causal400
+blackscholes base stock 0.15 causal50 gate=causal50
+blackscholes base stock 0.15 causal100 gate=causal100
+blackscholes base stock 0.15 causal200 gate=causal200
+blackscholes base stock 0.15 causal400 gate=causal400
+blackscholes base stock 0.15 oracle400 gate=oracle400
+blackscholes base stock 0.15 c1 gate=none --c1
+blackscholes base stock 0.15 c1_causal50 gate=causal50 --c1
+blackscholes base stock 0.15 c1_causal100 gate=causal100 --c1
+blackscholes waffle stock 0.15 causal50 gate=causal50
+blackscholes waffle stock 0.15 causal100 gate=causal100
+blackscholes waffle stock 0.15 causal200 gate=causal200
+blackscholes waffle stock 0.15 causal400 gate=causal400
+swaptions base stock 0.15 causal50 gate=causal50
+swaptions base stock 0.15 causal100 gate=causal100
+swaptions base stock 0.15 causal200 gate=causal200
+swaptions base stock 0.15 causal400 gate=causal400
+swaptions base stock 0.15 oracle400 gate=oracle400
+swaptions base stock 0.15 c1 gate=none --c1
+swaptions base stock 0.15 c1_causal50 gate=causal50 --c1
+swaptions base stock 0.15 c1_causal100 gate=causal100 --c1
+swaptions waffle stock 0.15 causal50 gate=causal50
+swaptions waffle stock 0.15 causal100 gate=causal100
+swaptions waffle stock 0.15 causal200 gate=causal200
+swaptions waffle stock 0.15 causal400 gate=causal400
+bodytrack base stock 0.15 causal50 gate=causal50
+bodytrack base stock 0.15 causal100 gate=causal100
+bodytrack base stock 0.15 causal200 gate=causal200
+bodytrack base stock 0.15 causal400 gate=causal400
+bodytrack base stock 0.15 oracle400 gate=oracle400
+bodytrack base stock 0.15 c1 gate=none --c1
+bodytrack base stock 0.15 c1_causal50 gate=causal50 --c1
+bodytrack base stock 0.15 c1_causal100 gate=causal100 --c1
+bodytrack waffle stock 0.15 causal50 gate=causal50
+bodytrack waffle stock 0.15 causal100 gate=causal100
+bodytrack waffle stock 0.15 causal200 gate=causal200
+bodytrack waffle stock 0.15 causal400 gate=causal400
+streamcluster base stock 0.15 c1 gate=none --c1
+canneal base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+dedup base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+fluidanimate base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+blackscholes base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+streamcluster base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+swaptions base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+bodytrack base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+freqmine base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+canneal base corr 0.15 causal50 gate=causal50
+canneal base corr 0.15 causal100 gate=causal100
+canneal base corr 0.15 causal200 gate=causal200
+canneal base corr 0.15 causal400 gate=causal400
+canneal base corr 0.15 oracle400 gate=oracle400
+canneal base corr 0.15 c1 gate=none --c1
+canneal base corr 0.15 c1_causal50 gate=causal50 --c1
+canneal base corr 0.15 c1_causal100 gate=causal100 --c1
+canneal waffle corr 0.15 causal50 gate=causal50
+canneal waffle corr 0.15 causal100 gate=causal100
+canneal waffle corr 0.15 causal200 gate=causal200
+canneal waffle corr 0.15 causal400 gate=causal400
+dedup base corr 0.15 causal50 gate=causal50
+dedup base corr 0.15 causal100 gate=causal100
+dedup base corr 0.15 causal200 gate=causal200
+dedup base corr 0.15 causal400 gate=causal400
+dedup base corr 0.15 oracle400 gate=oracle400
+dedup base corr 0.15 c1 gate=none --c1
+dedup base corr 0.15 c1_causal50 gate=causal50 --c1
+dedup base corr 0.15 c1_causal100 gate=causal100 --c1
+dedup waffle corr 0.15 causal50 gate=causal50
+dedup waffle corr 0.15 causal100 gate=causal100
+dedup waffle corr 0.15 causal200 gate=causal200
+dedup waffle corr 0.15 causal400 gate=causal400
+fluidanimate base corr 0.15 causal50 gate=causal50
+fluidanimate base corr 0.15 causal100 gate=causal100
+fluidanimate base corr 0.15 causal200 gate=causal200
+fluidanimate base corr 0.15 causal400 gate=causal400
+fluidanimate base corr 0.15 oracle400 gate=oracle400
+fluidanimate base corr 0.15 c1 gate=none --c1
+fluidanimate base corr 0.15 c1_causal50 gate=causal50 --c1
+fluidanimate base corr 0.15 c1_causal100 gate=causal100 --c1
+fluidanimate waffle corr 0.15 causal50 gate=causal50
+fluidanimate waffle corr 0.15 causal100 gate=causal100
+fluidanimate waffle corr 0.15 causal200 gate=causal200
+fluidanimate waffle corr 0.15 causal400 gate=causal400
+blackscholes base corr 0.15 causal50 gate=causal50
+blackscholes base corr 0.15 causal100 gate=causal100
+blackscholes base corr 0.15 causal200 gate=causal200
+blackscholes base corr 0.15 causal400 gate=causal400
+blackscholes base corr 0.15 oracle400 gate=oracle400
+blackscholes base corr 0.15 c1 gate=none --c1
+blackscholes base corr 0.15 c1_causal50 gate=causal50 --c1
+blackscholes base corr 0.15 c1_causal100 gate=causal100 --c1
+blackscholes waffle corr 0.15 causal50 gate=causal50
+blackscholes waffle corr 0.15 causal100 gate=causal100
+blackscholes waffle corr 0.15 causal200 gate=causal200
+blackscholes waffle corr 0.15 causal400 gate=causal400
+swaptions base corr 0.15 causal50 gate=causal50
+swaptions base corr 0.15 causal100 gate=causal100
+swaptions base corr 0.15 causal200 gate=causal200
+swaptions base corr 0.15 causal400 gate=causal400
+swaptions base corr 0.15 oracle400 gate=oracle400
+swaptions base corr 0.15 c1 gate=none --c1
+swaptions base corr 0.15 c1_causal50 gate=causal50 --c1
+swaptions base corr 0.15 c1_causal100 gate=causal100 --c1
+swaptions waffle corr 0.15 causal50 gate=causal50
+swaptions waffle corr 0.15 causal100 gate=causal100
+swaptions waffle corr 0.15 causal200 gate=causal200
+swaptions waffle corr 0.15 causal400 gate=causal400
+bodytrack base corr 0.15 causal50 gate=causal50
+bodytrack base corr 0.15 causal100 gate=causal100
+bodytrack base corr 0.15 causal200 gate=causal200
+bodytrack base corr 0.15 causal400 gate=causal400
+bodytrack base corr 0.15 oracle400 gate=oracle400
+bodytrack base corr 0.15 c1 gate=none --c1
+bodytrack base corr 0.15 c1_causal50 gate=causal50 --c1
+bodytrack base corr 0.15 c1_causal100 gate=causal100 --c1
+bodytrack waffle corr 0.15 causal50 gate=causal50
+bodytrack waffle corr 0.15 causal100 gate=causal100
+bodytrack waffle corr 0.15 causal200 gate=causal200
+bodytrack waffle corr 0.15 causal400 gate=causal400
+streamcluster base corr 0.15 c1 gate=none --c1
+canneal base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+dedup base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+fluidanimate base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+blackscholes base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+streamcluster base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+swaptions base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+bodytrack base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06
+freqmine base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06

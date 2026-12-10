@@ -29,6 +29,8 @@ CORE_KEEP = re.compile(
     r'|mmu\.(itb|dtb)\.(rd|wr|ex)(Accesses|Misses))$')
 CACHE_KEEP = re.compile(r'(m_demand_misses|m_demand_hits'
                         r'|numDataArrayReads|numDataArrayWrites)$')
+# --c6: time per core power state (OFF = power gated)
+GATE_KEEP = re.compile(CORE_KEEP.pattern + r'|^power_state[.](pwrStateResidencyTicks::.*|numTransitions)$')
 MEM_KEEP = re.compile(r'(readReqs|writeReqs)$')
 
 
@@ -87,10 +89,11 @@ def walk(group, prefix, keep, out, base=None):
 class PowerTrace(JsonOutputVistor):
     """Stats visitor: m5.stats.dump() calls dump() after preparing the stats."""
 
-    def __init__(self, path, cores, caches, mem_ctrls, routers):
+    def __init__(self, path, cores, caches, mem_ctrls, routers, gate=False):
         super().__init__(str(path))
         self.cores, self.caches, self.mem_ctrls = cores, caches, mem_ctrls
         self.routers = routers
+        self.core_keep = GATE_KEEP if gate else CORE_KEEP
         self.out = gzip.open(path, 'wt', compresslevel=6)
         self.records = []        # kept in memory only for the policy (see p2_fs.py)
 
@@ -101,7 +104,7 @@ class PowerTrace(JsonOutputVistor):
                 values[info.name] = info.value
         for core in self.cores:
             pre = stat_path(core.path()) + '.executeStats0.'
-            walk(core, stat_path(core.path()) + '.', CORE_KEEP, values)
+            walk(core, stat_path(core.path()) + '.', self.core_keep, values)
             # A Formula in gem5 (base.cc: numMemRefs - numLoadInsts); Python
             # cannot read formulas, so it is computed here the same way.
             values[pre + 'numStoreInsts'] = values[pre + 'numMemRefs'] - values[pre + 'numLoadInsts']

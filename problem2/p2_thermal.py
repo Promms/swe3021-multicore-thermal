@@ -59,6 +59,11 @@ FG_POINT = (1200, 0.76)
 FG_EVENT = 0.4755
 FG_SWITCH_J = 8e-9
 WAY_LEAK = (1 - 0.6128) / 8
+# Idle core power gating (C6, research/core_hotspot/c6_gating): share of a gated core's
+# leakage (private L2 included, flushed on entry) and P0 that stays (C6 about 0.1 W per core, AgileWatts MICRO'22 Table 1).
+GATE_RESIDUAL = 0.05
+# One entry + wake-up: 4096 private L2 lines read out to the LLC and back (upper bound, event energies of model.json).
+GATE_SWITCH_J = 14.6e-6
 # Core parts inside a tile's core rectangle, bottom row (next to the LLC bank)
 # to top row. Our assumption: McPAT gives no placement (plan section 6, 2026-11-27).
 ROWS = [['l2', 'lsu'], ['mmu', 'exu', 'ren'], ['ifu', 'rest']]
@@ -213,12 +218,14 @@ def read_ttrace(path, names):
     return [{n: float(r[head.index(n)]) for n in names} for r in lines[1:]]
 
 
-def interval_power(dynamic, routers, bank_on, table, temps, levels=None, tables=None, fg=None, ways_off=None):
+def interval_power(dynamic, routers, bank_on, table, temps, levels=None, tables=None, fg=None, ways_off=None, gated=None):
     """Block power (W) for one interval: dynamic + leakage at the block temperature.
     levels/tables (step 6): core i takes its leakage from tables[levels[i]].
     fg (step 8): (leakage table at the FG-DVFS voltage, per-core shares as in
     fg_scale); a core's leakage is mixed by its time shares, half-way in a ramp.
-    ways_off (step 8): gated ways per bank."""
+    ways_off (step 8): gated ways per bank.
+    gated (C6): share of the interval each core is power-gated; removes that share of
+    its leakage except GATE_RESIDUAL (its P0 is removed from dynamic by gate_p0)."""
     power = {}
     total_act = sum(routers) or 1.0
     for i in range(BANKS):
@@ -229,6 +236,8 @@ def interval_power(dynamic, routers, bank_on, table, temps, levels=None, tables=
             leak = leak_at(core_table, b, temps[b])
             if low or ramp:
                 leak += (low + ramp / 2) * (leak_at(fg[0], b, temps[b]) - leak)
+            if gated:
+                leak *= 1 - gated[i] * (1 - GATE_RESIDUAL)
             power[b] = dynamic[b] + leak
         leak = leak_at(table, f'llc{i}', temps[f'llc{i}'])
         if ways_off:
@@ -238,6 +247,17 @@ def interval_power(dynamic, routers, bank_on, table, temps, levels=None, tables=
         power[f'router{i}'] = dynamic['noc'] * routers[i] / total_act + leak_at(table, f'router{i}', temps[f'router{i}'])
     power['mc'] = dynamic['mc'] + leak_at(table, 'mc', temps['mc'])
     return power
+
+
+def gate_p0(model, dynamic, gated, scale=None):
+    """Remove P0 (per core cycle, predict() charges it to idle cores too) for the gated share.
+    A sleeping core is at the point of its level, so the record's P0 factor applies."""
+    for i, g in enumerate(gated):
+        if g:
+            f = (scale or {}).get(f'core{i}', (1, 1))[0]
+            for u in PARTS:
+                b = f'core{i}_{u}'
+                dynamic[b] = max(dynamic[b] - g * (1 - GATE_RESIDUAL) * f * model['p0'][b], 0.0)
 
 
 def bank_starts(run):
@@ -399,15 +419,20 @@ class Stepper:
         self.rows, self.temperatures, self.levels = [], [], []
         self.energy_work, self.interval_s, self.fg_table = energy_work, interval_s, None
 
-    def step(self, stats, routers, bank_on, levels, fg=None, ways_off=None):
-        """fg, ways_off (step 8, WaFFLe): see fg_scale and interval_power."""
+    def step(self, stats, routers, bank_on, levels, fg=None, ways_off=None, gated=None, entries=None):
+        """fg, ways_off (step 8, WaFFLe): see fg_scale and interval_power.
+        gated, entries (C6): power-off share and entries into the OFF state of each core in this record."""
         scale = scale_for(levels)
         if fg:
             scale.update(fg_scale(fg))
             self.fg_table = self.fg_table or json.load(open(self.energy_work / 'leakage_fg' / 'leakage.json'))
         dynamic = predict(self.model, stats, scale)
+        if gated:
+            gate_p0(self.model, dynamic, gated, scale)
         power = interval_power(dynamic, routers, bank_on, self.tables[0], self.temps, levels, self.tables,
-                               fg and (self.fg_table, fg), ways_off)
+                               fg and (self.fg_table, fg), ways_off, gated)
+        for i, n in enumerate(entries or []):
+            power[f'core{i}_l2'] += n * GATE_SWITCH_J / self.interval_s
         for i, share in enumerate(fg or []):
             power[f'core{i}_rest'] += share[4] * FG_SWITCH_J / self.interval_s     # regulator loss: our placement
         self.rows.append([power[n] for n in self.names])
@@ -441,10 +466,12 @@ def replay(run_dir, work, dumps, energy_work, start_steady):
     path = Path(run_dir) / 'waffle.json'
     waffle = json.load(open(path)) if path.exists() else {}
     fg, ways = waffle.get('fg'), waffle.get('ways_off')
+    path = Path(run_dir) / 'c6.json'
+    c6 = json.load(open(path)) if path.exists() else None
     stepper = Stepper(work, energy_work, start_steady, seconds.pop())
     for d in dumps:
         stepper.step(inputs[d][1], [r['crossbar_activity'] for r in norms[d]['routers']], on[d], levels[d],
-                     fg and fg[d], ways and ways[d])
+                     fg and fg[d], ways and ways[d], c6 and c6['off'][d], c6 and c6['entries'][d])
     stepper.save(dumps)
     core = [i for i, n in enumerate(stepper.names) if n.startswith('core')]
     peak = max(max(t[i] for i in core) for t in stepper.temperatures)

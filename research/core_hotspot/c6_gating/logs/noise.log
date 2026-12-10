@@ -1,0 +1,27 @@
+blackscholes {'hot': 'core9_ren', 'd_activity_w': -0.9292589473461703, 'd_chip_w': -4.892211046597453, 'd_activity_energy_pct': -1.2988125174936305, 'dT_hot_k': -0.20126834087232018, 'dT_any_core_max_k': 0.3361584085994819, 'd_peak_total_k': -1.0821880021629227, 'd_cycles_pct': -0.010443622991440638, 'fg_low_share_pct': 0.006808746573513357}
+bodytrack {'hot': 'core9_ren', 'd_activity_w': -1.0200983332814886, 'd_chip_w': -5.188423652579218, 'd_activity_energy_pct': -1.5692946899001914, 'dT_hot_k': -0.2638410643587449, 'dT_any_core_max_k': 0.3897141149565666, 'd_peak_total_k': -1.1613493365018712, 'd_cycles_pct': 0.08174046472824159, 'fg_low_share_pct': 0.1047765255733573}
+canneal {'hot': 'router9', 'd_activity_w': -2.6315856842590755, 'd_chip_w': -8.0727111409428, 'd_activity_energy_pct': 2.7276319664902404, 'dT_hot_k': -0.6942858068649468, 'dT_any_core_max_k': 0.886999414219788, 'd_peak_total_k': -1.872543503925499, 'd_cycles_pct': 15.462383624437015, 'fg_low_share_pct': 27.986748575655913}
+dedup {'hot': 'core3_ren', 'd_activity_w': -2.090075141990532, 'd_chip_w': -2.6823232469213565, 'd_activity_energy_pct': -6.852210966370276, 'dT_hot_k': -1.0098601768283912, 'dT_any_core_max_k': 1.1855555027630291, 'd_peak_total_k': -0.2749483732536646, 'd_cycles_pct': -2.2320794017043455, 'fg_low_share_pct': 1.7433804722920732}
+fluidanimate {'hot': 'core15_ren', 'd_activity_w': -2.963456274210131, 'd_chip_w': -3.9758392948137384, 'd_activity_energy_pct': -0.3221005326898174, 'dT_hot_k': -3.86532669518428, 'dT_any_core_max_k': 3.86532669518428, 'd_peak_total_k': -1.2644589372083601, 'd_cycles_pct': 5.8353624589367215, 'fg_low_share_pct': 2.5187629290824387}
+freqmine {'hot': 'core5_ren', 'd_activity_w': -1.8728255356138561, 'd_chip_w': -4.388493208392447, 'd_activity_energy_pct': -2.1814853602180606, 'dT_hot_k': -0.4105466039890243, 'dT_any_core_max_k': 0.6741559025683248, 'd_peak_total_k': -1.0312398228239772, 'd_cycles_pct': 0.04845654520524434, 'fg_low_share_pct': 0.7277964225151726}
+streamcluster {'hot': 'core9_ren', 'd_activity_w': -6.879247639153476, 'd_chip_w': -17.31608135433673, 'd_activity_energy_pct': -1.067321956032985, 'dT_hot_k': -1.7591885706052226, 'dT_any_core_max_k': 2.147533926940334, 'd_peak_total_k': -4.305072476101543, 'd_cycles_pct': 8.417274044654599, 'fg_low_share_pct': 7.219144189558937}
+swaptions {'hot': 'core9_ren', 'd_activity_w': -0.4833512772098061, 'd_chip_w': -4.262638069624828, 'd_activity_energy_pct': -0.5801181192723659, 'dT_hot_k': -0.1053606195370646, 'dT_any_core_max_k': 0.17364105648289638, 'd_peak_total_k': -0.9761682849381828, 'd_cycles_pct': -0.0002379826946508068, 'fg_low_share_pct': 0.014195223119460924}
+blackscholes I4 {'d_cycles_pct': 0.0, 'd_peak_k': 0.05206914545345853, 'd_chip_w': 0.21813334652598826}
+blackscholes w6 {'d_cycles_pct': 0.0, 'd_peak_k': 0.02966112887804684, 'd_chip_w': 0.13323636081156565}
+blackscholes w4 {'d_cycles_pct': 0.3490401396160525, 'd_peak_k': -0.02008033368940687, 'd_chip_w': 0.008616289881132388}
+blackscholes RI4 {'d_cycles_pct': 0.3490401396160525, 'd_peak_k': -0.02960649115624392, 'd_chip_w': -0.027052860837812887}
+bodytrack I4 {'d_cycles_pct': 1.388888888888884, 'd_peak_k': -0.2681613238402747, 'd_chip_w': -0.9054321451290832}
+bodytrack w6 {'d_cycles_pct': 2.777777777777768, 'd_peak_k': -0.5563963494844302, 'd_chip_w': -1.8289487079662337}
+bodytrack w4 {'d_cycles_pct': 6.527777777777777, 'd_peak_k': -1.3053937907172894, 'd_chip_w': -3.987281537883433}
+bodytrack RI4 {'d_cycles_pct': 6.666666666666665, 'd_peak_k': -1.3770608437949363, 'd_chip_w': -4.100787744446464}
+fluidanimate w6 {'d_cycles_pct': -11.791179117911788, 'd_peak_k': 0.3608738065755688, 'd_chip_w': 6.8089493967468115}
+fluidanimate w4 {'d_cycles_pct': -24.752475247524753, 'd_peak_k': 3.111885453121033, 'd_chip_w': 18.134336089630267}
+fluidanimate w8 {'d_cycles_pct': 0.0, 'd_peak_k': 0.0, 'd_chip_w': 0.0}
+freqmine I4 {'d_cycles_pct': 0.0, 'd_peak_k': -0.022950568293026663, 'd_chip_w': -0.08186739532860088}
+freqmine w6 {'d_cycles_pct': 2.4518388791593626, 'd_peak_k': -1.2193910125219531, 'd_chip_w': -4.189744300830085}
+freqmine w4 {'d_cycles_pct': 7.005253940455347, 'd_peak_k': -2.8502021745367188, 'd_chip_w': -9.557761902162838}
+freqmine RI4 {'d_cycles_pct': 7.005253940455347, 'd_peak_k': -2.853104432303951, 'd_chip_w': -9.55393657924509}
+swaptions I4 {'d_cycles_pct': 0.0, 'd_peak_k': 0.003931693450738294, 'd_chip_w': 0.01796288513847344}
+swaptions w6 {'d_cycles_pct': 0.6105006105006083, 'd_peak_k': -0.3335736613860263, 'd_chip_w': -1.1365752733931345}
+swaptions w4 {'d_cycles_pct': 2.4420024420024333, 'd_peak_k': -1.0208004707438363, 'd_chip_w': -3.3971234137066517}
+swaptions RI4 {'d_cycles_pct': 2.564102564102555, 'd_peak_k': -1.0596665475306395, 'd_chip_w': -3.556217055285032}

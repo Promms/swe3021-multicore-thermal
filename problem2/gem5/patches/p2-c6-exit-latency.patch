@@ -1,0 +1,50 @@
+# gem5 v25.1.0.1 + team patches (gem5-p2)
+--- a/src/cpu/BaseCPU.py
++++ b/src/cpu/BaseCPU.py
+@@ -112,6 +112,12 @@
+         "pwr_gating_latency cycles",
+     )
+ 
++    pwr_gating_exit_latency = Param.Latency(
++        "0ns",
++        "Wake-up latency from the OFF (power gated) state: an O3 core starts "
++        "to tick this long after the context is activated (P2 C6)",
++    )
++
+     function_trace = Param.Bool(False, "Enable function trace")
+     function_trace_start = Param.Tick(0, "Tick to start function trace")
+ 
+--- a/src/cpu/base.cc
++++ b/src/cpu/base.cc
+@@ -142,6 +142,7 @@
+       syscallRetryLatency(p.syscallRetryLatency),
+       pwrGatingLatency(p.pwr_gating_latency),
+       powerGatingOnIdle(p.power_gating_on_idle),
++      pwrGatingExitLatency(p.pwr_gating_exit_latency),
+       enterPwrGatingEvent([this]{ enterPwrGating(); }, name())
+ {
+     // if Python did not provide a valid ID, do it here
+--- a/src/cpu/base.hh
++++ b/src/cpu/base.hh
+@@ -741,6 +741,7 @@
+ 
+     const Cycles pwrGatingLatency;
+     const bool powerGatingOnIdle;
++    const Tick pwrGatingExitLatency;
+     EventFunctionWrapper enterPwrGatingEvent;
+ 
+ 
+--- a/src/cpu/o3/cpu.cc
++++ b/src/cpu/o3/cpu.cc
+@@ -537,7 +537,10 @@
+     // If we are time 0 or if the last activation time is in the past,
+     // schedule the next tick and wake up the fetch unit
+     if (lastActivatedCycle == 0 || lastActivatedCycle < curTick()) {
+-        scheduleTickEvent(Cycles(0));
++        // P2 C6: a power gated core needs its exit latency first. The
++        // power state turns ON now (the exit runs at full leakage).
++        scheduleTickEvent(powerState->get() == enums::PwrState::OFF ?
++                          ticksToCycles(pwrGatingExitLatency) : Cycles(0));
+ 
+         // Be sure to signal that there's some activity so the CPU doesn't
+         // deschedule itself.

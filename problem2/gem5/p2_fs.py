@@ -98,6 +98,12 @@ parser.add_argument('--thermal-start', type=Path,
                     help='--gdvfs: start temperatures (start.steady of a baseline thermal run)')
 parser.add_argument('--energy', type=Path,
                     help='--gdvfs: energy model dir (default <toolchain>/p2check/pw/energy)')
+parser.add_argument('--c6', type=float, metavar='US',
+                    help='idle core power gating: a core asleep (hlt) for this many us starts the C6 entry '
+                         '(--c6-entry), is OFF after it and needs --c6-exit to resume; needs restore mode, '
+                         '--trace and a gem5 with pwr_gating_exit_latency (patches/p2-c6-exit-latency.patch)')
+parser.add_argument('--c6-entry', type=float, default=87, metavar='US', help='C6 entry time at full leakage')
+parser.add_argument('--c6-exit', type=float, default=133, metavar='US', help='C6 wake-up latency')
 parser.add_argument('--save', type=Path, help='checkpoint to write (forward, warm)')
 parser.add_argument('--chunk', type=int, default=10_000_000, help='forward: cycles per check')
 parser.add_argument('--max-cycles', type=int, default=3_000_000_000, help='forward: give up after')
@@ -162,6 +168,15 @@ if args.gdvfs is not None:
             clock=[f'{mhz}MHz' for mhz, _ in POINTS], domain_id=i,
             voltage_domain=VoltageDomain(voltage=[f'{v}V' for _, v in POINTS]))
         domains.append(cpu.clk_domain)
+
+if args.c6 is not None:
+    assert args.mode == 'restore' and args.trace, '--c6 needs restore mode and --trace'
+    for core in processor.get_cores():
+        cpu = core.get_simobject()
+        # In core cycles (gem5), so a core that falls asleep at the low V/F point waits 4/3 as long.
+        cpu.power_gating_on_idle = True
+        cpu.pwr_gating_latency = round((args.c6 + args.c6_entry) * 3000)
+        cpu.pwr_gating_exit_latency = f'{args.c6_exit}us'
 
 if args.fg_dvfs:
     # Step 8 (W5, W6): one clock domain per core with the two WaFFLe points, and
@@ -506,7 +521,8 @@ else:
             caches = ([c.Icache for c in ruby.l1_controllers] + [c.Dcache for c in ruby.l1_controllers] +
                       [c.cache for c in ruby.l2_controllers] + [c.L2cache for c in ruby.l3_controllers])
             return PowerTrace(output / 'power.txt.gz', [c.get_simobject() for c in processor.get_cores()],
-                              caches, board.memory.mem_ctrl, ruby.network.routers)
+                              caches, board.memory.mem_ctrl, ruby.network.routers,
+                              gate=args.c6 is not None)
         trace = None
         steps = args.interval // args.trace
         (output / 'trace.json').write_text(json.dumps({'trace_cycles': args.trace,
@@ -526,6 +542,18 @@ else:
         def bank_states_now():
             bpc = hierarchy.ruby_system.bank_power
             return [bpc.bankState(b) for b in range(CORES)]
+        c6_log = {'threshold_us': args.c6, 'entry_us': args.c6_entry, 'exit_us': args.c6_exit, 'off': [], 'entries': []}
+
+        def c6_record():
+            """Power-off share of the record and entries into OFF per core. Two OFF periods of a core are
+            at least threshold + entry apart (> 2 records), so an entry is an OFF share after none."""
+            rec, ticks = trace.records[-1], args.trace * CYCLE_TICKS
+            off = [min(float(rec.get(f'board.processor.cores{c}.core.power_state.pwrStateResidencyTicks::OFF', 0)) / ticks, 1.0)
+                   for c in range(CORES)]
+            last = c6_log['off'][-1] if c6_log['off'] else [0.0] * CORES
+            c6_log['off'].append(off)
+            c6_log['entries'].append([int(o > 0 and p == 0) for o, p in zip(off, last)])
+
         if args.gdvfs is not None:
             from problem2.p2_energy import PARTS
             from problem2.p2_thermal import Stepper, record_inputs
@@ -545,7 +573,8 @@ else:
                 stats, routers, seconds = record_inputs(output, thermal / 'inputs' / f'dump{k}', record, seen)
                 stepper = stepper or Stepper(thermal, energy, args.thermal_start, seconds)
                 bank_on = [s != 2 for s in bank_start]
-                temps = stepper.step(stats, routers, bank_on, levels)
+                gate = (c6_log['off'][-1], c6_log['entries'][-1]) if args.c6 is not None else (None, None)
+                temps = stepper.step(stats, routers, bank_on, levels, gated=gate[0], entries=gate[1])
                 # A core's temperature is that of its hottest part.
                 core_c = [max(temps[f'core{i}_{u}'] for u in PARTS) - 273.15 for i in range(CORES)]
                 gdvfs_log['levels'].append(levels)
@@ -627,6 +656,8 @@ else:
                     ended = True
                     break
                 bank_log.append(bank_start)
+                if args.c6 is not None:
+                    c6_record()
                 if args.gdvfs is not None:
                     gdvfs_step()
                 if args.ways or args.fg_dvfs:
@@ -637,6 +668,8 @@ else:
                     ended = True        # this record stops at the end marker
                     break
             record('interval_end', simulator.get_last_exit_event_cause())
+            if args.c6 is not None:
+                (output / 'c6.json').write_text(json.dumps(c6_log) + '\n')
             if args.ways or args.fg_dvfs:
                 (output / 'waffle.json').write_text(json.dumps(waffle_log) + '\n')
             if args.policy and not ended:

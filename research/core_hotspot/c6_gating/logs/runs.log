@@ -1,0 +1,585 @@
+2026-12-10T14:31:20+09:00 bodytrack base corr 0.14 base  :: CONVERGED 6 40.78 s 92676 KB 
+2026-12-10T14:32:07+09:00 bodytrack base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 47.19 s 99928 KB 
+2026-12-10T14:32:07+09:00 bodytrack base corr 0.14 causal100 gate=causal100 :: CONVERGED 4 47.24 s 100708 KB 
+2026-12-10T14:33:23+09:00 freqmine base stock 0.14 base  :: CONVERGED 8 67.29 s 77508 KB 
+2026-12-10T14:33:31+09:00 bodytrack base stock 0.14 base  :: CONVERGED 7 75.00 s 93112 KB 
+2026-12-10T14:33:43+09:00 swaptions base corr 0.14 base  :: CONVERGED 7 87.18 s 102480 KB 
+2026-12-10T14:33:44+09:00 swaptions base stock 0.14 base  :: CONVERGED 7 88.05 s 101912 KB 
+2026-12-10T14:33:46+09:00 fluidanimate base corr 0.14 base  :: CONVERGED 5 90.74 s 127304 KB 
+2026-12-10T14:33:47+09:00 streamcluster base corr 0.14 base  :: CONVERGED 7 91.46 s 106204 KB 
+2026-12-10T14:33:57+09:00 streamcluster base stock 0.14 base  :: CONVERGED 8 101.71 s 106012 KB 
+2026-12-10T14:33:59+09:00 fluidanimate base stock 0.14 base  :: CONVERGED 6 103.78 s 129160 KB 
+2026-12-10T14:34:01+09:00 dedup base stock 0.14 base  :: CONVERGED 5 105.21 s 146044 KB 
+2026-12-10T14:34:01+09:00 dedup base corr 0.14 base  :: CONVERGED 5 105.35 s 146676 KB 
+2026-12-10T14:34:19+09:00 blackscholes base corr 0.14 base  :: CONVERGED 7 123.29 s 133576 KB 
+2026-12-10T14:34:20+09:00 blackscholes base stock 0.14 base  :: CONVERGED 7 124.45 s 133708 KB 
+2026-12-10T14:34:23+09:00 freqmine base corr 0.14 base  :: CONVERGED 7 59.99 s 77224 KB 
+2026-12-10T14:34:56+09:00 freqmine base stock 0.10 base  :: CONVERGED 6 54.91 s 76576 KB 
+2026-12-10T14:35:00+09:00 bodytrack base stock 0.10 base  :: CONVERGED 5 60.17 s 90136 KB 
+2026-12-10T14:35:08+09:00 streamcluster base stock 0.10 base  :: CONVERGED 6 81.02 s 105708 KB 
+2026-12-10T14:35:13+09:00 fluidanimate base stock 0.10 base  :: CONVERGED 5 89.42 s 127608 KB 
+2026-12-10T14:35:17+09:00 swaptions base stock 0.10 base  :: CONVERGED 6 79.95 s 101772 KB 
+2026-12-10T14:35:19+09:00 blackscholes base stock 0.10 base  :: CONVERGED 5 92.21 s 130960 KB 
+2026-12-10T14:35:30+09:00 dedup base stock 0.10 base  :: CONVERGED 5 107.32 s 146072 KB 
+2026-12-10T14:35:56+09:00 fluidanimate base corr 0.10 base  :: CONVERGED 5 95.63 s 127720 KB 
+2026-12-10T14:35:59+09:00 blackscholes base corr 0.10 base  :: CONVERGED 5 96.29 s 130928 KB 
+2026-12-10T14:36:08+09:00 swaptions base corr 0.10 base  :: CONVERGED 5 68.24 s 98788 KB 
+2026-12-10T14:36:08+09:00 bodytrack base corr 0.10 base  :: CONVERGED 5 59.80 s 90408 KB 
+2026-12-10T14:36:09+09:00 dedup base corr 0.10 base  :: CONVERGED 5 110.11 s 147216 KB 
+2026-12-10T14:36:09+09:00 freqmine base corr 0.10 base  :: CONVERGED 6 56.08 s 76116 KB 
+2026-12-10T14:36:18+09:00 streamcluster base corr 0.10 base  :: CONVERGED 6 82.48 s 105648 KB 
+2026-12-10T14:37:23+09:00 fluidanimate base stock 0.15 base  :: CONVERGED 6 112.36 s 129352 KB 
+2026-12-10T14:37:31+09:00 dedup base stock 0.15 base  :: CONVERGED 6 132.61 s 146372 KB 
+2026-12-10T14:37:34+09:00 bodytrack base stock 0.15 base  :: CONVERGED 7 86.27 s 93300 KB 
+2026-12-10T14:38:01+09:00 canneal base corr 0.14 base  :: CONVERGED 5 345.77 s 424448 KB 
+2026-12-10T14:38:02+09:00 canneal base stock 0.14 base  :: CONVERGED 5 346.57 s 423872 KB 
+2026-12-10T14:38:04+09:00 streamcluster base stock 0.15 base  :: CONVERGED 9 124.47 s 107452 KB 
+2026-12-10T14:38:06+09:00 blackscholes base stock 0.15 base  :: CONVERGED 7 130.07 s 132820 KB 
+2026-12-10T14:38:11+09:00 dedup base corr 0.15 base  :: CONVERGED 5 113.01 s 146440 KB 
+2026-12-10T14:38:31+09:00 freqmine base stock 0.15 base  :: NOT CONVERGED 17 141.63 s 79684 KB 
+2026-12-10T14:38:57+09:00 freqmine base corr 0.15 base  :: CONVERGED 7 53.07 s 77484 KB 
+2026-12-10T14:38:58+09:00 fluidanimate base corr 0.15 base  :: CONVERGED 6 95.26 s 128092 KB 
+2026-12-10T14:38:58+09:00 streamcluster base corr 0.15 base  :: CONVERGED 7 83.69 s 105808 KB 
+2026-12-10T14:39:04+09:00 canneal base stock 0.10 base  :: CONVERGED 5 333.20 s 424652 KB 
+2026-12-10T14:39:06+09:00 bodytrack base corr 0.15 base  :: CONVERGED 7 63.49 s 92176 KB 
+2026-12-10T14:39:12+09:00 swaptions base corr 0.15 base  :: CONVERGED 7 70.48 s 102436 KB 
+2026-12-10T14:39:16+09:00 blackscholes base corr 0.15 base  :: CONVERGED 7 104.69 s 133824 KB 
+2026-12-10T14:39:22+09:00 canneal base corr 0.10 base  :: CONVERGED 5 321.22 s 424776 KB 
+2026-12-10T14:39:29+09:00 swaptions base stock 0.15 base  :: NOT CONVERGED 19 201.25 s 105048 KB 
+2026-12-10T14:40:07+09:00 canneal base stock 0.15 base  :: CONVERGED 5 290.09 s 424676 KB 
+2026-12-10T14:40:36+09:00 canneal base corr 0.15 base  :: CONVERGED 5 266.27 s 424564 KB 
+DONE base 2026-12-10T14:40:36+09:00
+2026-12-10T14:42:11+09:00 bodytrack waffle stock 0.14 base  :: CONVERGED 6 95.88 s 100876 KB 
+2026-12-10T14:42:15+09:00 freqmine waffle stock 0.14 base  :: CONVERGED 7 99.78 s 86932 KB 
+2026-12-10T14:42:40+09:00 swaptions waffle corr 0.14 base  :: CONVERGED 7 124.86 s 112080 KB 
+2026-12-10T14:42:50+09:00 swaptions waffle stock 0.14 base  :: CONVERGED 6 134.55 s 115032 KB 
+2026-12-10T14:42:52+09:00 fluidanimate waffle corr 0.14 base  :: CONVERGED 5 136.04 s 144820 KB 
+2026-12-10T14:42:53+09:00 fluidanimate waffle stock 0.14 base  :: CONVERGED 5 137.07 s 144624 KB 
+2026-12-10T14:42:56+09:00 streamcluster waffle corr 0.14 base  :: CONVERGED 6 140.79 s 125872 KB 
+2026-12-10T14:43:01+09:00 dedup waffle corr 0.14 base  :: CONVERGED 5 145.03 s 151372 KB 
+2026-12-10T14:43:01+09:00 dedup waffle stock 0.14 base  :: CONVERGED 5 145.29 s 151292 KB 
+2026-12-10T14:43:02+09:00 blackscholes waffle corr 0.14 base  :: CONVERGED 6 146.45 s 144072 KB 
+2026-12-10T14:43:20+09:00 blackscholes waffle stock 0.14 base  :: CONVERGED 7 164.08 s 143472 KB 
+2026-12-10T14:43:20+09:00 streamcluster waffle stock 0.14 base  :: CONVERGED 7 164.32 s 127896 KB 
+2026-12-10T14:43:37+09:00 bodytrack waffle corr 0.14 base  :: CONVERGED 5 85.42 s 100732 KB 
+2026-12-10T14:43:38+09:00 freqmine waffle corr 0.14 base  :: CONVERGED 7 82.18 s 84624 KB 
+2026-12-10T14:44:18+09:00 freqmine waffle stock 0.10 base  :: CONVERGED 6 75.56 s 84660 KB 
+2026-12-10T14:44:27+09:00 bodytrack waffle stock 0.10 base  :: CONVERGED 5 85.94 s 100628 KB 
+2026-12-10T14:44:51+09:00 swaptions waffle stock 0.10 base  :: CONVERGED 6 110.90 s 111976 KB 
+2026-12-10T14:45:00+09:00 streamcluster waffle stock 0.10 base  :: CONVERGED 5 123.67 s 128104 KB 
+2026-12-10T14:45:05+09:00 blackscholes waffle stock 0.10 base  :: CONVERGED 5 132.10 s 142568 KB 
+2026-12-10T14:45:08+09:00 fluidanimate waffle stock 0.10 base  :: CONVERGED 5 136.02 s 145900 KB 
+2026-12-10T14:45:10+09:00 dedup waffle stock 0.10 base  :: CONVERGED 5 140.21 s 152948 KB 
+2026-12-10T14:45:46+09:00 dedup waffle corr 0.10 base  :: CONVERGED 5 145.68 s 151656 KB 
+2026-12-10T14:45:51+09:00 blackscholes waffle corr 0.10 base  :: CONVERGED 5 133.35 s 142552 KB 
+2026-12-10T14:45:52+09:00 fluidanimate waffle corr 0.10 base  :: CONVERGED 5 135.24 s 144776 KB 
+2026-12-10T14:46:08+09:00 swaptions waffle corr 0.10 base  :: CONVERGED 5 100.71 s 111880 KB 
+2026-12-10T14:46:11+09:00 streamcluster waffle corr 0.10 base  :: CONVERGED 5 113.44 s 124980 KB 
+2026-12-10T14:46:16+09:00 freqmine waffle corr 0.10 base  :: CONVERGED 6 76.06 s 84260 KB 
+2026-12-10T14:46:16+09:00 bodytrack waffle corr 0.10 base  :: CONVERGED 5 84.76 s 100536 KB 
+2026-12-10T14:47:35+09:00 dedup waffle stock 0.15 base  :: CONVERGED 5 147.21 s 151820 KB 
+2026-12-10T14:47:44+09:00 fluidanimate waffle stock 0.15 base  :: CONVERGED 6 153.23 s 144888 KB 
+2026-12-10T14:47:46+09:00 canneal waffle corr 0.14 base  :: CONVERGED 5 430.93 s 515244 KB 
+2026-12-10T14:47:47+09:00 canneal waffle stock 0.14 base  :: CONVERGED 5 431.71 s 515468 KB 
+2026-12-10T14:48:08+09:00 bodytrack waffle stock 0.15 base  :: CONVERGED 7 120.37 s 104160 KB 
+2026-12-10T14:48:47+09:00 dedup waffle corr 0.15 base  :: CONVERGED 5 150.63 s 152056 KB 
+2026-12-10T14:48:47+09:00 blackscholes waffle stock 0.15 base  :: CONVERGED 7 181.75 s 144568 KB 
+2026-12-10T14:48:51+09:00 canneal waffle stock 0.10 base  :: CONVERGED 4 370.51 s 515784 KB 
+2026-12-10T14:48:52+09:00 streamcluster waffle stock 0.15 base  :: CONVERGED 7 181.15 s 128000 KB 
+2026-12-10T14:49:24+09:00 canneal waffle corr 0.10 base  :: CONVERGED 4 364.08 s 515696 KB 
+2026-12-10T14:49:36+09:00 bodytrack waffle corr 0.15 base  :: CONVERGED 6 88.17 s 100924 KB 
+2026-12-10T14:49:39+09:00 swaptions waffle corr 0.15 base  :: CONVERGED 7 111.43 s 111936 KB 
+2026-12-10T14:49:41+09:00 fluidanimate waffle corr 0.15 base  :: CONVERGED 5 125.69 s 145100 KB 
+2026-12-10T14:49:52+09:00 freqmine waffle corr 0.15 base  :: CONVERGED 7 65.40 s 84344 KB 
+2026-12-10T14:49:58+09:00 streamcluster waffle corr 0.15 base  :: CONVERGED 7 131.76 s 128068 KB 
+2026-12-10T14:49:59+09:00 freqmine waffle stock 0.15 base  :: NOT CONVERGED 31 228.38 s 83312 KB 
+2026-12-10T14:50:04+09:00 blackscholes waffle corr 0.15 base  :: CONVERGED 7 140.53 s 142520 KB 
+2026-12-10T14:51:10+09:00 canneal waffle stock 0.15 base  :: CONVERGED 5 364.82 s 515800 KB 
+2026-12-10T14:51:49+09:00 canneal waffle corr 0.15 base  :: CONVERGED 5 332.98 s 515448 KB 
+2026-12-10T14:51:53+09:00 swaptions waffle stock 0.15 base  :: NOT CONVERGED 40 360.64 s 111176 KB 
+DONE waffle0 2026-12-10T14:51:53+09:00
+2026-12-10T14:53:16+09:00 dedup base stock 0.14 causal100 gate=causal100 :: CONVERGED 3 83.67 s 153312 KB 
+2026-12-10T14:53:18+09:00 dedup base stock 0.14 causal50 gate=causal50 :: CONVERGED 3 84.80 s 153244 KB 
+2026-12-10T14:55:03+09:00 dedup base stock 0.14 causal400 gate=causal400 :: CONVERGED 3 104.93 s 153392 KB 
+2026-12-10T14:55:04+09:00 dedup base stock 0.14 causal200 gate=causal200 :: CONVERGED 3 107.13 s 153692 KB 
+2026-12-10T14:56:08+09:00 canneal base stock 0.14 causal200 gate=causal200 :: CONVERGED 3 255.00 s 446940 KB 
+2026-12-10T14:56:09+09:00 canneal base stock 0.14 causal50 gate=causal50 :: CONVERGED 3 255.77 s 443876 KB 
+2026-12-10T14:56:10+09:00 canneal base stock 0.14 causal100 gate=causal100 :: CONVERGED 3 257.15 s 446668 KB 
+2026-12-10T14:56:11+09:00 canneal base stock 0.14 oracle400 gate=oracle400 :: CONVERGED 3 258.26 s 446576 KB 
+2026-12-10T14:56:11+09:00 canneal base stock 0.14 causal400 gate=causal400 :: CONVERGED 3 258.37 s 447060 KB 
+2026-12-10T14:56:12+09:00 canneal base stock 0.14 c1 gate=none --c1 :: CONVERGED 3 258.79 s 441592 KB 
+2026-12-10T14:56:14+09:00 canneal base stock 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 261.54 s 443588 KB 
+2026-12-10T14:56:16+09:00 canneal base stock 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 263.63 s 443936 KB 
+2026-12-10T14:56:44+09:00 dedup base stock 0.14 c1 gate=none --c1 :: CONVERGED 3 100.10 s 152608 KB 
+2026-12-10T14:56:56+09:00 canneal waffle stock 0.14 causal100 gate=causal100 :: CONVERGED 3 302.71 s 541168 KB 
+2026-12-10T14:56:59+09:00 canneal waffle stock 0.14 causal400 gate=causal400 :: CONVERGED 3 306.67 s 541100 KB 
+2026-12-10T14:57:02+09:00 canneal waffle stock 0.14 causal200 gate=causal200 :: CONVERGED 3 308.70 s 540892 KB 
+2026-12-10T14:57:02+09:00 canneal waffle stock 0.14 causal50 gate=causal50 :: CONVERGED 3 308.79 s 541120 KB 
+2026-12-10T14:57:12+09:00 dedup base stock 0.14 oracle400 gate=oracle400 :: CONVERGED 4 129.67 s 154392 KB 
+2026-12-10T14:58:03+09:00 dedup waffle stock 0.14 causal50 gate=causal50 :: CONVERGED 3 112.79 s 158200 KB 
+2026-12-10T14:58:04+09:00 dedup waffle stock 0.14 causal400 gate=causal400 :: CONVERGED 3 112.06 s 158012 KB 
+2026-12-10T14:58:04+09:00 dedup waffle stock 0.14 causal200 gate=causal200 :: CONVERGED 3 112.86 s 158996 KB 
+2026-12-10T14:58:05+09:00 dedup waffle stock 0.14 causal100 gate=causal100 :: CONVERGED 3 113.87 s 158264 KB 
+2026-12-10T14:58:07+09:00 dedup base stock 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 118.17 s 154892 KB 
+2026-12-10T14:58:12+09:00 fluidanimate base stock 0.14 causal50 gate=causal50 :: CONVERGED 4 118.12 s 140696 KB 
+2026-12-10T14:58:15+09:00 fluidanimate base stock 0.14 causal100 gate=causal100 :: CONVERGED 4 118.94 s 140440 KB 
+2026-12-10T14:58:18+09:00 dedup base stock 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 130.26 s 154756 KB 
+2026-12-10T14:58:39+09:00 fluidanimate base stock 0.14 causal400 gate=causal400 :: CONVERGED 4 103.27 s 140860 KB 
+2026-12-10T14:58:41+09:00 fluidanimate base stock 0.14 causal200 gate=causal200 :: CONVERGED 4 116.81 s 140944 KB 
+2026-12-10T14:58:47+09:00 fluidanimate base stock 0.14 c1 gate=none --c1 :: CONVERGED 4 104.99 s 140048 KB 
+2026-12-10T14:58:57+09:00 fluidanimate base stock 0.14 oracle400 gate=oracle400 :: CONVERGED 4 117.81 s 139884 KB 
+2026-12-10T14:59:00+09:00 fluidanimate base stock 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 117.93 s 140652 KB 
+2026-12-10T14:59:08+09:00 fluidanimate base stock 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 115.96 s 140812 KB 
+2026-12-10T15:00:05+09:00 fluidanimate waffle stock 0.14 causal50 gate=causal50 :: CONVERGED 4 121.91 s 152388 KB 
+2026-12-10T15:00:05+09:00 fluidanimate waffle stock 0.14 causal200 gate=causal200 :: CONVERGED 4 120.75 s 151436 KB 
+2026-12-10T15:00:05+09:00 fluidanimate waffle stock 0.14 causal100 gate=causal100 :: CONVERGED 4 121.64 s 152348 KB 
+2026-12-10T15:00:05+09:00 fluidanimate waffle stock 0.14 causal400 gate=causal400 :: CONVERGED 4 120.47 s 151356 KB 
+2026-12-10T15:00:15+09:00 blackscholes base stock 0.14 causal200 gate=causal200 :: CONVERGED 4 119.35 s 143136 KB 
+2026-12-10T15:00:17+09:00 blackscholes base stock 0.14 causal400 gate=causal400 :: CONVERGED 4 118.45 s 143060 KB 
+2026-12-10T15:00:20+09:00 blackscholes base stock 0.14 causal50 gate=causal50 :: CONVERGED 5 132.95 s 142224 KB 
+2026-12-10T15:00:25+09:00 blackscholes base stock 0.14 causal100 gate=causal100 :: CONVERGED 5 132.76 s 143280 KB 
+2026-12-10T15:00:38+09:00 blackscholes base stock 0.14 c1 gate=none --c1 :: CONVERGED 4 117.89 s 141724 KB 
+2026-12-10T15:00:53+09:00 blackscholes base stock 0.14 oracle400 gate=oracle400 :: CONVERGED 5 133.78 s 144492 KB 
+2026-12-10T15:01:01+09:00 blackscholes waffle stock 0.14 causal50 gate=causal50 :: CONVERGED 4 121.17 s 149840 KB 
+2026-12-10T15:01:02+09:00 blackscholes base stock 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 5 135.55 s 143780 KB 
+2026-12-10T15:01:09+09:00 blackscholes waffle stock 0.14 causal100 gate=causal100 :: CONVERGED 4 120.72 s 150168 KB 
+2026-12-10T15:01:14+09:00 blackscholes base stock 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 5 137.12 s 143448 KB 
+2026-12-10T15:02:00+09:00 swaptions base stock 0.14 causal100 gate=causal100 :: CONVERGED 6 114.14 s 112340 KB 
+2026-12-10T15:02:06+09:00 blackscholes waffle stock 0.14 causal200 gate=causal200 :: CONVERGED 4 121.01 s 150208 KB 
+2026-12-10T15:02:07+09:00 blackscholes waffle stock 0.14 causal400 gate=causal400 :: CONVERGED 4 122.48 s 150076 KB 
+2026-12-10T15:02:09+09:00 swaptions base stock 0.14 causal50 gate=causal50 :: CONVERGED 7 123.33 s 112112 KB 
+2026-12-10T15:02:10+09:00 swaptions base stock 0.14 causal200 gate=causal200 :: CONVERGED 6 115.50 s 112236 KB 
+2026-12-10T15:02:10+09:00 swaptions base stock 0.14 causal400 gate=causal400 :: CONVERGED 6 113.82 s 112232 KB 
+2026-12-10T15:02:11+09:00 swaptions base stock 0.14 c1 gate=none --c1 :: CONVERGED 5 105.55 s 111804 KB 
+2026-12-10T15:02:24+09:00 swaptions base stock 0.14 oracle400 gate=oracle400 :: CONVERGED 7 124.27 s 112284 KB 
+2026-12-10T15:02:48+09:00 swaptions base stock 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 7 129.52 s 112284 KB 
+2026-12-10T15:03:01+09:00 swaptions base stock 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 7 128.04 s 112264 KB 
+2026-12-10T15:03:22+09:00 swaptions waffle stock 0.14 causal50 gate=causal50 :: CONVERGED 6 141.30 s 120428 KB 
+2026-12-10T15:03:25+09:00 swaptions waffle stock 0.14 causal400 gate=causal400 :: CONVERGED 5 130.09 s 120112 KB 
+2026-12-10T15:03:26+09:00 swaptions waffle stock 0.14 causal100 gate=causal100 :: CONVERGED 6 144.01 s 119836 KB 
+2026-12-10T15:03:30+09:00 swaptions waffle stock 0.14 causal200 gate=causal200 :: CONVERGED 6 140.82 s 120088 KB 
+2026-12-10T15:03:33+09:00 bodytrack base stock 0.14 causal50 gate=causal50 :: CONVERGED 5 93.00 s 100864 KB 
+2026-12-10T15:03:38+09:00 bodytrack base stock 0.14 causal100 gate=causal100 :: CONVERGED 5 92.14 s 100728 KB 
+2026-12-10T15:03:40+09:00 bodytrack base stock 0.14 causal200 gate=causal200 :: CONVERGED 5 92.95 s 100868 KB 
+2026-12-10T15:03:42+09:00 bodytrack base stock 0.14 causal400 gate=causal400 :: CONVERGED 5 93.22 s 100820 KB 
+2026-12-10T15:03:43+09:00 bodytrack base stock 0.14 c1 gate=none --c1 :: CONVERGED 5 92.93 s 100512 KB 
+2026-12-10T15:03:44+09:00 bodytrack base stock 0.14 oracle400 gate=oracle400 :: CONVERGED 5 94.12 s 100852 KB 
+2026-12-10T15:03:45+09:00 bodytrack base stock 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 5 93.76 s 101028 KB 
+2026-12-10T15:03:54+09:00 bodytrack base stock 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 5 90.42 s 100772 KB 
+2026-12-10T15:04:05+09:00 bodytrack waffle stock 0.14 causal50 gate=causal50 :: CONVERGED 4 77.36 s 105196 KB 
+2026-12-10T15:04:17+09:00 bodytrack waffle stock 0.14 causal100 gate=causal100 :: CONVERGED 4 75.83 s 105400 KB 
+2026-12-10T15:04:20+09:00 streamcluster base stock 0.14 c1 gate=none --c1 :: CONVERGED 2 53.74 s 115628 KB 
+2026-12-10T15:04:34+09:00 bodytrack waffle stock 0.14 causal200 gate=causal200 :: CONVERGED 4 72.36 s 105140 KB 
+2026-12-10T15:04:35+09:00 bodytrack waffle stock 0.14 causal400 gate=causal400 :: CONVERGED 4 70.78 s 105348 KB 
+2026-12-10T15:04:55+09:00 bodytrack base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 70.40 s 100444 KB 
+2026-12-10T15:05:09+09:00 freqmine base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 7 83.88 s 86000 KB 
+2026-12-10T15:05:21+09:00 fluidanimate base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 103.53 s 139144 KB 
+2026-12-10T15:05:28+09:00 dedup base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 115.41 s 153316 KB 
+2026-12-10T15:05:36+09:00 streamcluster base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 6 114.37 s 118288 KB 
+2026-12-10T15:05:40+09:00 blackscholes base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 5 119.25 s 141516 KB 
+2026-12-10T15:05:43+09:00 swaptions base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 7 119.17 s 113276 KB 
+2026-12-10T15:07:20+09:00 dedup base corr 0.14 causal50 gate=causal50 :: CONVERGED 3 97.94 s 153452 KB 
+2026-12-10T15:07:55+09:00 canneal base corr 0.14 causal50 gate=causal50 :: CONVERGED 3 240.81 s 443952 KB 
+2026-12-10T15:08:10+09:00 canneal base corr 0.14 causal100 gate=causal100 :: CONVERGED 3 244.87 s 443940 KB 
+2026-12-10T15:08:18+09:00 canneal base corr 0.14 causal200 gate=causal200 :: CONVERGED 3 241.29 s 443984 KB 
+2026-12-10T15:08:21+09:00 canneal base stock 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 290.94 s 443692 KB 
+2026-12-10T15:08:23+09:00 canneal base corr 0.14 causal400 gate=causal400 :: CONVERGED 3 242.70 s 447044 KB 
+2026-12-10T15:08:39+09:00 canneal base corr 0.14 oracle400 gate=oracle400 :: CONVERGED 3 244.75 s 446016 KB 
+2026-12-10T15:08:45+09:00 canneal base corr 0.14 c1 gate=none --c1 :: CONVERGED 3 249.29 s 441920 KB 
+2026-12-10T15:08:59+09:00 dedup base corr 0.14 causal100 gate=causal100 :: CONVERGED 3 98.75 s 153432 KB 
+2026-12-10T15:09:03+09:00 canneal base corr 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 248.19 s 447076 KB 
+2026-12-10T15:09:17+09:00 canneal base corr 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 248.60 s 447108 KB 
+2026-12-10T15:09:32+09:00 dedup base corr 0.14 causal200 gate=causal200 :: CONVERGED 3 96.23 s 153948 KB 
+2026-12-10T15:09:49+09:00 dedup base corr 0.14 causal400 gate=causal400 :: CONVERGED 3 98.45 s 153408 KB 
+2026-12-10T15:09:59+09:00 dedup base corr 0.14 c1 gate=none --c1 :: CONVERGED 3 98.04 s 153252 KB 
+2026-12-10T15:10:15+09:00 dedup base corr 0.14 oracle400 gate=oracle400 :: CONVERGED 4 117.24 s 154968 KB 
+2026-12-10T15:10:18+09:00 dedup base corr 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 115.84 s 154624 KB 
+2026-12-10T15:10:25+09:00 canneal waffle corr 0.14 causal50 gate=causal50 :: CONVERGED 3 303.21 s 541304 KB 
+2026-12-10T15:10:27+09:00 canneal waffle corr 0.14 causal100 gate=causal100 :: CONVERGED 3 299.24 s 541468 KB 
+2026-12-10T15:10:36+09:00 dedup waffle corr 0.14 causal50 gate=causal50 :: CONVERGED 3 111.41 s 159144 KB 
+2026-12-10T15:10:36+09:00 dedup base corr 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 117.08 s 154996 KB 
+2026-12-10T15:10:41+09:00 canneal waffle corr 0.14 causal200 gate=causal200 :: CONVERGED 3 304.70 s 541416 KB 
+2026-12-10T15:10:44+09:00 canneal waffle corr 0.14 causal400 gate=causal400 :: CONVERGED 3 304.72 s 541356 KB 
+2026-12-10T15:10:51+09:00 dedup waffle corr 0.14 causal100 gate=causal100 :: CONVERGED 3 111.32 s 159244 KB 
+2026-12-10T15:10:53+09:00 dedup waffle corr 0.14 causal200 gate=causal200 :: CONVERGED 3 109.66 s 158272 KB 
+2026-12-10T15:11:06+09:00 dedup waffle corr 0.14 causal400 gate=causal400 :: CONVERGED 3 108.67 s 158872 KB 
+2026-12-10T15:11:24+09:00 fluidanimate base corr 0.14 causal50 gate=causal50 :: CONVERGED 4 112.76 s 140936 KB 
+2026-12-10T15:11:28+09:00 fluidanimate base corr 0.14 causal100 gate=causal100 :: CONVERGED 4 98.91 s 139852 KB 
+2026-12-10T15:11:38+09:00 fluidanimate base corr 0.14 causal200 gate=causal200 :: CONVERGED 4 99.21 s 140932 KB 
+2026-12-10T15:11:39+09:00 fluidanimate base corr 0.14 causal400 gate=causal400 :: CONVERGED 3 84.37 s 137184 KB 
+2026-12-10T15:11:49+09:00 fluidanimate base corr 0.14 c1 gate=none --c1 :: CONVERGED 3 84.53 s 136592 KB 
+2026-12-10T15:12:13+09:00 fluidanimate base corr 0.14 oracle400 gate=oracle400 :: CONVERGED 4 114.79 s 140920 KB 
+2026-12-10T15:12:23+09:00 fluidanimate base corr 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 115.80 s 140872 KB 
+2026-12-10T15:12:30+09:00 fluidanimate base corr 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 114.15 s 141708 KB 
+2026-12-10T15:12:36+09:00 fluidanimate waffle corr 0.14 causal400 gate=causal400 :: CONVERGED 3 105.49 s 151616 KB 
+2026-12-10T15:12:38+09:00 fluidanimate waffle corr 0.14 causal50 gate=causal50 :: CONVERGED 4 121.73 s 152292 KB 
+2026-12-10T15:12:44+09:00 fluidanimate waffle corr 0.14 causal100 gate=causal100 :: CONVERGED 4 122.62 s 152412 KB 
+2026-12-10T15:12:45+09:00 fluidanimate waffle corr 0.14 causal200 gate=causal200 :: CONVERGED 4 120.97 s 152648 KB 
+2026-12-10T15:12:50+09:00 blackscholes base corr 0.14 causal50 gate=causal50 :: CONVERGED 4 117.39 s 142240 KB 
+2026-12-10T15:13:02+09:00 blackscholes base corr 0.14 causal100 gate=causal100 :: CONVERGED 4 116.12 s 142540 KB 
+2026-12-10T15:13:23+09:00 blackscholes base corr 0.14 causal200 gate=causal200 :: CONVERGED 4 118.96 s 143248 KB 
+2026-12-10T15:13:27+09:00 blackscholes base corr 0.14 causal400 gate=causal400 :: CONVERGED 4 118.86 s 141952 KB 
+2026-12-10T15:13:38+09:00 blackscholes base corr 0.14 oracle400 gate=oracle400 :: CONVERGED 4 119.52 s 143240 KB 
+2026-12-10T15:13:40+09:00 blackscholes base corr 0.14 c1 gate=none --c1 :: CONVERGED 4 120.42 s 142744 KB 
+2026-12-10T15:13:49+09:00 blackscholes base corr 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 119.62 s 143088 KB 
+2026-12-10T15:14:11+09:00 blackscholes base corr 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 117.59 s 143248 KB 
+2026-12-10T15:14:16+09:00 swaptions base corr 0.14 causal50 gate=causal50 :: CONVERGED 4 91.85 s 112232 KB 
+2026-12-10T15:14:16+09:00 swaptions base corr 0.14 causal100 gate=causal100 :: CONVERGED 4 91.19 s 112188 KB 
+2026-12-10T15:14:22+09:00 swaptions base corr 0.14 causal200 gate=causal200 :: CONVERGED 4 91.82 s 112432 KB 
+2026-12-10T15:14:23+09:00 blackscholes waffle corr 0.14 causal50 gate=causal50 :: CONVERGED 4 119.42 s 150084 KB 
+2026-12-10T15:14:24+09:00 blackscholes waffle corr 0.14 causal400 gate=causal400 :: CONVERGED 3 105.59 s 149192 KB 
+2026-12-10T15:14:27+09:00 blackscholes waffle corr 0.14 causal100 gate=causal100 :: CONVERGED 4 116.54 s 149808 KB 
+2026-12-10T15:14:30+09:00 swaptions base corr 0.14 causal400 gate=causal400 :: CONVERGED 4 88.20 s 112304 KB 
+2026-12-10T15:14:33+09:00 blackscholes waffle corr 0.14 causal200 gate=causal200 :: CONVERGED 4 117.21 s 150176 KB 
+2026-12-10T15:14:55+09:00 swaptions base corr 0.14 c1 gate=none --c1 :: CONVERGED 4 88.53 s 111832 KB 
+2026-12-10T15:15:05+09:00 swaptions base corr 0.14 oracle400 gate=oracle400 :: CONVERGED 5 101.86 s 112252 KB 
+2026-12-10T15:15:06+09:00 swaptions base corr 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 88.78 s 112284 KB 
+2026-12-10T15:15:10+09:00 swaptions base corr 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 90.09 s 111276 KB 
+2026-12-10T15:15:19+09:00 swaptions waffle corr 0.14 causal50 gate=causal50 :: CONVERGED 4 89.79 s 116488 KB 
+2026-12-10T15:15:33+09:00 bodytrack base corr 0.14 causal200 gate=causal200 :: CONVERGED 4 70.11 s 100884 KB 
+2026-12-10T15:15:34+09:00 bodytrack base corr 0.14 causal400 gate=causal400 :: CONVERGED 4 70.39 s 100700 KB 
+2026-12-10T15:15:39+09:00 swaptions waffle corr 0.14 causal100 gate=causal100 :: CONVERGED 4 88.47 s 117248 KB 
+2026-12-10T15:15:40+09:00 bodytrack base corr 0.14 causal50 gate=causal50 :: CONVERGED 4 77.56 s 100900 KB 
+2026-12-10T15:15:45+09:00 swaptions waffle corr 0.14 causal400 gate=causal400 :: CONVERGED 4 88.67 s 117132 KB 
+2026-12-10T15:15:46+09:00 bodytrack base corr 0.14 oracle400 gate=oracle400 :: CONVERGED 4 78.88 s 101048 KB 
+2026-12-10T15:15:46+09:00 swaptions waffle corr 0.14 causal200 gate=causal200 :: CONVERGED 4 90.95 s 116184 KB 
+2026-12-10T15:15:49+09:00 bodytrack base corr 0.14 c1 gate=none --c1 :: CONVERGED 4 78.61 s 100508 KB 
+2026-12-10T15:15:51+09:00 bodytrack base corr 0.14 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 77.92 s 100960 KB 
+2026-12-10T15:16:10+09:00 bodytrack base corr 0.14 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 75.26 s 101020 KB 
+2026-12-10T15:16:20+09:00 bodytrack waffle corr 0.14 causal50 gate=causal50 :: CONVERGED 4 74.70 s 105444 KB 
+2026-12-10T15:16:21+09:00 bodytrack waffle corr 0.14 causal100 gate=causal100 :: CONVERGED 4 74.71 s 105384 KB 
+2026-12-10T15:16:22+09:00 bodytrack waffle corr 0.14 causal400 gate=causal400 :: CONVERGED 3 63.37 s 104420 KB 
+2026-12-10T15:16:24+09:00 bodytrack waffle corr 0.14 causal200 gate=causal200 :: CONVERGED 4 73.54 s 105328 KB 
+2026-12-10T15:16:26+09:00 streamcluster base corr 0.14 c1 gate=none --c1 :: CONVERGED 2 53.35 s 115568 KB 
+2026-12-10T15:16:57+09:00 freqmine base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 6 68.41 s 83716 KB 
+2026-12-10T15:17:13+09:00 swaptions base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 5 86.75 s 111052 KB 
+2026-12-10T15:17:16+09:00 streamcluster base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 5 90.27 s 115556 KB 
+2026-12-10T15:17:22+09:00 fluidanimate base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 102.19 s 139072 KB 
+2026-12-10T15:17:29+09:00 blackscholes base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 103.78 s 141308 KB 
+2026-12-10T15:17:34+09:00 dedup base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 114.61 s 152864 KB 
+2026-12-10T15:19:13+09:00 dedup base stock 0.10 causal50 gate=causal50 :: CONVERGED 3 98.78 s 153336 KB 
+2026-12-10T15:19:29+09:00 canneal base corr 0.14 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 3 234.92 s 436824 KB 
+2026-12-10T15:19:32+09:00 canneal base stock 0.10 causal400 gate=causal400 :: CONVERGED 2 190.67 s 440268 KB 
+2026-12-10T15:19:51+09:00 canneal base stock 0.10 causal50 gate=causal50 :: CONVERGED 3 239.92 s 445516 KB 
+2026-12-10T15:20:17+09:00 canneal base stock 0.10 causal100 gate=causal100 :: CONVERGED 3 246.64 s 447064 KB 
+2026-12-10T15:20:27+09:00 canneal base stock 0.10 causal200 gate=causal200 :: CONVERGED 3 246.76 s 446964 KB 
+2026-12-10T15:20:27+09:00 canneal base stock 0.10 oracle400 gate=oracle400 :: CONVERGED 3 245.07 s 446992 KB 
+2026-12-10T15:20:29+09:00 canneal base stock 0.10 c1 gate=none --c1 :: CONVERGED 3 245.43 s 443736 KB 
+2026-12-10T15:20:33+09:00 canneal base stock 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 247.10 s 445956 KB 
+2026-12-10T15:20:57+09:00 dedup base stock 0.10 causal100 gate=causal100 :: CONVERGED 3 104.12 s 153184 KB 
+2026-12-10T15:21:19+09:00 dedup base stock 0.10 causal200 gate=causal200 :: CONVERGED 3 109.85 s 153444 KB 
+2026-12-10T15:21:22+09:00 canneal base stock 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 264.25 s 445864 KB 
+2026-12-10T15:21:22+09:00 dedup base stock 0.10 causal400 gate=causal400 :: CONVERGED 3 110.31 s 153400 KB 
+2026-12-10T15:21:49+09:00 dedup base stock 0.10 oracle400 gate=oracle400 :: CONVERGED 3 117.61 s 154276 KB 
+2026-12-10T15:22:40+09:00 dedup base stock 0.10 c1 gate=none --c1 :: CONVERGED 3 142.78 s 152944 KB 
+2026-12-10T15:23:05+09:00 dedup base stock 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 157.89 s 154412 KB 
+2026-12-10T15:23:05+09:00 dedup base stock 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 158.51 s 154200 KB 
+2026-12-10T15:23:19+09:00 canneal waffle stock 0.10 causal100 gate=causal100 :: CONVERGED 3 363.36 s 541204 KB 
+2026-12-10T15:23:24+09:00 dedup waffle stock 0.10 causal50 gate=causal50 :: CONVERGED 3 174.49 s 159176 KB 
+2026-12-10T15:23:24+09:00 canneal waffle stock 0.10 causal50 gate=causal50 :: CONVERGED 3 370.39 s 541304 KB 
+2026-12-10T15:23:28+09:00 dedup waffle stock 0.10 causal100 gate=causal100 :: CONVERGED 3 175.08 s 158312 KB 
+2026-12-10T15:23:36+09:00 canneal waffle stock 0.10 causal200 gate=causal200 :: CONVERGED 3 373.95 s 541532 KB 
+2026-12-10T15:23:43+09:00 canneal waffle stock 0.10 causal400 gate=causal400 :: CONVERGED 3 374.43 s 541488 KB 
+2026-12-10T15:23:49+09:00 fluidanimate base stock 0.10 causal50 gate=causal50 :: CONVERGED 3 147.58 s 137452 KB 
+2026-12-10T15:23:51+09:00 fluidanimate base stock 0.10 causal100 gate=causal100 :: CONVERGED 3 148.95 s 137528 KB 
+2026-12-10T15:23:59+09:00 dedup waffle stock 0.10 causal200 gate=causal200 :: CONVERGED 3 182.49 s 160072 KB 
+2026-12-10T15:24:18+09:00 fluidanimate base stock 0.10 causal200 gate=causal200 :: CONVERGED 3 149.07 s 137576 KB 
+2026-12-10T15:24:49+09:00 dedup waffle stock 0.10 causal400 gate=causal400 :: CONVERGED 3 209.76 s 157932 KB 
+2026-12-10T15:25:58+09:00 fluidanimate base stock 0.10 causal400 gate=causal400 :: CONVERGED 3 197.95 s 137604 KB 
+2026-12-10T15:26:36+09:00 fluidanimate base stock 0.10 c1 gate=none --c1 :: CONVERGED 3 210.40 s 136580 KB 
+2026-12-10T15:27:39+09:00 fluidanimate base stock 0.10 oracle400 gate=oracle400 :: CONVERGED 3 273.88 s 139296 KB 
+2026-12-10T15:27:49+09:00 fluidanimate base stock 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 265.41 s 139888 KB 
+2026-12-10T15:28:01+09:00 blackscholes base stock 0.10 causal100 gate=causal100 :: CONVERGED 3 249.61 s 138728 KB 
+2026-12-10T15:28:05+09:00 fluidanimate base stock 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 285.47 s 140908 KB 
+2026-12-10T15:28:18+09:00 fluidanimate waffle stock 0.10 causal50 gate=causal50 :: CONVERGED 3 294.79 s 151568 KB 
+2026-12-10T15:28:21+09:00 blackscholes base stock 0.10 causal200 gate=causal200 :: CONVERGED 3 261.58 s 138420 KB 
+2026-12-10T15:28:26+09:00 blackscholes base stock 0.10 causal50 gate=causal50 :: CONVERGED 3 277.09 s 139484 KB 
+2026-12-10T15:28:26+09:00 fluidanimate waffle stock 0.10 causal100 gate=causal100 :: CONVERGED 3 298.14 s 151216 KB 
+2026-12-10T15:28:42+09:00 blackscholes base stock 0.10 causal400 gate=causal400 :: CONVERGED 3 264.25 s 139292 KB 
+2026-12-10T15:28:48+09:00 fluidanimate waffle stock 0.10 causal400 gate=causal400 :: CONVERGED 3 304.52 s 151624 KB 
+2026-12-10T15:29:01+09:00 fluidanimate waffle stock 0.10 causal200 gate=causal200 :: CONVERGED 3 324.87 s 151284 KB 
+2026-12-10T15:29:21+09:00 blackscholes base stock 0.10 oracle400 gate=oracle400 :: CONVERGED 3 272.31 s 138540 KB 
+2026-12-10T15:30:42+09:00 blackscholes base stock 0.10 c1 gate=none --c1 :: CONVERGED 3 283.68 s 138324 KB 
+2026-12-10T15:31:08+09:00 blackscholes base stock 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 272.33 s 138488 KB 
+2026-12-10T15:31:56+09:00 blackscholes base stock 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 257.08 s 139468 KB 
+2026-12-10T15:32:19+09:00 swaptions base stock 0.10 causal50 gate=causal50 :: CONVERGED 3 237.99 s 110680 KB 
+2026-12-10T15:32:20+09:00 swaptions base stock 0.10 causal400 gate=causal400 :: CONVERGED 3 217.29 s 109760 KB 
+2026-12-10T15:32:28+09:00 swaptions base stock 0.10 causal200 gate=causal200 :: CONVERGED 3 241.91 s 110612 KB 
+2026-12-10T15:32:34+09:00 swaptions base stock 0.10 causal100 gate=causal100 :: CONVERGED 3 247.79 s 110480 KB 
+2026-12-10T15:32:48+09:00 swaptions base stock 0.10 c1 gate=none --c1 :: CONVERGED 3 227.45 s 109984 KB 
+2026-12-10T15:32:56+09:00 blackscholes waffle stock 0.10 causal50 gate=causal50 :: CONVERGED 3 306.66 s 149028 KB 
+2026-12-10T15:33:01+09:00 swaptions base stock 0.10 oracle400 gate=oracle400 :: CONVERGED 4 252.84 s 111668 KB 
+2026-12-10T15:33:06+09:00 blackscholes waffle stock 0.10 causal100 gate=causal100 :: CONVERGED 3 305.01 s 148312 KB 
+2026-12-10T15:33:08+09:00 blackscholes waffle stock 0.10 causal400 gate=causal400 :: CONVERGED 3 289.51 s 148548 KB 
+2026-12-10T15:33:10+09:00 blackscholes waffle stock 0.10 causal200 gate=causal200 :: CONVERGED 3 305.29 s 149088 KB 
+2026-12-10T15:33:28+09:00 swaptions base stock 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 246.98 s 111900 KB 
+2026-12-10T15:34:20+09:00 swaptions waffle stock 0.10 causal50 gate=causal50 :: CONVERGED 3 191.68 s 115120 KB 
+2026-12-10T15:34:33+09:00 swaptions base stock 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 230.94 s 111516 KB 
+2026-12-10T15:34:38+09:00 bodytrack base stock 0.10 causal100 gate=causal100 :: CONVERGED 3 124.34 s 99744 KB 
+2026-12-10T15:34:45+09:00 bodytrack base stock 0.10 causal50 gate=causal50 :: CONVERGED 3 136.06 s 99260 KB 
+2026-12-10T15:35:04+09:00 bodytrack base stock 0.10 causal200 gate=causal200 :: CONVERGED 3 135.94 s 100312 KB 
+2026-12-10T15:35:05+09:00 swaptions waffle stock 0.10 causal100 gate=causal100 :: CONVERGED 3 189.09 s 114956 KB 
+2026-12-10T15:35:06+09:00 bodytrack base stock 0.10 causal400 gate=causal400 :: CONVERGED 3 130.59 s 100452 KB 
+2026-12-10T15:35:16+09:00 swaptions waffle stock 0.10 causal200 gate=causal200 :: CONVERGED 3 176.99 s 116188 KB 
+2026-12-10T15:35:22+09:00 swaptions waffle stock 0.10 causal400 gate=causal400 :: CONVERGED 3 182.72 s 114840 KB 
+2026-12-10T15:35:24+09:00 bodytrack base stock 0.10 c1 gate=none --c1 :: CONVERGED 3 138.03 s 99948 KB 
+2026-12-10T15:35:39+09:00 bodytrack base stock 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 150.61 s 100696 KB 
+2026-12-10T15:35:40+09:00 bodytrack base stock 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 150.20 s 99392 KB 
+2026-12-10T15:35:44+09:00 bodytrack base stock 0.10 oracle400 gate=oracle400 :: CONVERGED 4 162.65 s 100344 KB 
+2026-12-10T15:35:55+09:00 bodytrack waffle stock 0.10 causal50 gate=causal50 :: CONVERGED 3 147.24 s 105012 KB 
+2026-12-10T15:36:23+09:00 streamcluster base stock 0.10 c1 gate=none --c1 :: CONVERGED 2 98.23 s 114660 KB 
+2026-12-10T15:36:25+09:00 bodytrack waffle stock 0.10 causal100 gate=causal100 :: CONVERGED 3 125.58 s 104220 KB 
+2026-12-10T15:36:35+09:00 bodytrack waffle stock 0.10 causal200 gate=causal200 :: CONVERGED 3 122.20 s 103752 KB 
+2026-12-10T15:36:40+09:00 bodytrack waffle stock 0.10 causal400 gate=causal400 :: CONVERGED 3 120.97 s 103840 KB 
+2026-12-10T15:37:15+09:00 freqmine base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 94.72 s 82480 KB 
+2026-12-10T15:37:33+09:00 bodytrack base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 114.09 s 99220 KB 
+2026-12-10T15:37:34+09:00 swaptions base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 130.07 s 110608 KB 
+2026-12-10T15:37:43+09:00 streamcluster base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 140.19 s 114668 KB 
+2026-12-10T15:38:01+09:00 fluidanimate base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 174.23 s 138208 KB 
+2026-12-10T15:38:11+09:00 blackscholes base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 175.32 s 141176 KB 
+2026-12-10T15:38:13+09:00 dedup base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 188.20 s 152336 KB 
+2026-12-10T15:40:47+09:00 dedup base corr 0.10 causal50 gate=causal50 :: CONVERGED 3 153.01 s 153252 KB 
+2026-12-10T15:41:26+09:00 canneal base corr 0.10 causal400 gate=causal400 :: CONVERGED 2 300.69 s 438972 KB 
+2026-12-10T15:41:38+09:00 canneal base stock 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 3 394.28 s 438896 KB 
+2026-12-10T15:41:41+09:00 canneal base corr 0.10 c1 gate=none --c1 :: CONVERGED 2 300.98 s 436980 KB 
+2026-12-10T15:42:04+09:00 canneal base corr 0.10 causal50 gate=causal50 :: CONVERGED 3 380.85 s 443008 KB 
+2026-12-10T15:42:23+09:00 canneal base corr 0.10 causal100 gate=causal100 :: CONVERGED 3 387.64 s 445488 KB 
+2026-12-10T15:42:32+09:00 canneal base corr 0.10 causal200 gate=causal200 :: CONVERGED 3 369.36 s 443456 KB 
+2026-12-10T15:43:29+09:00 dedup base corr 0.10 causal100 gate=causal100 :: CONVERGED 3 162.15 s 153244 KB 
+2026-12-10T15:43:30+09:00 canneal base corr 0.10 oracle400 gate=oracle400 :: CONVERGED 3 415.17 s 443868 KB 
+2026-12-10T15:43:58+09:00 canneal base corr 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 402.96 s 446528 KB 
+2026-12-10T15:44:08+09:00 dedup base corr 0.10 causal200 gate=causal200 :: CONVERGED 3 161.90 s 152960 KB 
+2026-12-10T15:44:15+09:00 canneal base corr 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 401.96 s 447028 KB 
+2026-12-10T15:44:21+09:00 dedup base corr 0.10 oracle400 gate=oracle400 :: CONVERGED 3 160.69 s 154048 KB 
+2026-12-10T15:44:24+09:00 dedup base corr 0.10 causal400 gate=causal400 :: CONVERGED 3 165.93 s 153192 KB 
+2026-12-10T15:44:43+09:00 dedup base corr 0.10 c1 gate=none --c1 :: CONVERGED 3 158.28 s 152860 KB 
+2026-12-10T15:45:04+09:00 dedup base corr 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 160.51 s 153948 KB 
+2026-12-10T15:45:23+09:00 dedup base corr 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 170.32 s 153820 KB 
+2026-12-10T15:45:54+09:00 canneal waffle corr 0.10 causal50 gate=causal50 :: CONVERGED 3 499.63 s 541032 KB 
+2026-12-10T15:46:18+09:00 canneal waffle corr 0.10 causal100 gate=causal100 :: CONVERGED 3 515.70 s 541032 KB 
+2026-12-10T15:46:23+09:00 dedup waffle corr 0.10 causal50 gate=causal50 :: CONVERGED 3 173.97 s 158936 KB 
+2026-12-10T15:46:37+09:00 canneal waffle corr 0.10 causal200 gate=causal200 :: CONVERGED 3 516.37 s 541072 KB 
+2026-12-10T15:46:39+09:00 dedup waffle corr 0.10 causal100 gate=causal100 :: CONVERGED 3 188.53 s 158168 KB 
+2026-12-10T15:46:43+09:00 fluidanimate base corr 0.10 causal50 gate=causal50 :: CONVERGED 3 148.05 s 138636 KB 
+2026-12-10T15:46:45+09:00 canneal waffle corr 0.10 causal400 gate=causal400 :: CONVERGED 3 513.47 s 541056 KB 
+2026-12-10T15:46:45+09:00 fluidanimate base corr 0.10 causal100 gate=causal100 :: CONVERGED 3 143.83 s 137672 KB 
+2026-12-10T15:46:48+09:00 fluidanimate base corr 0.10 causal200 gate=causal200 :: CONVERGED 3 143.53 s 138892 KB 
+2026-12-10T15:46:57+09:00 dedup waffle corr 0.10 causal200 gate=causal200 :: CONVERGED 3 178.42 s 158100 KB 
+2026-12-10T15:47:03+09:00 fluidanimate base corr 0.10 causal400 gate=causal400 :: CONVERGED 3 140.46 s 137124 KB 
+2026-12-10T15:47:04+09:00 dedup waffle corr 0.10 causal400 gate=causal400 :: CONVERGED 3 176.21 s 159824 KB 
+2026-12-10T15:47:45+09:00 fluidanimate base corr 0.10 c1 gate=none --c1 :: CONVERGED 3 142.34 s 137156 KB 
+2026-12-10T15:47:51+09:00 fluidanimate base corr 0.10 oracle400 gate=oracle400 :: CONVERGED 3 167.37 s 138880 KB 
+2026-12-10T15:48:40+09:00 fluidanimate base corr 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 165.90 s 139708 KB 
+2026-12-10T15:48:59+09:00 fluidanimate base corr 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 160.78 s 139624 KB 
+2026-12-10T15:49:13+09:00 blackscholes base corr 0.10 causal50 gate=causal50 :: CONVERGED 3 148.16 s 139292 KB 
+2026-12-10T15:49:14+09:00 blackscholes base corr 0.10 causal100 gate=causal100 :: CONVERGED 3 149.32 s 140596 KB 
+2026-12-10T15:49:15+09:00 fluidanimate waffle corr 0.10 causal50 gate=causal50 :: CONVERGED 3 172.42 s 151460 KB 
+2026-12-10T15:49:22+09:00 blackscholes base corr 0.10 causal200 gate=causal200 :: CONVERGED 3 153.93 s 139544 KB 
+2026-12-10T15:49:27+09:00 blackscholes base corr 0.10 causal400 gate=causal400 :: CONVERGED 3 150.01 s 138768 KB 
+2026-12-10T15:49:27+09:00 fluidanimate waffle corr 0.10 causal200 gate=causal200 :: CONVERGED 3 168.46 s 151296 KB 
+2026-12-10T15:49:29+09:00 fluidanimate waffle corr 0.10 causal100 gate=causal100 :: CONVERGED 3 171.96 s 151508 KB 
+2026-12-10T15:49:33+09:00 fluidanimate waffle corr 0.10 causal400 gate=causal400 :: CONVERGED 3 169.61 s 151740 KB 
+2026-12-10T15:49:34+09:00 blackscholes base corr 0.10 c1 gate=none --c1 :: CONVERGED 3 149.33 s 140340 KB 
+2026-12-10T15:49:36+09:00 blackscholes base corr 0.10 oracle400 gate=oracle400 :: CONVERGED 3 152.32 s 139152 KB 
+2026-12-10T15:49:59+09:00 blackscholes base corr 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 134.09 s 139556 KB 
+2026-12-10T15:50:03+09:00 blackscholes base corr 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 131.87 s 139692 KB 
+2026-12-10T15:50:33+09:00 swaptions base corr 0.10 causal50 gate=causal50 :: CONVERGED 3 78.19 s 111276 KB 
+2026-12-10T15:50:40+09:00 swaptions base corr 0.10 causal100 gate=causal100 :: CONVERGED 3 77.68 s 109724 KB 
+2026-12-10T15:50:45+09:00 swaptions base corr 0.10 causal200 gate=causal200 :: CONVERGED 3 77.76 s 110156 KB 
+2026-12-10T15:50:45+09:00 swaptions base corr 0.10 causal400 gate=causal400 :: CONVERGED 3 77.99 s 110312 KB 
+2026-12-10T15:50:45+09:00 swaptions base corr 0.10 oracle400 gate=oracle400 :: CONVERGED 3 76.16 s 109476 KB 
+2026-12-10T15:50:47+09:00 swaptions base corr 0.10 c1 gate=none --c1 :: CONVERGED 3 74.86 s 109764 KB 
+2026-12-10T15:50:49+09:00 swaptions base corr 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 75.05 s 110232 KB 
+2026-12-10T15:50:49+09:00 blackscholes waffle corr 0.10 causal50 gate=causal50 :: CONVERGED 3 129.67 s 148708 KB 
+2026-12-10T15:50:51+09:00 swaptions base corr 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 75.00 s 110060 KB 
+2026-12-10T15:51:01+09:00 blackscholes waffle corr 0.10 causal100 gate=causal100 :: CONVERGED 3 121.98 s 149200 KB 
+2026-12-10T15:51:09+09:00 blackscholes waffle corr 0.10 causal200 gate=causal200 :: CONVERGED 3 115.66 s 149172 KB 
+2026-12-10T15:51:13+09:00 blackscholes waffle corr 0.10 causal400 gate=causal400 :: CONVERGED 3 118.65 s 149336 KB 
+2026-12-10T15:51:27+09:00 swaptions waffle corr 0.10 causal50 gate=causal50 :: CONVERGED 3 88.07 s 116260 KB 
+2026-12-10T15:51:32+09:00 swaptions waffle corr 0.10 causal100 gate=causal100 :: CONVERGED 3 88.78 s 117272 KB 
+2026-12-10T15:51:51+09:00 bodytrack base corr 0.10 causal200 gate=causal200 :: CONVERGED 3 65.54 s 100884 KB 
+2026-12-10T15:51:51+09:00 bodytrack base corr 0.10 causal50 gate=causal50 :: CONVERGED 3 66.83 s 99812 KB 
+2026-12-10T15:51:52+09:00 bodytrack base corr 0.10 causal100 gate=causal100 :: CONVERGED 3 66.39 s 99820 KB 
+2026-12-10T15:51:54+09:00 bodytrack base corr 0.10 causal400 gate=causal400 :: CONVERGED 3 66.87 s 100856 KB 
+2026-12-10T15:51:55+09:00 bodytrack base corr 0.10 oracle400 gate=oracle400 :: CONVERGED 3 66.32 s 99876 KB 
+2026-12-10T15:51:56+09:00 bodytrack base corr 0.10 c1 gate=none --c1 :: CONVERGED 3 66.47 s 100704 KB 
+2026-12-10T15:51:57+09:00 bodytrack base corr 0.10 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 66.79 s 100808 KB 
+2026-12-10T15:52:00+09:00 swaptions waffle corr 0.10 causal200 gate=causal200 :: CONVERGED 3 86.31 s 116132 KB 
+2026-12-10T15:52:04+09:00 swaptions waffle corr 0.10 causal400 gate=causal400 :: CONVERGED 3 84.22 s 117176 KB 
+2026-12-10T15:52:06+09:00 bodytrack base corr 0.10 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 64.86 s 99788 KB 
+2026-12-10T15:52:23+09:00 bodytrack waffle corr 0.10 causal50 gate=causal50 :: CONVERGED 3 73.84 s 104052 KB 
+2026-12-10T15:52:27+09:00 bodytrack waffle corr 0.10 causal100 gate=causal100 :: CONVERGED 3 74.08 s 105308 KB 
+2026-12-10T15:52:37+09:00 bodytrack waffle corr 0.10 causal200 gate=causal200 :: CONVERGED 3 70.09 s 104420 KB 
+2026-12-10T15:52:41+09:00 bodytrack waffle corr 0.10 causal400 gate=causal400 :: CONVERGED 3 68.90 s 105248 KB 
+2026-12-10T15:52:49+09:00 streamcluster base corr 0.10 c1 gate=none --c1 :: CONVERGED 2 57.72 s 114236 KB 
+2026-12-10T15:53:04+09:00 freqmine base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 59.64 s 83732 KB 
+2026-12-10T15:53:14+09:00 bodytrack base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 74.43 s 99996 KB 
+2026-12-10T15:53:22+09:00 swaptions base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 84.64 s 111152 KB 
+2026-12-10T15:53:24+09:00 streamcluster base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 87.80 s 115904 KB 
+2026-12-10T15:53:43+09:00 fluidanimate base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 108.24 s 139352 KB 
+2026-12-10T15:53:47+09:00 blackscholes base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 112.30 s 141776 KB 
+2026-12-10T15:53:54+09:00 dedup base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 122.40 s 153264 KB 
+2026-12-10T15:56:03+09:00 dedup base stock 0.15 causal50 gate=causal50 :: CONVERGED 4 129.22 s 154992 KB 
+2026-12-10T15:56:06+09:00 canneal base corr 0.10 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 3 254.39 s 436856 KB 
+2026-12-10T15:56:27+09:00 canneal base stock 0.15 causal50 gate=causal50 :: CONVERGED 3 260.81 s 444116 KB 
+2026-12-10T15:56:50+09:00 canneal base stock 0.15 causal100 gate=causal100 :: CONVERGED 3 267.00 s 447000 KB 
+2026-12-10T15:56:53+09:00 canneal base stock 0.15 causal200 gate=causal200 :: CONVERGED 3 265.54 s 446980 KB 
+2026-12-10T15:57:03+09:00 canneal base stock 0.15 causal400 gate=causal400 :: CONVERGED 3 266.07 s 444004 KB 
+2026-12-10T15:57:12+09:00 canneal base stock 0.15 oracle400 gate=oracle400 :: CONVERGED 3 270.95 s 443932 KB 
+2026-12-10T15:57:12+09:00 canneal base stock 0.15 c1 gate=none --c1 :: CONVERGED 3 263.90 s 441856 KB 
+2026-12-10T15:57:38+09:00 canneal base stock 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 274.41 s 443972 KB 
+2026-12-10T15:57:47+09:00 canneal base stock 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 273.29 s 443988 KB 
+2026-12-10T15:57:57+09:00 dedup base stock 0.15 causal200 gate=causal200 :: CONVERGED 3 111.16 s 154368 KB 
+2026-12-10T15:58:14+09:00 dedup base stock 0.15 causal100 gate=causal100 :: CONVERGED 4 130.86 s 154928 KB 
+2026-12-10T15:58:19+09:00 dedup base stock 0.15 causal400 gate=causal400 :: CONVERGED 3 111.72 s 154376 KB 
+2026-12-10T15:59:01+09:00 canneal waffle stock 0.15 causal50 gate=causal50 :: CONVERGED 3 338.62 s 541220 KB 
+2026-12-10T15:59:01+09:00 dedup base stock 0.15 oracle400 gate=oracle400 :: CONVERGED 4 131.31 s 154988 KB 
+2026-12-10T15:59:02+09:00 canneal waffle stock 0.15 causal100 gate=causal100 :: CONVERGED 3 337.96 s 541320 KB 
+2026-12-10T15:59:04+09:00 dedup base stock 0.15 c1 gate=none --c1 :: CONVERGED 4 130.79 s 154220 KB 
+2026-12-10T15:59:21+09:00 canneal waffle stock 0.15 causal200 gate=causal200 :: CONVERGED 3 338.42 s 541368 KB 
+2026-12-10T15:59:29+09:00 canneal waffle stock 0.15 causal400 gate=causal400 :: CONVERGED 3 341.45 s 541400 KB 
+2026-12-10T15:59:32+09:00 dedup base stock 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 148.56 s 155448 KB 
+2026-12-10T15:59:37+09:00 dedup waffle stock 0.15 causal50 gate=causal50 :: CONVERGED 4 144.73 s 159896 KB 
+2026-12-10T15:59:39+09:00 dedup base stock 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 147.36 s 154840 KB 
+2026-12-10T15:59:48+09:00 dedup waffle stock 0.15 causal200 gate=causal200 :: CONVERGED 3 120.63 s 158380 KB 
+2026-12-10T16:00:01+09:00 dedup waffle stock 0.15 causal400 gate=causal400 :: CONVERGED 3 124.31 s 159360 KB 
+2026-12-10T16:00:01+09:00 dedup waffle stock 0.15 causal100 gate=causal100 :: CONVERGED 4 143.49 s 160012 KB 
+2026-12-10T16:00:24+09:00 fluidanimate base stock 0.15 causal50 gate=causal50 :: CONVERGED 4 129.96 s 140808 KB 
+2026-12-10T16:00:28+09:00 fluidanimate base stock 0.15 causal100 gate=causal100 :: CONVERGED 4 129.75 s 140872 KB 
+2026-12-10T16:01:14+09:00 fluidanimate base stock 0.15 causal200 gate=causal200 :: CONVERGED 4 133.31 s 140828 KB 
+2026-12-10T16:01:15+09:00 fluidanimate base stock 0.15 causal400 gate=causal400 :: CONVERGED 4 133.66 s 140696 KB 
+2026-12-10T16:01:15+09:00 fluidanimate base stock 0.15 oracle400 gate=oracle400 :: CONVERGED 4 133.82 s 140844 KB 
+2026-12-10T16:01:19+09:00 fluidanimate base stock 0.15 c1 gate=none --c1 :: CONVERGED 4 134.88 s 139352 KB 
+2026-12-10T16:01:34+09:00 fluidanimate base stock 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 133.04 s 140548 KB 
+2026-12-10T16:01:44+09:00 fluidanimate base stock 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 134.73 s 140612 KB 
+2026-12-10T16:01:49+09:00 fluidanimate waffle stock 0.15 causal50 gate=causal50 :: CONVERGED 4 137.23 s 152576 KB 
+2026-12-10T16:01:56+09:00 fluidanimate waffle stock 0.15 causal200 gate=causal200 :: CONVERGED 4 137.47 s 152348 KB 
+2026-12-10T16:01:57+09:00 fluidanimate waffle stock 0.15 causal100 gate=causal100 :: CONVERGED 4 139.37 s 152440 KB 
+2026-12-10T16:01:57+09:00 swaptions base stock 0.15 causal50 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions base stock 0.15 causal100 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions base stock 0.15 causal200 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions base stock 0.15 causal400 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions base stock 0.15 oracle400 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions base stock 0.15 c1 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions base stock 0.15 c1_causal50 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions base stock 0.15 c1_causal100 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions waffle stock 0.15 causal50 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions waffle stock 0.15 causal100 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions waffle stock 0.15 causal200 :: SKIP base not converged
+2026-12-10T16:01:57+09:00 swaptions waffle stock 0.15 causal400 :: SKIP base not converged
+2026-12-10T16:02:05+09:00 fluidanimate waffle stock 0.15 causal400 gate=causal400 :: CONVERGED 4 136.50 s 151836 KB 
+2026-12-10T16:02:35+09:00 blackscholes base stock 0.15 causal50 gate=causal50 :: CONVERGED 5 154.01 s 143436 KB 
+2026-12-10T16:02:36+09:00 blackscholes base stock 0.15 causal100 gate=causal100 :: CONVERGED 5 154.69 s 143600 KB 
+2026-12-10T16:02:59+09:00 blackscholes base stock 0.15 causal200 gate=causal200 :: CONVERGED 5 154.51 s 143220 KB 
+2026-12-10T16:03:04+09:00 blackscholes base stock 0.15 causal400 gate=causal400 :: CONVERGED 5 155.65 s 143552 KB 
+2026-12-10T16:03:31+09:00 blackscholes base stock 0.15 c1 gate=none --c1 :: CONVERGED 4 136.40 s 141804 KB 
+2026-12-10T16:03:39+09:00 bodytrack base stock 0.15 causal50 gate=causal50 :: CONVERGED 5 102.56 s 101024 KB 
+2026-12-10T16:03:48+09:00 blackscholes base stock 0.15 oracle400 gate=oracle400 :: CONVERGED 5 154.22 s 143212 KB 
+2026-12-10T16:03:49+09:00 blackscholes base stock 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 5 153.36 s 143596 KB 
+2026-12-10T16:03:50+09:00 bodytrack base stock 0.15 causal100 gate=causal100 :: CONVERGED 5 105.04 s 102868 KB 
+2026-12-10T16:03:52+09:00 blackscholes base stock 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 5 153.54 s 143188 KB 
+2026-12-10T16:04:17+09:00 bodytrack base stock 0.15 causal200 gate=causal200 :: CONVERGED 5 101.96 s 100884 KB 
+2026-12-10T16:04:19+09:00 bodytrack base stock 0.15 causal400 gate=causal400 :: CONVERGED 5 103.00 s 101088 KB 
+2026-12-10T16:04:24+09:00 blackscholes waffle stock 0.15 causal50 gate=causal50 :: CONVERGED 5 169.44 s 152700 KB 
+2026-12-10T16:04:29+09:00 blackscholes waffle stock 0.15 causal400 gate=causal400 :: CONVERGED 4 153.01 s 151568 KB 
+2026-12-10T16:04:34+09:00 blackscholes waffle stock 0.15 causal100 gate=causal100 :: CONVERGED 5 170.16 s 151632 KB 
+2026-12-10T16:04:37+09:00 bodytrack base stock 0.15 oracle400 gate=oracle400 :: CONVERGED 5 98.89 s 100876 KB 
+2026-12-10T16:04:38+09:00 blackscholes waffle stock 0.15 causal200 gate=causal200 :: CONVERGED 5 168.61 s 152696 KB 
+2026-12-10T16:04:38+09:00 swaptions base stock 0.15 vf90 :: SKIP base not converged
+2026-12-10T16:04:41+09:00 bodytrack base stock 0.15 c1 gate=none --c1 :: CONVERGED 5 96.80 s 100392 KB 
+2026-12-10T16:04:41+09:00 freqmine base stock 0.15 vf90 :: SKIP base not converged
+2026-12-10T16:05:04+09:00 bodytrack base stock 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 5 93.01 s 100884 KB 
+2026-12-10T16:05:13+09:00 bodytrack base stock 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 5 93.76 s 100920 KB 
+2026-12-10T16:05:16+09:00 streamcluster base stock 0.15 c1 gate=none --c1 :: CONVERGED 2 58.47 s 113768 KB 
+2026-12-10T16:05:30+09:00 bodytrack waffle stock 0.15 causal50 gate=causal50 :: CONVERGED 5 101.56 s 107916 KB 
+2026-12-10T16:05:31+09:00 bodytrack waffle stock 0.15 causal100 gate=causal100 :: CONVERGED 5 101.81 s 107204 KB 
+2026-12-10T16:05:32+09:00 bodytrack waffle stock 0.15 causal200 gate=causal200 :: CONVERGED 5 102.55 s 106660 KB 
+2026-12-10T16:05:34+09:00 bodytrack waffle stock 0.15 causal400 gate=causal400 :: CONVERGED 5 102.18 s 108032 KB 
+2026-12-10T16:06:01+09:00 bodytrack base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 5 82.96 s 99988 KB 
+2026-12-10T16:06:17+09:00 fluidanimate base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 107.38 s 139384 KB 
+2026-12-10T16:06:25+09:00 dedup base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 120.91 s 153460 KB 
+2026-12-10T16:07:02+09:00 streamcluster base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 7 144.80 s 118360 KB 
+2026-12-10T16:07:11+09:00 blackscholes base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 6 157.04 s 143384 KB 
+2026-12-10T16:09:05+09:00 canneal base corr 0.15 causal50 gate=causal50 :: CONVERGED 3 263.79 s 446944 KB 
+2026-12-10T16:09:05+09:00 dedup base corr 0.15 causal50 gate=causal50 :: CONVERGED 3 113.90 s 153964 KB 
+2026-12-10T16:09:34+09:00 canneal base corr 0.15 causal100 gate=causal100 :: CONVERGED 3 270.23 s 443964 KB 
+2026-12-10T16:09:40+09:00 canneal base stock 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 320.87 s 443768 KB 
+2026-12-10T16:09:47+09:00 canneal base corr 0.15 causal200 gate=causal200 :: CONVERGED 3 274.09 s 443668 KB 
+2026-12-10T16:09:48+09:00 canneal base corr 0.15 causal400 gate=causal400 :: CONVERGED 3 272.11 s 444132 KB 
+2026-12-10T16:10:02+09:00 canneal base corr 0.15 c1 gate=none --c1 :: CONVERGED 3 271.29 s 441976 KB 
+2026-12-10T16:10:05+09:00 canneal base corr 0.15 oracle400 gate=oracle400 :: CONVERGED 3 274.88 s 443848 KB 
+2026-12-10T16:10:08+09:00 canneal base corr 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 3 273.95 s 444000 KB 
+2026-12-10T16:10:09+09:00 canneal base corr 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 3 276.24 s 443980 KB 
+2026-12-10T16:10:54+09:00 dedup base corr 0.15 causal200 gate=causal200 :: CONVERGED 3 108.91 s 153336 KB 
+2026-12-10T16:10:54+09:00 dedup base corr 0.15 causal100 gate=causal100 :: CONVERGED 3 109.59 s 154028 KB 
+2026-12-10T16:11:24+09:00 dedup base corr 0.15 causal400 gate=causal400 :: CONVERGED 3 109.90 s 153772 KB 
+2026-12-10T16:11:37+09:00 dedup base corr 0.15 c1 gate=none --c1 :: CONVERGED 3 110.29 s 152832 KB 
+2026-12-10T16:11:39+09:00 canneal waffle corr 0.15 causal50 gate=causal50 :: CONVERGED 3 338.11 s 541376 KB 
+2026-12-10T16:11:49+09:00 dedup base corr 0.15 oracle400 gate=oracle400 :: CONVERGED 4 129.15 s 155552 KB 
+2026-12-10T16:11:53+09:00 canneal waffle corr 0.15 causal100 gate=causal100 :: CONVERGED 3 336.50 s 541444 KB 
+2026-12-10T16:11:55+09:00 dedup base corr 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 127.02 s 155416 KB 
+2026-12-10T16:12:00+09:00 canneal waffle corr 0.15 causal200 gate=causal200 :: CONVERGED 3 335.19 s 541260 KB 
+2026-12-10T16:12:07+09:00 dedup base corr 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 125.35 s 155528 KB 
+2026-12-10T16:12:09+09:00 dedup waffle corr 0.15 causal100 gate=causal100 :: CONVERGED 3 120.29 s 158524 KB 
+2026-12-10T16:12:09+09:00 dedup waffle corr 0.15 causal200 gate=causal200 :: CONVERGED 3 120.52 s 158100 KB 
+2026-12-10T16:12:21+09:00 dedup waffle corr 0.15 causal50 gate=causal50 :: CONVERGED 4 135.96 s 160100 KB 
+2026-12-10T16:12:37+09:00 canneal waffle corr 0.15 causal400 gate=causal400 :: CONVERGED 3 334.40 s 541596 KB 
+2026-12-10T16:12:41+09:00 fluidanimate base corr 0.15 causal50 gate=causal50 :: CONVERGED 4 106.54 s 140848 KB 
+2026-12-10T16:12:48+09:00 dedup waffle corr 0.15 causal400 gate=causal400 :: CONVERGED 3 114.30 s 159808 KB 
+2026-12-10T16:13:07+09:00 fluidanimate base corr 0.15 causal100 gate=causal100 :: CONVERGED 4 102.41 s 140940 KB 
+2026-12-10T16:13:21+09:00 fluidanimate base corr 0.15 causal200 gate=causal200 :: CONVERGED 4 103.39 s 140908 KB 
+2026-12-10T16:13:21+09:00 fluidanimate base corr 0.15 causal400 gate=causal400 :: CONVERGED 4 102.49 s 140804 KB 
+2026-12-10T16:13:35+09:00 fluidanimate base corr 0.15 c1 gate=none --c1 :: CONVERGED 4 101.19 s 139168 KB 
+2026-12-10T16:13:44+09:00 fluidanimate base corr 0.15 oracle400 gate=oracle400 :: CONVERGED 4 114.59 s 141172 KB 
+2026-12-10T16:13:51+09:00 fluidanimate base corr 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 116.44 s 140796 KB 
+2026-12-10T16:13:57+09:00 fluidanimate base corr 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 117.12 s 140864 KB 
+2026-12-10T16:14:06+09:00 fluidanimate waffle corr 0.15 causal400 gate=causal400 :: CONVERGED 3 105.14 s 152900 KB 
+2026-12-10T16:14:09+09:00 fluidanimate waffle corr 0.15 causal100 gate=causal100 :: CONVERGED 4 120.42 s 152512 KB 
+2026-12-10T16:14:09+09:00 fluidanimate waffle corr 0.15 causal50 gate=causal50 :: CONVERGED 4 122.01 s 152072 KB 
+2026-12-10T16:14:11+09:00 fluidanimate waffle corr 0.15 causal200 gate=causal200 :: CONVERGED 4 122.08 s 152668 KB 
+2026-12-10T16:14:46+09:00 blackscholes base corr 0.15 causal200 gate=causal200 :: CONVERGED 4 117.85 s 143376 KB 
+2026-12-10T16:14:52+09:00 blackscholes base corr 0.15 causal50 gate=causal50 :: CONVERGED 5 134.97 s 143116 KB 
+2026-12-10T16:14:57+09:00 blackscholes base corr 0.15 causal100 gate=causal100 :: CONVERGED 5 135.84 s 143656 KB 
+2026-12-10T16:15:06+09:00 blackscholes base corr 0.15 causal400 gate=causal400 :: CONVERGED 4 119.14 s 143352 KB 
+2026-12-10T16:15:21+09:00 blackscholes base corr 0.15 c1 gate=none --c1 :: CONVERGED 4 119.10 s 142800 KB 
+2026-12-10T16:15:36+09:00 blackscholes base corr 0.15 oracle400 gate=oracle400 :: CONVERGED 5 135.16 s 143464 KB 
+2026-12-10T16:15:51+09:00 blackscholes base corr 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 5 136.79 s 142108 KB 
+2026-12-10T16:15:52+09:00 blackscholes waffle corr 0.15 causal50 gate=causal50 :: CONVERGED 4 120.07 s 149968 KB 
+2026-12-10T16:15:53+09:00 swaptions base corr 0.15 causal50 gate=causal50 :: CONVERGED 5 103.94 s 112064 KB 
+2026-12-10T16:15:55+09:00 swaptions base corr 0.15 causal100 gate=causal100 :: CONVERGED 5 104.07 s 112020 KB 
+2026-12-10T16:15:59+09:00 blackscholes waffle corr 0.15 causal100 gate=causal100 :: CONVERGED 4 122.11 s 150156 KB 
+2026-12-10T16:16:01+09:00 blackscholes base corr 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 5 137.24 s 143360 KB 
+2026-12-10T16:16:07+09:00 blackscholes waffle corr 0.15 causal200 gate=causal200 :: CONVERGED 4 120.77 s 150156 KB 
+2026-12-10T16:16:09+09:00 blackscholes waffle corr 0.15 causal400 gate=causal400 :: CONVERGED 4 120.06 s 150228 KB 
+2026-12-10T16:16:15+09:00 swaptions base corr 0.15 causal200 gate=causal200 :: CONVERGED 4 89.06 s 111220 KB 
+2026-12-10T16:16:23+09:00 swaptions base corr 0.15 causal400 gate=causal400 :: CONVERGED 4 91.05 s 112328 KB 
+2026-12-10T16:16:35+09:00 swaptions base corr 0.15 c1 gate=none --c1 :: CONVERGED 4 88.85 s 112144 KB 
+2026-12-10T16:16:36+09:00 swaptions base corr 0.15 oracle400 gate=oracle400 :: CONVERGED 5 99.71 s 112316 KB 
+2026-12-10T16:17:01+09:00 swaptions base corr 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 5 100.61 s 112296 KB 
+2026-12-10T16:17:16+09:00 swaptions base corr 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 5 100.21 s 112256 KB 
+2026-12-10T16:17:20+09:00 bodytrack base corr 0.15 causal50 gate=causal50 :: CONVERGED 4 80.56 s 101000 KB 
+2026-12-10T16:17:22+09:00 swaptions waffle corr 0.15 causal50 gate=causal50 :: CONVERGED 4 90.11 s 116976 KB 
+2026-12-10T16:17:22+09:00 bodytrack base corr 0.15 causal100 gate=causal100 :: CONVERGED 4 80.65 s 100912 KB 
+2026-12-10T16:17:22+09:00 swaptions waffle corr 0.15 causal200 gate=causal200 :: CONVERGED 4 88.88 s 117264 KB 
+2026-12-10T16:17:22+09:00 swaptions waffle corr 0.15 causal100 gate=causal100 :: CONVERGED 4 90.96 s 116248 KB 
+2026-12-10T16:17:26+09:00 swaptions waffle corr 0.15 causal400 gate=causal400 :: CONVERGED 4 90.75 s 117080 KB 
+2026-12-10T16:17:27+09:00 bodytrack base corr 0.15 causal200 gate=causal200 :: CONVERGED 4 79.79 s 100796 KB 
+2026-12-10T16:17:28+09:00 bodytrack base corr 0.15 causal400 gate=causal400 :: CONVERGED 4 78.89 s 100888 KB 
+2026-12-10T16:17:34+09:00 bodytrack base corr 0.15 oracle400 gate=oracle400 :: CONVERGED 4 79.02 s 100872 KB 
+2026-12-10T16:17:40+09:00 bodytrack base corr 0.15 c1 gate=none --c1 :: CONVERGED 4 77.07 s 100556 KB 
+2026-12-10T16:17:52+09:00 bodytrack base corr 0.15 c1_causal100 gate=causal100 --c1 :: CONVERGED 4 75.91 s 100944 KB 
+2026-12-10T16:17:53+09:00 bodytrack base corr 0.15 c1_causal50 gate=causal50 --c1 :: CONVERGED 4 77.99 s 100836 KB 
+2026-12-10T16:18:15+09:00 bodytrack waffle corr 0.15 causal50 gate=causal50 :: CONVERGED 4 73.78 s 105264 KB 
+2026-12-10T16:18:17+09:00 streamcluster base corr 0.15 c1 gate=none --c1 :: CONVERGED 2 55.22 s 114404 KB 
+2026-12-10T16:18:27+09:00 bodytrack waffle corr 0.15 causal100 gate=causal100 :: CONVERGED 4 70.67 s 105148 KB 
+2026-12-10T16:18:30+09:00 bodytrack waffle corr 0.15 causal200 gate=causal200 :: CONVERGED 4 70.49 s 105476 KB 
+2026-12-10T16:18:32+09:00 bodytrack waffle corr 0.15 causal400 gate=causal400 :: CONVERGED 4 70.18 s 105472 KB 
+2026-12-10T16:18:44+09:00 bodytrack base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 64.56 s 99892 KB 
+2026-12-10T16:18:52+09:00 freqmine base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 6 60.04 s 83800 KB 
+2026-12-10T16:18:59+09:00 fluidanimate base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 93.31 s 139188 KB 
+2026-12-10T16:19:01+09:00 streamcluster base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 6 92.55 s 115848 KB 
+2026-12-10T16:19:02+09:00 swaptions base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 6 87.80 s 111060 KB 
+2026-12-10T16:19:05+09:00 dedup base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 102.82 s 152592 KB 
+2026-12-10T16:19:11+09:00 blackscholes base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 5 104.12 s 142084 KB 
+2026-12-10T16:20:51+09:00 canneal base corr 0.15 vf90 --vf-f 0.9 --vf-v 1.06 :: CONVERGED 4 208.52 s 443748 KB 
+DONE knob 2026-12-10T16:20:51+09:00
