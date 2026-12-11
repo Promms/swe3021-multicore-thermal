@@ -7,13 +7,14 @@ mem_share.json lo end; m = 0 hi end): event power x s x (V/V0)^2, P0 x 0.75 x (V
 at 0.97 V. Records are not re-timed. Time stretch per record: max over the cores that are awake >= 50 %
 of it ('max', barrier) and mean over them ('mean').
 Start state: own steady state of the run's average power, iterated until its hottest block moves < 0.2 K (damped by half).
-python3 emu_gdvfs.py <D> <app> <policy: none|c6|gdvfs|gdvfs_c6> [rule, default causal100]
+python3 emu_gdvfs.py <D> <app> <policy: none|c6|gdvfs|gdvfs_c6> [startB]
 """
 import json, shutil, sys
 from pathlib import Path
 D = Path(sys.argv[1]).resolve(); P = D.parent; sys.path.insert(0, str(D / 'repo'))
 import problem2.p2_thermal as T
-app, pol = sys.argv[2], sys.argv[3]; rule = sys.argv[4] if len(sys.argv) > 4 else 'causal100'
+app, pol = sys.argv[2], sys.argv[3]; rule = 'causal100'
+FIX = sys.argv[4:] == ['startB']      # one pass from startB/<app>.steady (the gem5 runs' start state)
 E = P / 'rconv_sweep/hf/pw/energy'; LIM, N = 74.5, 16
 S, I = P / f'rconv_sweep/stage/{app}_base', P / f'rconv_sweep/inputs/{app}_base'
 n = int(open(S / 'nrecords').read()) - 1
@@ -29,9 +30,9 @@ for d in range(n):
     dyn.append(T.predict(model, T.read_stats(I / f'dump{d}/mcpat.xml')[1]))
     act.append([x['crossbar_activity'] for x in json.load(open(I / f'dump{d}/normalized.json'))['routers']])
 interval = json.load(open(I / 'dump0/normalized.json'))['seconds']
-W = D / 'emu' / f'{app}_{pol}_{rule}'; W.mkdir(parents=True, exist_ok=True)
+W = D / 'emu' / (f'{app}_{pol}_{rule}' + ('_startB' if FIX else '')); W.mkdir(parents=True, exist_ok=True)
 start = W / 'seed.steady'
-shutil.copyfile(D / f'work/{app}_base/stock_r0.14/base/start.steady', start)
+shutil.copyfile(D / (f'startB/{app}.steady' if FIX else f'work/{app}_base/stock_r0.14/base/start.steady'), start)
 hist = []
 for it in range(15):
     st = T.Stepper(W, E, start, interval); names = st.names; levels = [0] * N; low = []; smax = smean = 0.0; pk = []
@@ -65,7 +66,7 @@ for it in range(15):
                  'mean_peak_c': sum(pk) / n - 273.15, 'max_peak_c': max(pk) - 273.15, 'steady_peak_c': max(b.values()) - 273.15, 'chip_w': sum(avg)})
     print(app, pol, json.dumps(hist[-1]), flush=True)
     if max(b.values()) > 420: break
-    if ch < 0.2: break
+    if ch < 0.2 or FIX: break
     # damped: GDVFS reacts against the start state, so a full step overshoots
     o, w = [[l.split() for l in open(f) if l.strip()] for f in (start, W / 'own.steady')]
     start.write_text(''.join(f'{x[0]} {(float(x[1]) + float(y[1])) / 2:.4f}' + chr(10) for x, y in zip(o, w)).replace(' ', chr(9)))
