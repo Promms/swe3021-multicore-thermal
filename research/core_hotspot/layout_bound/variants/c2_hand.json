@@ -1,0 +1,108 @@
+{
+"base": {},
+"H1_exu_on_llc": {
+"rows": [
+[
+"llc",
+"router"
+],
+[
+"mmu",
+"exu",
+"ren"
+],
+[
+"l2",
+"lsu"
+],
+[
+"ifu",
+"rest"
+]
+]
+},
+"H2_llc_between": {
+"rows": [
+[
+"lsu",
+"router"
+],
+[
+"llc"
+],
+[
+"mmu",
+"exu",
+"ren"
+],
+[
+"l2",
+"rest"
+],
+[
+"ifu"
+]
+]
+},
+"H3_small_inside": {
+"rows": [
+[
+"llc",
+"router"
+],
+[
+"l2",
+"mmu",
+"lsu"
+],
+[
+"rest",
+"exu"
+],
+[
+"ifu",
+"ren"
+]
+]
+},
+"H4_hot_cols_apart": {
+"rows": [
+[
+"router",
+"llc"
+],
+[
+"lsu",
+"l2"
+],
+[
+"ren",
+"exu",
+"mmu"
+],
+[
+"rest",
+"ifu"
+]
+]
+},
+"H5_cool_ring": {
+"rows": [
+[
+"l2",
+"router",
+"llc"
+],
+[
+"rest",
+"exu",
+"mmu"
+],
+[
+"lsu",
+"ren",
+"ifu"
+]
+]
+}
+}

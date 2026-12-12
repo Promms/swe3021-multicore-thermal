@@ -1,0 +1,795 @@
+{
+"base": {},
+"area_HOT_1.1_grow": {
+"scale": {
+"HOT": 1.1
+},
+"donor": null
+},
+"area_HOT_1.1_l2": {
+"scale": {
+"HOT": 1.1
+},
+"donor": [
+"l2"
+]
+},
+"area_HOT_1.1_llc": {
+"scale": {
+"HOT": 1.1
+},
+"donor": [
+"llc"
+]
+},
+"area_HOT_1.1_l2llc": {
+"scale": {
+"HOT": 1.1
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_HOT_1.2_grow": {
+"scale": {
+"HOT": 1.2
+},
+"donor": null
+},
+"area_HOT_1.2_l2": {
+"scale": {
+"HOT": 1.2
+},
+"donor": [
+"l2"
+]
+},
+"area_HOT_1.2_llc": {
+"scale": {
+"HOT": 1.2
+},
+"donor": [
+"llc"
+]
+},
+"area_HOT_1.2_l2llc": {
+"scale": {
+"HOT": 1.2
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_HOT_1.4_grow": {
+"scale": {
+"HOT": 1.4
+},
+"donor": null
+},
+"area_HOT_1.4_l2": {
+"scale": {
+"HOT": 1.4
+},
+"donor": [
+"l2"
+]
+},
+"area_HOT_1.4_llc": {
+"scale": {
+"HOT": 1.4
+},
+"donor": [
+"llc"
+]
+},
+"area_HOT_1.4_l2llc": {
+"scale": {
+"HOT": 1.4
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_HOTCORE_1.1_grow": {
+"scale": {
+"HOTCORE": 1.1
+},
+"donor": null
+},
+"area_HOTCORE_1.1_l2": {
+"scale": {
+"HOTCORE": 1.1
+},
+"donor": [
+"l2"
+]
+},
+"area_HOTCORE_1.1_llc": {
+"scale": {
+"HOTCORE": 1.1
+},
+"donor": [
+"llc"
+]
+},
+"area_HOTCORE_1.1_l2llc": {
+"scale": {
+"HOTCORE": 1.1
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_HOTCORE_1.2_grow": {
+"scale": {
+"HOTCORE": 1.2
+},
+"donor": null
+},
+"area_HOTCORE_1.2_l2": {
+"scale": {
+"HOTCORE": 1.2
+},
+"donor": [
+"l2"
+]
+},
+"area_HOTCORE_1.2_llc": {
+"scale": {
+"HOTCORE": 1.2
+},
+"donor": [
+"llc"
+]
+},
+"area_HOTCORE_1.2_l2llc": {
+"scale": {
+"HOTCORE": 1.2
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_HOTCORE_1.4_grow": {
+"scale": {
+"HOTCORE": 1.4
+},
+"donor": null
+},
+"area_HOTCORE_1.4_l2": {
+"scale": {
+"HOTCORE": 1.4
+},
+"donor": [
+"l2"
+]
+},
+"area_HOTCORE_1.4_llc": {
+"scale": {
+"HOTCORE": 1.4
+},
+"donor": [
+"llc"
+]
+},
+"area_HOTCORE_1.4_l2llc": {
+"scale": {
+"HOTCORE": 1.4
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_exu_1.1_grow": {
+"scale": {
+"exu": 1.1
+},
+"donor": null
+},
+"area_exu_1.1_l2": {
+"scale": {
+"exu": 1.1
+},
+"donor": [
+"l2"
+]
+},
+"area_exu_1.1_llc": {
+"scale": {
+"exu": 1.1
+},
+"donor": [
+"llc"
+]
+},
+"area_exu_1.1_l2llc": {
+"scale": {
+"exu": 1.1
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_exu_1.2_grow": {
+"scale": {
+"exu": 1.2
+},
+"donor": null
+},
+"area_exu_1.2_l2": {
+"scale": {
+"exu": 1.2
+},
+"donor": [
+"l2"
+]
+},
+"area_exu_1.2_llc": {
+"scale": {
+"exu": 1.2
+},
+"donor": [
+"llc"
+]
+},
+"area_exu_1.2_l2llc": {
+"scale": {
+"exu": 1.2
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_exu_1.4_grow": {
+"scale": {
+"exu": 1.4
+},
+"donor": null
+},
+"area_exu_1.4_l2": {
+"scale": {
+"exu": 1.4
+},
+"donor": [
+"l2"
+]
+},
+"area_exu_1.4_llc": {
+"scale": {
+"exu": 1.4
+},
+"donor": [
+"llc"
+]
+},
+"area_exu_1.4_l2llc": {
+"scale": {
+"exu": 1.4
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_mmu_1.1_grow": {
+"scale": {
+"mmu": 1.1
+},
+"donor": null
+},
+"area_mmu_1.1_l2": {
+"scale": {
+"mmu": 1.1
+},
+"donor": [
+"l2"
+]
+},
+"area_mmu_1.1_llc": {
+"scale": {
+"mmu": 1.1
+},
+"donor": [
+"llc"
+]
+},
+"area_mmu_1.1_l2llc": {
+"scale": {
+"mmu": 1.1
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_mmu_1.2_grow": {
+"scale": {
+"mmu": 1.2
+},
+"donor": null
+},
+"area_mmu_1.2_l2": {
+"scale": {
+"mmu": 1.2
+},
+"donor": [
+"l2"
+]
+},
+"area_mmu_1.2_llc": {
+"scale": {
+"mmu": 1.2
+},
+"donor": [
+"llc"
+]
+},
+"area_mmu_1.2_l2llc": {
+"scale": {
+"mmu": 1.2
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_mmu_1.4_grow": {
+"scale": {
+"mmu": 1.4
+},
+"donor": null
+},
+"area_mmu_1.4_l2": {
+"scale": {
+"mmu": 1.4
+},
+"donor": [
+"l2"
+]
+},
+"area_mmu_1.4_llc": {
+"scale": {
+"mmu": 1.4
+},
+"donor": [
+"llc"
+]
+},
+"area_mmu_1.4_l2llc": {
+"scale": {
+"mmu": 1.4
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_ren_1.1_grow": {
+"scale": {
+"ren": 1.1
+},
+"donor": null
+},
+"area_ren_1.1_l2": {
+"scale": {
+"ren": 1.1
+},
+"donor": [
+"l2"
+]
+},
+"area_ren_1.1_llc": {
+"scale": {
+"ren": 1.1
+},
+"donor": [
+"llc"
+]
+},
+"area_ren_1.1_l2llc": {
+"scale": {
+"ren": 1.1
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_ren_1.2_grow": {
+"scale": {
+"ren": 1.2
+},
+"donor": null
+},
+"area_ren_1.2_l2": {
+"scale": {
+"ren": 1.2
+},
+"donor": [
+"l2"
+]
+},
+"area_ren_1.2_llc": {
+"scale": {
+"ren": 1.2
+},
+"donor": [
+"llc"
+]
+},
+"area_ren_1.2_l2llc": {
+"scale": {
+"ren": 1.2
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_ren_1.4_grow": {
+"scale": {
+"ren": 1.4
+},
+"donor": null
+},
+"area_ren_1.4_l2": {
+"scale": {
+"ren": 1.4
+},
+"donor": [
+"l2"
+]
+},
+"area_ren_1.4_llc": {
+"scale": {
+"ren": 1.4
+},
+"donor": [
+"llc"
+]
+},
+"area_ren_1.4_l2llc": {
+"scale": {
+"ren": 1.4
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_lsu_1.1_grow": {
+"scale": {
+"lsu": 1.1
+},
+"donor": null
+},
+"area_lsu_1.1_l2": {
+"scale": {
+"lsu": 1.1
+},
+"donor": [
+"l2"
+]
+},
+"area_lsu_1.1_llc": {
+"scale": {
+"lsu": 1.1
+},
+"donor": [
+"llc"
+]
+},
+"area_lsu_1.1_l2llc": {
+"scale": {
+"lsu": 1.1
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_lsu_1.2_grow": {
+"scale": {
+"lsu": 1.2
+},
+"donor": null
+},
+"area_lsu_1.2_l2": {
+"scale": {
+"lsu": 1.2
+},
+"donor": [
+"l2"
+]
+},
+"area_lsu_1.2_llc": {
+"scale": {
+"lsu": 1.2
+},
+"donor": [
+"llc"
+]
+},
+"area_lsu_1.2_l2llc": {
+"scale": {
+"lsu": 1.2
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_lsu_1.4_grow": {
+"scale": {
+"lsu": 1.4
+},
+"donor": null
+},
+"area_lsu_1.4_l2": {
+"scale": {
+"lsu": 1.4
+},
+"donor": [
+"l2"
+]
+},
+"area_lsu_1.4_llc": {
+"scale": {
+"lsu": 1.4
+},
+"donor": [
+"llc"
+]
+},
+"area_lsu_1.4_l2llc": {
+"scale": {
+"lsu": 1.4
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_router_1.1_grow": {
+"scale": {
+"router": 1.1
+},
+"donor": null
+},
+"area_router_1.1_l2": {
+"scale": {
+"router": 1.1
+},
+"donor": [
+"l2"
+]
+},
+"area_router_1.1_llc": {
+"scale": {
+"router": 1.1
+},
+"donor": [
+"llc"
+]
+},
+"area_router_1.1_l2llc": {
+"scale": {
+"router": 1.1
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_router_1.2_grow": {
+"scale": {
+"router": 1.2
+},
+"donor": null
+},
+"area_router_1.2_l2": {
+"scale": {
+"router": 1.2
+},
+"donor": [
+"l2"
+]
+},
+"area_router_1.2_llc": {
+"scale": {
+"router": 1.2
+},
+"donor": [
+"llc"
+]
+},
+"area_router_1.2_l2llc": {
+"scale": {
+"router": 1.2
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_router_1.4_grow": {
+"scale": {
+"router": 1.4
+},
+"donor": null
+},
+"area_router_1.4_l2": {
+"scale": {
+"router": 1.4
+},
+"donor": [
+"l2"
+]
+},
+"area_router_1.4_llc": {
+"scale": {
+"router": 1.4
+},
+"donor": [
+"llc"
+]
+},
+"area_router_1.4_l2llc": {
+"scale": {
+"router": 1.4
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_allhot_1.1_grow": {
+"scale": {
+"exu": 1.1,
+"mmu": 1.1,
+"ren": 1.1,
+"lsu": 1.1,
+"router": 1.1
+},
+"donor": null
+},
+"area_allhot_1.1_l2": {
+"scale": {
+"exu": 1.1,
+"mmu": 1.1,
+"ren": 1.1,
+"lsu": 1.1,
+"router": 1.1
+},
+"donor": [
+"l2"
+]
+},
+"area_allhot_1.1_llc": {
+"scale": {
+"exu": 1.1,
+"mmu": 1.1,
+"ren": 1.1,
+"lsu": 1.1,
+"router": 1.1
+},
+"donor": [
+"llc"
+]
+},
+"area_allhot_1.1_l2llc": {
+"scale": {
+"exu": 1.1,
+"mmu": 1.1,
+"ren": 1.1,
+"lsu": 1.1,
+"router": 1.1
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_allhot_1.2_grow": {
+"scale": {
+"exu": 1.2,
+"mmu": 1.2,
+"ren": 1.2,
+"lsu": 1.2,
+"router": 1.2
+},
+"donor": null
+},
+"area_allhot_1.2_l2": {
+"scale": {
+"exu": 1.2,
+"mmu": 1.2,
+"ren": 1.2,
+"lsu": 1.2,
+"router": 1.2
+},
+"donor": [
+"l2"
+]
+},
+"area_allhot_1.2_llc": {
+"scale": {
+"exu": 1.2,
+"mmu": 1.2,
+"ren": 1.2,
+"lsu": 1.2,
+"router": 1.2
+},
+"donor": [
+"llc"
+]
+},
+"area_allhot_1.2_l2llc": {
+"scale": {
+"exu": 1.2,
+"mmu": 1.2,
+"ren": 1.2,
+"lsu": 1.2,
+"router": 1.2
+},
+"donor": [
+"l2",
+"llc"
+]
+},
+"area_allhot_1.4_grow": {
+"scale": {
+"exu": 1.4,
+"mmu": 1.4,
+"ren": 1.4,
+"lsu": 1.4,
+"router": 1.4
+},
+"donor": null
+},
+"area_allhot_1.4_l2": {
+"scale": {
+"exu": 1.4,
+"mmu": 1.4,
+"ren": 1.4,
+"lsu": 1.4,
+"router": 1.4
+},
+"donor": [
+"l2"
+]
+},
+"area_allhot_1.4_llc": {
+"scale": {
+"exu": 1.4,
+"mmu": 1.4,
+"ren": 1.4,
+"lsu": 1.4,
+"router": 1.4
+},
+"donor": [
+"llc"
+]
+},
+"area_allhot_1.4_l2llc": {
+"scale": {
+"exu": 1.4,
+"mmu": 1.4,
+"ren": 1.4,
+"lsu": 1.4,
+"router": 1.4
+},
+"donor": [
+"l2",
+"llc"
+]
+}
+}

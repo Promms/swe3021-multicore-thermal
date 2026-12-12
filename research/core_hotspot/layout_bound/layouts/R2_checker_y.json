@@ -1,0 +1,1 @@
+{"rows": [["lsu:0", "exu:1"], ["llc"], ["lsu:1", "exu:0", "ren", "mmu"], ["rest"], ["ifu", "l2", "router"]], "split": {"exu": [0.5, 0.5], "lsu": [0.5, 0.5]}, "mirror": "checker_y"}

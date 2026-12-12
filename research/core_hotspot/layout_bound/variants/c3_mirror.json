@@ -1,0 +1,27 @@
+{
+"mirror_checker_x": {
+"mirror": "checker_x"
+},
+"mirror_checker_y": {
+"mirror": "checker_y"
+},
+"mirror_checker_xy": {
+"mirror": "checker_xy"
+},
+"mirror_cols_x": {
+"mirror": "cols_x"
+},
+"mirror_rows_y": {
+"mirror": "rows_y"
+},
+"mirror_cols_x_rows_y": {
+"mirror": "cols_x_rows_y"
+},
+"mirror_all_x": {
+"mirror": "all_x"
+},
+"mirror_all_y": {
+"mirror": "all_y"
+},
+"base": {}
+}
