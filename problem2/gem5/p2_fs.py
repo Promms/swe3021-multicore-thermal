@@ -126,6 +126,9 @@ parser.add_argument('--rename-width', type=int, default=8,
                     help='restore: renameWidth of every O3 core (default 8; the other widths stay 8)')
 parser.add_argument('--issue-width', type=int, default=8,
                     help='restore: issueWidth of every O3 core (default 8; the other widths stay 8)')
+parser.add_argument('--op-lat-add', default='', metavar='CLASS=N,...',
+                    help='restore: add N cycles to the latency of these FU op classes on every O3 core '
+                         '(research/core_hotspot/layout_bound wire-delay sensitivity; default none)')
 parser.add_argument('--toolchain', type=Path, default=Path.home() / 'projects/swe3021-toolchain')
 args = parser.parse_args()
 
@@ -150,7 +153,8 @@ if args.mode in ('checkpoint', 'forward', 'lpprofile', 'lpsave'):
 else:
     processor = SimpleProcessor(cpu_type=CPUTypes.O3, isa=ISA.X86, num_cores=CORES)
     for core in processor.get_cores():
-        configure_core(core.get_simobject(), rename_width=args.rename_width, issue_width=args.issue_width)
+        configure_core(core.get_simobject(), rename_width=args.rename_width, issue_width=args.issue_width,
+                       op_lat_add={k: int(v) for k, v in (x.split('=') for x in args.op_lat_add.split(',') if x)})
 
 board = X86Board(
     clk_freq='3GHz', processor=processor,

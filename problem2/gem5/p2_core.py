@@ -15,10 +15,12 @@ WIDTHS = ('fetchWidth', 'decodeWidth', 'renameWidth', 'dispatchWidth',
           'issueWidth', 'wbWidth', 'commitWidth')
 
 
-def configure_core(core, rename_width=8, issue_width=8):
+def configure_core(core, rename_width=8, issue_width=8, op_lat_add=None):
     """Apply the P2 values to one BaseO3CPU. rename_width / issue_width set
     renameWidth / issueWidth only (default 8 = the P2 core; the other widths
-    stay 8)."""
+    stay 8). op_lat_add {opClass: cycles} adds to that op class's latency
+    (research/core_hotspot/layout_bound wire-delay sensitivity; default none)."""
+    op_lat_add = op_lat_add or {}
     for name, value in SPEC['o3'].items():
         setattr(core, name, value)
     core.numROBEntries = 200
@@ -29,7 +31,7 @@ def configure_core(core, rename_width=8, issue_width=8):
     core.instQueues[0].numEntries = SPEC['iq_entries']
     core.instQueues[0].fuPool = FUPool(FUList=[
         FUDesc(count=unit['count'],
-               opList=[OpDesc(opClass=op, opLat=lat, pipelined=pipelined)
+               opList=[OpDesc(opClass=op, opLat=lat + op_lat_add.get(op, 0), pipelined=pipelined)
                        for op, lat, pipelined in unit['ops']])
         for unit in SPEC['fu_pool']])
     predictor = core.branchPred.conditionalBranchPred
