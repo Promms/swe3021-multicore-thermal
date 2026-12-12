@@ -10,6 +10,7 @@ owner 연구 노트(팀 보고서 문장 아님). HF 팀 run(8앱, 22 nm, base/W
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1a 열점 블록 면적 확대, tile이 커짐 | A10g: exu +0.5, lsu +0.3, mmu +0.1, router +0.1 mm²/tile (tile +7.3%) | **−1.15** (−0.75 ~ −1.64) | −1.00 | −1.35 | −1.10 | 다이 면적 +7.3%. 블록 안 배선 길이 exu ×1.10, lsu ×1.07(면적 √비); 성능은 측정 안 함 | 없음 | **조건부 유지** (면적 비용, 아래 근거) |
 | 1a 같은 방식, 두 배 | A20g: +2.0 mm²/tile (tile +14.5%) | −1.90 | −1.66 | −4.03 | −1.80 | 다이 +14.5% | 없음 | 1a와 같은 판정, 면적 비용 두 배 |
+| 1c 같은 방식, exu 하위 유닛 해상도 (screening만) | +0.2 mm²/tile을 int ALU 0.10, complex ALU 0.05, IQ 0.05에 (tile +1.5%) | −1.06 (S 대비; 순서·bus 배분에 따라 −1.03 ~ −1.54) | −1.03 ~ −1.49 | −1.04 ~ −1.92 | – | 다이 +1.5%. 하지만 int ALU 묶음 면적 ×1.65(bypass 배선 ×1.28) | 없음 | **조건부 유지, 단 기준이 다르다**: S는 팀 block 모델보다 +1.7 ~ +3.0 K 뜨겁다. 팀 block 모델 대비로는 +0.5 mm²에서 −0.2 ~ +0.6 K다(`table_subsearch.md`) |
 | 1b 면적을 L2·LLC에서 가져옴 (다이 고정) | A10d / A20d | −0.87 / −1.33 | −0.79 / −1.25 | −1.11 / −3.40 | −0.84 / −1.30 | L2·LLC 용량 −22% / −45% | 없음 | 접기 (A10d는 1 K 미달, A20d는 용량 절반이라 성능 비용 2% 이하로 보기 어렵다) |
 | 1 대조: 같은 면적을 모든 블록에 고르게 | uniform_eq (+7.3 / +14.6%) | −0.56 / −1.06 | −0.48 / −0.91 | −0.90 / −1.69 | – | 다이 면적 | – | 1a의 "겨냥" 몫은 −0.59 / −0.85 K |
 | 1 대조: 늘린 면적을 블록 옆 빈 공간(0 W)으로 | A10w / A20w | −0.53 / −0.73 | −0.41 / −0.56 | −2.92 / −3.21 | – | 다이 면적 | – | 블록 자체 밀도를 낮춰야 한다(빈 공간만 붙이면 고른 확대와 같다) |
@@ -102,13 +103,16 @@ owner 연구 노트(팀 보고서 문장 아님). HF 팀 run(8앱, 22 nm, base/W
 ## 6. 남은 방향 (후보 1a 다음)
 1. **1a의 배선 비용 측정:** 블록을 늘려 생기는 지연을 gem5 파라미터로 근사한다(예: load-to-use +1 cycle, bypass +1 cycle). 그 성능 비용이 ≤ 2%인지 본다. 이 값이 1a 판정의 남은 조건이다.
 2. **1a + GDVFS(5절):** 온도 대신 성능을 돌려받는 쪽이다. gem5 결과가 에뮬레이션(평균 core 늘어남 19–43% 감소)을 따르면 "같은 온도 한계에서 더 빠름"으로 비교할 수 있다.
-3. **하위 블록에 맞춘 면적 배분:** 하위 블록 확인(위)에서 열점은 int ALU·IQ·complex ALU 조각이다. 이 조각들은 면적이 작다(합 0.48 mm², exu의 19%). 그래서 exu 전체(+0.5 mm²) 대신 이 조각들에만 면적을 주면 같은 효과를 더 적은 면적으로 낼 가능성이 있다. 이것은 같은 탐색(`search_layout.py area`)을 조각 단위로 돌리면 된다. 다만 하위 블록 배치 자체가 가정이다.
+3. **하위 블록 해상도의 기준선부터 정하기 (1c):** `table_subsearch.md`의 탐색 결과는 다음과 같다. int ALU·complex ALU·IQ 조각에 +0.2 mm²/tile만 주어도 S 대비 −1.0 ~ −1.5 K다. +0.5 mm²면 −1.8 ~ −2.4 K다(corr, 두 순서, 두 bus 배분, r0.10/0.14 모두).
+   - 다만 이 기준(S)은 팀 block floorplan보다 1.7–3.0 K 뜨겁다. 그래서 이 숫자는 "block 모델이 보지 못하던 열점을 지운다"는 뜻이다.
+   - 팀 보고서 기준(block 모델)과 비교하려면 먼저 하위 블록 floorplan을 기준선으로 쓸지 정해야 한다. 근거는 McPAT 하위 면적, bus 위치, 조각 순서다.
+   - int ALU 묶음을 키우는 것은 bypass loop를 직접 늘린다. 그래서 1a보다 cycle 비용 위험이 크다. 1번의 gem5 지연 민감도가 여기에도 필요하다.
 
 ## 파일
-- 표: `table_full.md`(전체 loop 요약), `table_full_apps.md`(앱별, 열점 이동), `table_screen_area.md`, `table_screen_layout.md`, `table_search.md`, `table_perm_ways.md`, `table_emu_gdvfs.md`, `table_neigh_*.md`, `table_subblock.md`
-- 요약 json: `subblock.json`(하위 블록 확인), `summary.json`(전체 loop run별·평균), `screen_summary.json`(screening 평균·앱별, 탐색 경로, 배치, bank)
+- 표: `table_full.md`(전체 loop 요약), `table_full_apps.md`(앱별, 열점 이동), `table_screen_area.md`, `table_screen_layout.md`, `table_search.md`, `table_perm_ways.md`, `table_emu_gdvfs.md`, `table_neigh_*.md`, `table_subblock.md`, `table_subsearch.md`
+- 요약 json: `subblock.json`(하위 블록 확인), `sub_grow_corr.json`·`subrobust.json`(하위 블록 탐색·민감도), `summary.json`(전체 loop run별·평균), `screen_summary.json`(screening 평균·앱별, 탐색 경로, 배치, bank)
 - `layouts/*.json`(spec), `flp/*.flp`, `variants/*.json`(screening 변형 목록), `jobs_full_*.txt`
-- `scripts/`: `layout.py`, `lin.py`, `screen.py`, `summ_screen.py`, `search_layout.py`, `perm_bound.py`, `neigh_table.py`, `bound_layout.py`, `runs.sh`, `launch.sh`, `make_tables.py`, `make_screen_tables.py`, `emu_layout.py`, `run_L.sh`, `queue_L.sh`
+- `scripts/`: `layout.py`, `lin.py`, `screen.py`, `summ_screen.py`, `search_layout.py`, `perm_bound.py`, `neigh_table.py`, `bound_layout.py`, `runs.sh`, `launch.sh`, `make_tables.py`, `make_screen_tables.py`, `emu_layout.py`, `subblock.py`, `subsearch.py`, `subrobust.py`, `run_L.sh`, `queue_L.sh`
 - 팀 코드 변경(이 브랜치만, 옵션을 안 주면 동작 같음): `problem2/gem5/p2_fs.py --layout`
 
 PC1 원본(커밋 안 함, `~/projects/swe3021-toolchain/p2check/layout_bound/`):
