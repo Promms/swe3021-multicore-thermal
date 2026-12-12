@@ -15,7 +15,8 @@ nb = L.neighbours(blocks)
 bases = [lin.Base(p) for k, p in screen.baselines({'pol': 'base', 'bl': 'corr', 'r': '0.14'})]
 geo = {b['name']: b for b in blocks}
 def dens(n):
-    orig = n.rsplit('_s', 1)[0] if '_s' in n.split('_')[-1] else n
+    import re
+    orig = re.sub(r'_s\d+$', '', n)
     share = dict(smap.get(orig, [(orig, 1.0)]))[n]
     ar = geo[n]['width_m'] * geo[n]['height_m'] * 1e6
     return sum(b.P[orig] for b in bases) / len(bases) * share / ar

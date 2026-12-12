@@ -104,6 +104,9 @@ parser.add_argument('--c6', type=float, metavar='US',
                          '--trace and a gem5 with pwr_gating_exit_latency (patches/p2-c6-exit-latency.patch)')
 parser.add_argument('--c6-entry', type=float, default=87, metavar='US', help='C6 entry time at full leakage')
 parser.add_argument('--c6-exit', type=float, default=133, metavar='US', help='C6 wake-up latency')
+parser.add_argument('--layout', type=Path,
+                    help='--gdvfs: floorplan variant for the online thermal model (research/core_hotspot/layout_bound '
+                         'layout spec JSON, no split blocks); default: the team floorplan')
 parser.add_argument('--save', type=Path, help='checkpoint to write (forward, warm)')
 parser.add_argument('--chunk', type=int, default=10_000_000, help='forward: cycles per check')
 parser.add_argument('--max-cycles', type=int, default=3_000_000_000, help='forward: give up after')
@@ -557,6 +560,14 @@ else:
         if args.gdvfs is not None:
             from problem2.p2_energy import PARTS
             from problem2.p2_thermal import Stepper, record_inputs
+            if args.layout:
+                # research/core_hotspot/layout_bound: same blocks, other geometry (p2_thermal.floorplan replaced)
+                import problem2.p2_thermal as p2t
+                sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'research/core_hotspot/layout_bound/scripts'))
+                import layout as layout_spec
+                spec = layout_spec.load_spec(str(args.layout))
+                assert not spec.get('split'), '--layout: split blocks are not supported online'
+                p2t.floorplan = lambda areas: layout_spec.floorplan(areas, spec)[0]
             thermal = output / 'thermal'
             energy = args.energy or args.toolchain / 'p2check/pw/energy'
             stepper, seen = None, set()

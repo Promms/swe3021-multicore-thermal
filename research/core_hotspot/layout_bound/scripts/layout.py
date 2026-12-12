@@ -11,6 +11,9 @@ A layout spec (dict / JSON) describes one tile; every tile uses it, optionally m
           [kinds]: those kinds give the added area back in proportion to their area, tile area fixed (option b).
   split   {kind: [w0, w1, ...]}: the block is cut into pieces '<kind>:0', '<kind>:1', ... with those area
           shares; the power of the block is split over its pieces by area (bound_layout.py).
+  split_power {kind: [p0, p1, ...]}: power shares of the pieces instead of the area shares (e.g. [1, 0]: piece 1 is a
+          zero-power filler / whitespace next to the block). Block temperature for its leakage = power-weighted
+          mean of its pieces.
   mirror  per tile 'xy' flags: '' none, 'x' (left-right), 'y' (top-bottom), 'xy'; a string of 16 entries
           separated by ',' or a named pattern (see MIRRORS).
   order   optional list of 16 tile slots: tile i is drawn at grid slot order[i] (default identity).
@@ -96,7 +99,8 @@ def floorplan(base_area, spec):
     smap = {}
     for k, ws in split.items():
         for t in range(N):
-            smap[block_name(t, k)] = [(block_name(t, k, j), w / sum(ws)) for j, w in enumerate(ws)]
+            pw = (spec.get('split_power') or {}).get(k, ws)     # power shares (default: by area)
+            smap[block_name(t, k)] = [(block_name(t, k, j), w / sum(pw)) for j, w in enumerate(pw)]
     return blocks, smap, a
 
 
