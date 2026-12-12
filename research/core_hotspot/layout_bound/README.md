@@ -28,7 +28,12 @@ owner 연구 노트(팀 보고서 문장 아님). HF 팀 run(8앱, 22 nm, base/W
 - **WaFFLe와 더해진다.** WaFFLe 위에서 −1.10 K로, base 위(−1.15)와 거의 같다. WaFFLe는 LLC 누설, 1a는 core 블록 밀도를 다루므로 겹치지 않는다.
 - **비용은 성능이 아니라 면적이다.** +7.3% 면적의 절반 남짓(−0.56 K)은 다이가 커져서 생기는 몫이다. 겨냥해서 생기는 몫은 −0.59 K다. 빈 공간을 블록 옆에 붙이기만 하면 −0.53 K로 고른 확대와 같다. 그래서 이득을 얻으려면 블록 자체의 밀도를 낮춰야 한다(셀 사용률을 낮추거나 블록을 늘려 놓기). 그러면 블록 안 배선이 exu ×1.10, lsu ×1.07 길어진다. 이 배선이 bypass·LSQ 검색 같은 임계 loop에 있으면 주파수나 cycle 비용이 생긴다. HotSpot·gem5는 배선 지연을 모델하지 않으므로 이 비용은 여기서 재지 않았다. 문헌은 방향만 확인했다. thermal-aware floorplanning이 임계 단계 사이 배선을 늘려 성능을 깎을 수 있다는 것이다(Sankaranarayanan et al., JILP 2005; Chakravorty, Ranjan, Balasubramonian, Utah TR). 숫자는 확인하지 못했다.
 - **McPAT 면적 타당성:** 1a는 McPAT 면적을 그대로 두고 블록만 늘린다(같은 회로, 같은 누설). 1b가 쓰는 L2·LLC 축소는 SRAM 면적 ∝ 용량 가정에서 용량을 직접 줄인다. A10d는 L2 1.43 → 1.11 mm², LLC bank 3.06 → 2.38 mm²(약 16 way 중 3.6 way)다. 팀 WaFFLe run의 평균 꺼진 way는 bodytrack·streamcluster 6–7, blackscholes 5.3, swaptions 3.2, canneal·dedup·fluidanimate·freqmine 0이다(`table_perm_ways.md`, `ways_now`). 용량이 필요한 앱이 있으므로 1b는 접었다.
-- **block 모델 한계:** HotSpot block 모델은 블록 안 전력을 고르게 둔다. 실제 열점이 블록 안의 일부(예: ALU 몇 개)에 몰리면 블록 전체 밀도를 낮추는 효과는 여기보다 작다. 팀 floorplan(tile 안 행 배치)도 팀이 정한 가정이다(`p2_thermal.ROWS`, EXPERIMENTS 3.2).
+- **block 모델 한계 → 하위 블록으로 확인 (`table_subblock.md`, `scripts/subblock.py`):** HotSpot block 모델은 블록 안 전력을 고르게 둔다. 그래서 exu를 McPAT 하위 유닛 6조각으로 나눠 다시 쟀다. 면적은 McPAT 값이고, 전력은 그 회계의 하위 유닛 전력이다. 조각 순서는 모르므로 두 가지로 했다.
+  - 나누기만 해도 corr peak이 평균 +1.68 ~ +1.82 K 오른다. int ALU, IQ, complex ALU 조각이 1.2–1.8 W/mm²로 열점이 된다(exu 평균 0.77, FPU 0.4–0.8, RF 0.2–0.8). block 모델이 exu 열점을 낮게 보는 것이다.
+  - 그 위에서 A10g(exu 조각을 모두 같은 비율로 키움)는 −1.34 / −1.46 K다. block 모델 값 −1.15 K보다 크다. 하위 블록 해상도에서도 1a는 남는다.
+  - 예외는 canneal이다. 나누면 열점이 router에서 exu 조각으로 옮겨 가고, A10g 효과가 −1.01에서 −0.68 K로 준다.
+  - 이 확인도 r0.14 base screening이다. 전체 loop와 다른 r은 하지 않았다.
+- 팀 floorplan(tile 안 행 배치)도 팀이 정한 가정이다(`p2_thermal.ROWS`, EXPERIMENTS 3.2).
 - **GDVFS와 함께 쓰면(5절):** 온도 대신 성능으로 돌려받는다. 에뮬레이션에서 A10g는 GDVFS 낮은 동작점 시간을 19–43% 줄인다(core 평균 늘어남: blackscholes 10.4 → 7.1%, bodytrack 5.8 → 3.3%, freqmine 16.1 → 13.0%, streamcluster 3.9 → 2.9%, swaptions 17.0 → 13.8%). 단, 가장 느린 core 기준(barrier)으로는 거의 그대로다(32.7 → 32.2%). gem5 확인은 5절.
 
 ## 1. 방법
@@ -97,11 +102,11 @@ owner 연구 노트(팀 보고서 문장 아님). HF 팀 run(8앱, 22 nm, base/W
 ## 6. 남은 방향 (후보 1a 다음)
 1. **1a의 배선 비용 측정:** 블록을 늘려 생기는 지연을 gem5 파라미터로 근사한다(예: load-to-use +1 cycle, bypass +1 cycle). 그 성능 비용이 ≤ 2%인지 본다. 이 값이 1a 판정의 남은 조건이다.
 2. **1a + GDVFS(5절):** 온도 대신 성능을 돌려받는 쪽이다. gem5 결과가 에뮬레이션(평균 core 늘어남 19–43% 감소)을 따르면 "같은 온도 한계에서 더 빠름"으로 비교할 수 있다.
-3. **블록 안 해상도:** HotSpot grid 모델이나 exu 하위 블록(ALU, FPU, IQ, RF)으로 floorplan을 나눈다. 그러면 1a의 이득이 블록 평균이 아닌 실제 열점에서도 남는지 확인할 수 있다. exu_bound의 하위 항목 전력을 그대로 쓸 수 있다.
+3. **하위 블록에 맞춘 면적 배분:** 하위 블록 확인(위)에서 열점은 int ALU·IQ·complex ALU 조각이다. 이 조각들은 면적이 작다(합 0.48 mm², exu의 19%). 그래서 exu 전체(+0.5 mm²) 대신 이 조각들에만 면적을 주면 같은 효과를 더 적은 면적으로 낼 가능성이 있다. 이것은 같은 탐색(`search_layout.py area`)을 조각 단위로 돌리면 된다. 다만 하위 블록 배치 자체가 가정이다.
 
 ## 파일
-- 표: `table_full.md`(전체 loop 요약), `table_full_apps.md`(앱별, 열점 이동), `table_screen_area.md`, `table_screen_layout.md`, `table_search.md`, `table_perm_ways.md`, `table_emu_gdvfs.md`, `table_neigh_*.md`
-- 요약 json: `summary.json`(전체 loop run별·평균), `screen_summary.json`(screening 평균·앱별, 탐색 경로, 배치, bank)
+- 표: `table_full.md`(전체 loop 요약), `table_full_apps.md`(앱별, 열점 이동), `table_screen_area.md`, `table_screen_layout.md`, `table_search.md`, `table_perm_ways.md`, `table_emu_gdvfs.md`, `table_neigh_*.md`, `table_subblock.md`
+- 요약 json: `subblock.json`(하위 블록 확인), `summary.json`(전체 loop run별·평균), `screen_summary.json`(screening 평균·앱별, 탐색 경로, 배치, bank)
 - `layouts/*.json`(spec), `flp/*.flp`, `variants/*.json`(screening 변형 목록), `jobs_full_*.txt`
 - `scripts/`: `layout.py`, `lin.py`, `screen.py`, `summ_screen.py`, `search_layout.py`, `perm_bound.py`, `neigh_table.py`, `bound_layout.py`, `runs.sh`, `launch.sh`, `make_tables.py`, `make_screen_tables.py`, `emu_layout.py`, `run_L.sh`, `queue_L.sh`
 - 팀 코드 변경(이 브랜치만, 옵션을 안 주면 동작 같음): `problem2/gem5/p2_fs.py --layout`
