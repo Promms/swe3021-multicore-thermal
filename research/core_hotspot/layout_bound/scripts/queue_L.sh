@@ -1,0 +1,3 @@
+# bash queue_L.sh [NJ] : detached queue of the 8 layout GDVFS runs (NJ at once, default 4; at most 5)
+D=~/projects/swe3021-toolchain/p2check/layout_bound; S=$(dirname $(readlink -f $0))
+cd $D && setsid nohup bash -c "printf '%s\n' 'swaptions team' 'swaptions A10g' 'blackscholes team' 'blackscholes A10g' 'freqmine team' 'freqmine A10g' 'bodytrack team' 'bodytrack A10g' | xargs -P ${1:-4} -L 1 bash -c 'echo \$(date -Is) start \$0 \$1 >> $D/queue_L.log; bash $S/run_L.sh \$0 \$1; echo \$(date -Is) end \$0 \$1 >> $D/queue_L.log'; echo \$(date -Is) DONE >> $D/queue_L.log" > /dev/null 2>&1 < /dev/null &
